@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Compendium Method — a complete guide to working with Claude</title>
+<meta name="description" content="A friendly, complete walkthrough of a Claude-powered work system: what Claude is, how to talk to it, and how to build a workspace where its knowledge of your work compounds instead of evaporating.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#faf7f0; --bg-soft:#f3eee3; --card:#ffffff; --ink:#2a2520; --ink-soft:#6b6257;
+  --accent:#c2643c; --accent-soft:#e8c8b5; --accent-bg:#f7e8de;
+  --line:#e5ddcf; --code-bg:#f0eadc; --good:#4a7a52; --shadow:0 2px 12px rgba(60,45,30,.07);
+}
+[data-theme="dark"]{
+  --bg:#1c1a17; --bg-soft:#232019; --card:#262320; --ink:#ece5da; --ink-soft:#a89d8e;
+  --accent:#d97e52; --accent-soft:#6b4531; --accent-bg:#33261e;
+  --line:#3a352d; --code-bg:#2e2a24; --good:#7fb287; --shadow:0 2px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .3s,color .3s}
+a,a:visited{color:var(--accent);text-decoration-color:var(--accent-soft);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+nav .logo{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+nav .logo span{color:var(--accent)}
+nav .links{display:flex;gap:14px;overflow-x:auto;font-size:.86rem;flex:1}
+nav .links a{color:var(--ink-soft);text-decoration:none;white-space:nowrap;padding:4px 2px}
+nav .links a:hover{color:var(--accent)}
+#themeToggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.85rem}
+header.hero{padding:72px 0 52px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.03em;line-height:1.15}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p.tag{margin:20px auto 0;max-width:660px;color:var(--ink-soft);font-size:1.1rem}
+.hero .byline{margin-top:14px;font-size:.9rem;color:var(--ink-soft)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:42px 0 0}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.pillar .num{display:inline-block;background:var(--accent-bg);color:var(--accent);font-weight:700;border-radius:8px;padding:2px 10px;font-size:.8rem;margin-bottom:10px}
+.pillar h3{font-size:1.05rem;margin-bottom:6px}
+.pillar p{font-size:.9rem;color:var(--ink-soft)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:1.85rem;letter-spacing:-.02em;margin-bottom:8px}
+section h2 .chip{display:inline-block;vertical-align:middle;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;border-radius:20px;padding:3px 12px;margin-left:10px;letter-spacing:.04em;text-transform:uppercase}
+section .lede{color:var(--ink-soft);max-width:680px;margin-bottom:26px;font-size:1.05rem}
+h3{margin:28px 0 8px;font-size:1.18rem}
+h4{margin:18px 0 6px;font-size:1rem}
+p+p{margin-top:12px}
+ul.pts{margin:12px 0 12px 2px;list-style:none;display:grid;gap:8px}
+ul.pts li{padding-left:26px;position:relative;font-size:.96rem}
+ul.pts li::before{content:"▸";position:absolute;left:6px;color:var(--accent);font-weight:700}
+ul.pts li b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.minicard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.minicard h4{margin:0 0 6px}
+.minicard p{font-size:.9rem;color:var(--ink-soft)}
+.minicard .tagline{display:inline-block;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;border-radius:14px;padding:2px 10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:.84rem;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.87em}
+pre code{background:none;padding:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.flow .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.87rem;box-shadow:var(--shadow)}
+.flow .arr{color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:14px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-soft);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){table{display:block;overflow-x:auto}}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.q{border-radius:12px;padding:16px;border:1px solid var(--line)}
+.q b{display:block;margin-bottom:4px}
+.q small{color:var(--ink-soft)}
+.q1{background:var(--accent-bg)} .q2{background:var(--bg-soft)} .q3{background:var(--bg-soft)} .q4{background:var(--bg-soft);opacity:.75}
+.ladder{display:grid;gap:14px;margin:20px 0}
+.rung{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.rung .lvl{color:var(--accent);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.rung h4{margin:4px 0 6px;font-size:1.05rem}
+.rung p{font-size:.92rem;color:var(--ink-soft)}
+.rung .files{margin-top:8px;font-size:.82rem}
+.rung .files a{color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;box-shadow:var(--shadow)}
+details summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::after{content:"+";color:var(--accent);font-size:1.2rem}
+details[open] summary::after{content:"–"}
+details .body{padding:0 18px 16px;color:var(--ink-soft);font-size:.94rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .1s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.install-steps{counter-reset:st;display:grid;gap:14px;margin:24px 0}
+.ist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 18px 62px;position:relative;box-shadow:var(--shadow)}
+.ist::before{counter-increment:st;content:counter(st);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ist h4{margin-bottom:4px}
+.ist p{font-size:.93rem;color:var(--ink-soft)}
+.copywrap{position:relative;margin:14px 0}
+.copywrap pre{max-height:300px;overflow:auto;padding-top:44px}
+.copybtn{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:.82rem;font-weight:600;cursor:pointer}
+.note{background:var(--accent-bg);border:1px solid var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:.9rem;margin:14px 0}
+.diagram{margin:22px 0;text-align:center}
+.diagram svg{max-width:100%;height:auto}
+.diagram .cap{font-size:.82rem;color:var(--ink-soft);margin-top:8px}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .boxa{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+svg .boxdim{fill:var(--bg-soft);stroke:var(--line);stroke-width:1;opacity:.6}
+svg .lbl{fill:var(--ink);font-size:13px;font-weight:600}
+svg .sub{fill:var(--ink-soft);font-size:11px}
+svg .edge{stroke:var(--accent);stroke-width:1.8;fill:none;marker-end:url(#arr)}
+svg .edgesoft{stroke:var(--ink-soft);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
+svg .tick{stroke:var(--line);stroke-width:1.5}
+footer{padding:48px 0 64px;text-align:center;color:var(--ink-soft);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">The <span>Compendium</span> Method</div>
+  <div class="links">
+    <a href="#orientation">Orientation</a><a href="#voice">Voice</a><a href="#idea">The Idea</a><a href="#compendium">Compendium</a><a href="#dashboard">Dashboard</a><a href="#fleet">The Fleet</a><a href="#loop">The Loop</a><a href="#install">Install</a>
+  </div>
+  <button id="themeToggle">🌙</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>A complete guide to working with Claude —<br><em>and helping it remember.</em></h1>
+  <p class="tag">This is the system I use to run my workday with Claude: a memory it keeps in plain files, a Notion dashboard it maintains, and scheduled tasks that quietly do the bookkeeping. Written for a friend starting from scratch — and at the end, your own Claude installs it for you.</p>
+  <p class="byline">by Flux · built on Claude (Cowork), Notion, and plain markdown files</p>
+  <div class="pillars">
+    <div class="pillar"><span class="num">Pillar 1</span><h3>📁 The Compendium</h3><p>A folder of markdown files that becomes Claude's long-term memory: standing rules, current facts, and a wiki of everything worth keeping.</p></div>
+    <div class="pillar"><span class="num">Pillar 2</span><h3>🗂️ The Notion Dashboard</h3><p>Tasks, meetings, projects, and goals — the live "where things stand" layer. You get my exact template, one click to duplicate.</p></div>
+    <div class="pillar"><span class="num">Pillar 3</span><h3>🤖 The Fleet</h3><p>Scheduled Claude tasks that prepare your meeting pages each morning, file the day's knowledge each afternoon, and write your reviews.</p></div>
+  </div>
+  <p style="margin-top:36px"><a class="btn" href="#install">Skip to install ↓</a></p>
+</div></header>
+
+<section id="orientation"><div class="wrap">
+  <h2>A quick map before we start <span class="chip">orientation</span></h2>
+  <p class="lede">Already know Claude, models, plans, and Notion? Jump ahead. Otherwise, here's everything you need to follow the rest of this page — no background assumed.</p>
+
+  <h3>What Claude is</h3>
+  <p>Claude is an AI assistant made by Anthropic. You give it instructions in ordinary language — typed or spoken — and it reads, writes, researches, organizes, and builds things for you. The versions below are all "the same Claude"; what differs is <i>where</i> it runs and <i>what it can touch</i>.</p>
+
+  <h3>The three ways to use Claude</h3>
+  <table>
+    <tr><th>App</th><th>What it is</th><th>When you'd use it</th></tr>
+    <tr><td><b>Claude (web &amp; mobile)</b></td><td>The chat interface at claude.ai and the phone app.</td><td>Quick questions, drafting, thinking out loud. The "occasional chatbot" mode most people know.</td></tr>
+    <tr><td><b>Cowork (desktop app)</b></td><td>Claude working with a real folder on your computer, plus connectors (Notion, Google Calendar…), skills, and scheduled tasks.</td><td><b>Where this system lives.</b> Folder access = memory. Connectors = the dashboard. Scheduled tasks = the fleet.</td></tr>
+    <tr><td><b>Claude Code (terminal)</b></td><td>Claude in your command line. Built for developers, usable by anyone comfortable typing a command.</td><td>Occasional power-ups, like publishing this site. Not required for the system.</td></tr>
+  </table>
+  <div class="note">💡 The one takeaway: <b>chat forgets, Cowork can remember.</b> A chat ends and its contents are effectively gone. In Cowork, anything worth keeping gets written to a file — and files persist.</div>
+
+  <h3>Models — which brain to pick</h3>
+  <p>The picker at the bottom of the chat box offers a few model sizes. Names change every few months; the tiers don't:</p>
+  <table>
+    <tr><th>Tier</th><th>Currently called</th><th>Use it for</th></tr>
+    <tr><td><b>Fast &amp; light</b></td><td>Haiku</td><td>Quick lookups, simple transformations. You'll rarely pick it by hand.</td></tr>
+    <tr><td><b>Everyday workhorse</b></td><td>Sonnet</td><td><b>The default.</b> Everything in this system — including the whole fleet — runs well on Sonnet.</td></tr>
+    <tr><td><b>Deepest reasoning</b></td><td>Opus (and newer top-tier models)</td><td>The hardest problems. Slower, drains your allowance faster — escalate when it matters, not by default.</td></tr>
+  </table>
+
+  <h3>Plans — what you need to run this</h3>
+  <ul class="pts">
+    <li><b>Free</b> — fine for tasting Claude, but Cowork needs a paid plan.</li>
+    <li><b>Pro ($20/mo)</b> — <b>enough for everything on this page.</b> The fleet is deliberately light. Start here.</li>
+    <li><b>Max ($100–200/mo)</b> — for people who work inside Claude heavily all day. Upgrade only if you hit Pro's limits regularly.</li>
+    <li><b>Team / Enterprise</b> — the workplace versions. If your company provides Claude, everything here works the same.</li>
+  </ul>
+
+  <h3>Notion in ninety seconds</h3>
+  <ul class="pts">
+    <li><b>Pages</b> — every document is a page built from blocks. Pages nest inside pages.</li>
+    <li><b>Databases</b> — Notion's superpower: a spreadsheet where every row is itself a page you can open and write in.</li>
+    <li><b>Properties</b> — the columns: dates, checkboxes, dropdowns. (Our Urgency and Importance live here.)</li>
+    <li><b>Views</b> — the same rows shown as a table, kanban board, or calendar. One database, many lenses.</li>
+    <li><b>Relations</b> — links between rows in different databases, so a task can point at the meeting it came from.</li>
+    <li><b>Cost</b> — Notion's free plan is all you need for this system.</li>
+  </ul>
+  <p>The dashboard you'll duplicate later is just one page holding nine databases wired together with relations. That's it — you now know enough Notion.</p>
+</div></section>
+
+<section id="voice"><div class="wrap">
+  <h2>Talk, don't type <span class="chip">the first unlock</span></h2>
+  <p class="lede">Before any folders or dashboards: the habit that changes how much you get out of Claude is dictation. I use <b>WisprFlow</b> (wisprflow.ai) — hold a key, talk, release, and clean text appears in whatever app has focus.</p>
+  <div class="flow">
+    <span class="step">🎙️ hold the key</span><span class="arr">→</span>
+    <span class="step">say it messy — rambling is fine</span><span class="arr">→</span>
+    <span class="step">clean text lands in Claude</span><span class="arr">→</span>
+    <span class="step">Claude extracts the intent</span>
+  </div>
+  <p>Why this matters more than it sounds:</p>
+  <ul class="pts">
+    <li><b>You speak ~150 words a minute and type ~40.</b> Voice isn't just faster — it removes the bottleneck that makes you compress.</li>
+    <li><b>More context in, better answers out.</b> When typing is cheap enough to skip, you skip the details. When you talk, you naturally include who's involved, what you tried, what you actually care about — exactly what Claude needs.</li>
+    <li><b>Rambling is fine.</b> Claude is exceptionally good at pulling intent out of spoken-word run-ons. "Oh — the vendor call moved to Thursday and, um, I think Dana owns the follow-up now" becomes two filed facts and a to-do. No editing.</li>
+    <li><b>It powers the whole system.</b> Session debriefs, meeting afterthoughts, corrections — once the system below is running, nearly everything you feed it arrives by voice, in the time it takes to say it.</li>
+  </ul>
+  <p>Any good dictation tool works; WisprFlow is the one I use daily because it's system-wide, fast, and handles punctuation well.</p>
+</div></section>
+
+<section id="idea"><div class="wrap">
+  <h2>The idea that holds it together <span class="chip">why this works</span></h2>
+  <p class="lede">Out of the box, every Claude conversation starts fresh. Ask about the project you discussed yesterday and it has no idea what you mean — nothing carried over. The fix isn't clever prompting. It's giving Claude a <b>place to remember</b> and a <b>habit of writing things down</b>.</p>
+  <div class="two">
+    <div class="card"><h3 style="margin-top:0">💬 Claude in a chat tab</h3><p style="color:var(--ink-soft);font-size:.94rem">Each conversation is an island. You re-explain your job, your projects, your people — every time. Useful sessions end as buried chat history.</p></div>
+    <div class="card"><h3 style="margin-top:0">🖥️ Claude in Cowork + a folder</h3><p style="color:var(--ink-soft);font-size:.94rem">Every session, Claude reads its standing rules (<code>CLAUDE.md</code>) and your current state (<code>MEMORY.md</code>), and files what it learns into a wiki. Each session starts ahead of the last.</p></div>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System map: you and Claude in the middle, the Compendium folder on the left, Notion and calendar on the right, the fleet running on a schedule">
+      <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="var(--accent)" stroke-width="1.6"/></marker></defs>
+      <rect class="box boxa" x="300" y="90" width="160" height="70" rx="12"/>
+      <text class="lbl" x="380" y="119" text-anchor="middle">You + Claude</text>
+      <text class="sub" x="380" y="138" text-anchor="middle">Cowork session (often by voice)</text>
+      <rect class="box" x="20" y="80" width="200" height="90" rx="12"/>
+      <text class="lbl" x="120" y="108" text-anchor="middle">📁 The Compendium</text>
+      <text class="sub" x="120" y="126" text-anchor="middle">CLAUDE.md · MEMORY.md</text>
+      <text class="sub" x="120" y="142" text-anchor="middle">wiki/ · workstations</text>
+      <rect class="box" x="540" y="30" width="200" height="64" rx="12"/>
+      <text class="lbl" x="640" y="56" text-anchor="middle">🗂️ Notion dashboard</text>
+      <text class="sub" x="640" y="74" text-anchor="middle">tasks · meetings · projects</text>
+      <rect class="box" x="540" y="130" width="200" height="64" rx="12"/>
+      <text class="lbl" x="640" y="156" text-anchor="middle">📅 Google Calendar</text>
+      <text class="sub" x="640" y="174" text-anchor="middle">read by the morning task</text>
+      <path class="edge" d="M300 112 H228"/><path class="edge" d="M220 140 H292"/>
+      <text class="sub" x="260" y="104" text-anchor="middle">writes</text>
+      <text class="sub" x="260" y="158" text-anchor="middle">reads</text>
+      <path class="edge" d="M460 108 L532 70"/><path class="edge" d="M532 152 L468 130"/>
+      <rect class="box" x="290" y="200" width="180" height="38" rx="10"/>
+      <text class="lbl" x="380" y="224" text-anchor="middle">🤖 The fleet</text>
+      <path class="edgesoft" d="M380 200 V164"/>
+      <text class="sub" x="470" y="228" text-anchor="start">runs on a schedule, same loop</text>
+    </svg>
+    <div class="cap">The whole system on one napkin: what Claude learns flows into files you own; Notion shows live state; the fleet runs the loop even when you're not there.</div>
+  </div>
+  <p>Credit where due — this merges two proven patterns: Andrej Karpathy's <b>LLM-Wiki</b> (how knowledge compounds instead of evaporating) and Jeff Su's <b>Cowork Toolkit</b> (how to work with Claude across many kinds of work without them bleeding together). I ran the merged system as my actual work setup for months and kept what survived.</p>
+</div></section>
+
+<section id="compendium"><div class="wrap">
+  <h2>Pillar 1 — The Compendium <span class="chip">Claude's memory</span></h2>
+  <p class="lede">A plain folder of markdown files — no app, no lock-in. You can read every byte of what Claude knows, and so can any future tool.</p>
+<pre><code>Compendium/                        ← the root: cross-cutting rules and knowledge
+├── CLAUDE.md                      ← the constitution: rules, preferences, routing map
+├── MEMORY.md                      ← hot facts: contacts, current focus, recent decisions
+├── 00_Resources/                  ← reference files loaded only when relevant
+│   └── voice-principles.md        ← how Claude writes when it writes as you
+├── wiki/                          ← the compounding knowledge base
+│   ├── index.md   ·  log.md      ← catalog + append-only audit trail
+│   ├── entities/                  ← people, products, accounts, recurring things
+│   └── concepts/                  ← ideas, patterns, decisions, frameworks
+├── raw/                           ← immutable sources (reports, transcripts, exports)
+│
+├── Email HQ/                      ← workstation: your email voice
+├── LinkedIn/                      ← workstation: post coaching
+├── Support Ops/                   ← workstation: audit/QA + meeting prep
+└── Performance Review prep/       ← workstation: your review-season story
+     └── (each workstation is a mini-root: its own CLAUDE.md,
+         MEMORY.md, Resources/, wiki/, and raw/)</code></pre>
+
+  <h3>Workstations: one Claude, a bench of specialists</h3>
+  <p>This is the Jeff Su half of the system, and it deserves its own moment. A <b>workstation</b> is a folder for one domain of work, with its own mini-<code>CLAUDE.md</code> and <code>MEMORY.md</code>. Two flavors:</p>
+  <div class="three">
+    <div class="minicard"><span class="tagline">HQ — writes as you</span><h4>✉️ Email HQ</h4><p>Holds your email voice: greeting style, sign-offs, how direct you are with externals vs. teammates. Its MEMORY knows your frequent correspondents. "Draft a reply to Sam" comes back sounding like <i>you</i>, not like an AI.</p></div>
+    <div class="minicard"><span class="tagline">HQ — writes as you</span><h4>💼 LinkedIn</h4><p>Coach mode: you bring the idea, it refines. Its resources hold your post archetypes and hooks that worked before. No corporate-AI voice creeping into your feed.</p></div>
+    <div class="minicard"><span class="tagline">HQ — writes as you</span><h4>💬 Slack HQ</h4><p>Knows your channels and their norms — where you're brief, where you're formal, which emoji you'd actually use. Messages that read like you typed them fast, because that's the register.</p></div>
+    <div class="minicard"><span class="tagline">Ops — thinks with you</span><h4>🔍 Support Ops</h4><p>A <i>group of tasks</i>, not a document type: audit reports, weekly meeting prep, recurring bug patterns. Its rules encode how your audits are structured; its MEMORY tracks open threads.</p></div>
+    <div class="minicard"><span class="tagline">Ops — thinks with you</span><h4>📈 Performance Review prep</h4><p>Owns your review-season story: evidence log entries, "how do I tell this" framing, monthly check-in answers. Separate on purpose — this framing should never leak into daily writing.</p></div>
+    <div class="minicard"><span class="tagline">You choose</span><h4>➕ Yours will differ</h4><p>The setup conversation asks: "when you say 'draft an X' or 'help me with Y' — which kinds of work feel different from each other?" Start with 2–4; add more as patterns appear.</p></div>
+  </div>
+
+  <h3>Why the mini CLAUDE.md + MEMORY.md matter</h3>
+  <p>The trick is <b>specificity without burden</b>. Detailed instructions make Claude great — but pile every domain's detail into one giant file and every session pays for all of it:</p>
+  <ul class="pts">
+    <li><b>Load only what the task needs.</b> The root stays small. Your email voice samples, Slack channel norms, and audit report formats each live in their workstation — loaded only when work routes there.</li>
+    <li><b>No bleed-through.</b> LinkedIn energy doesn't leak into audit reports; performance-review framing doesn't color your emails. Each domain gets exactly its own register.</li>
+    <li><b>Corrections land where they belong.</b> "Sign external emails with full name" becomes a rule in <i>Email HQ</i>, not a root rule every session must consider.</li>
+    <li><b>Domain memory stays hot locally.</b> Email HQ's MEMORY holds correspondents; Support Ops' holds open audit threads. Each workstation starts warm for <i>its</i> work.</li>
+  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Routing diagram: a request passes through the routing map and loads only the Email HQ workstation; other workstations stay unloaded">
+      <rect class="box" x="15" y="88" width="185" height="64" rx="12"/>
+      <text class="lbl" x="107" y="114" text-anchor="middle">"Draft a reply</text>
+      <text class="lbl" x="107" y="132" text-anchor="middle">to Sam's email"</text>
+      <rect class="box boxa" x="250" y="88" width="170" height="64" rx="12"/>
+      <text class="lbl" x="335" y="114" text-anchor="middle">Routing map</text>
+      <text class="sub" x="335" y="132" text-anchor="middle">in the root CLAUDE.md</text>
+      <path class="edge" d="M200 120 H242"/>
+      <rect class="box boxa" x="480" y="16" width="262" height="66" rx="12"/>
+      <text class="lbl" x="611" y="40" text-anchor="middle">✉️ Email HQ — loaded</text>
+      <text class="sub" x="611" y="58" text-anchor="middle">its CLAUDE.md + MEMORY.md</text>
+      <text class="sub" x="611" y="72" text-anchor="middle">+ voice-principles.md</text>
+      <path class="edge" d="M420 106 L472 56"/>
+      <rect class="box boxdim" x="480" y="100" width="262" height="40" rx="12"/>
+      <text class="sub" x="611" y="125" text-anchor="middle">💬 Slack HQ — stays unloaded</text>
+      <rect class="box boxdim" x="480" y="150" width="262" height="40" rx="12"/>
+      <text class="sub" x="611" y="175" text-anchor="middle">🔍 Support Ops — stays unloaded</text>
+      <rect class="box boxdim" x="480" y="200" width="262" height="40" rx="12"/>
+      <text class="sub" x="611" y="225" text-anchor="middle">📈 Review prep — stays unloaded</text>
+    </svg>
+    <div class="cap">Routing in action: one request loads one specialist. Everything else stays out of the way — that's specificity without the burden.</div>
+  </div>
+
+  <h3>Where does a thing go? The three-test triage</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-test triage flowchart">
+      <rect class="box boxa" x="290" y="12" width="180" height="44" rx="10"/>
+      <text class="lbl" x="380" y="39" text-anchor="middle">"Remember this…"</text>
+      <path class="edge" d="M330 56 L140 96"/><path class="edge" d="M380 56 V96"/><path class="edge" d="M430 56 L620 96"/>
+      <rect class="box" x="30" y="100" width="220" height="88" rx="12"/>
+      <text class="lbl" x="140" y="126" text-anchor="middle">Prescribes behavior?</text>
+      <text class="sub" x="140" y="146" text-anchor="middle">"always…", "never…", "before X do Y"</text>
+      <text class="lbl" x="140" y="172" text-anchor="middle" fill="var(--accent)">→ CLAUDE.md</text>
+      <rect class="box" x="270" y="100" width="220" height="88" rx="12"/>
+      <text class="lbl" x="380" y="126" text-anchor="middle">Fact that could change?</text>
+      <text class="sub" x="380" y="146" text-anchor="middle">contacts, status, decisions, deadlines</text>
+      <text class="lbl" x="380" y="172" text-anchor="middle" fill="var(--accent)">→ MEMORY.md</text>
+      <rect class="box" x="510" y="100" width="220" height="88" rx="12"/>
+      <text class="lbl" x="620" y="126" text-anchor="middle">Knowledge you'll reuse?</text>
+      <text class="sub" x="620" y="146" text-anchor="middle">entities, concepts, syntheses, patterns</text>
+      <text class="lbl" x="620" y="172" text-anchor="middle" fill="var(--accent)">→ wiki/</text>
+    </svg>
+    <div class="cap">Every "remember this" is routed by three questions — root-level if it's cross-cutting, workstation-level if it's domain-specific. Claude enforces this so the system stays tidy for months.</div>
+  </div>
+
+  <h3>How the wiki stays alive: Ingest, Query, Lint</h3>
+  <div class="three">
+    <div class="card" style="margin:0"><h4 style="margin-top:0">📥 Ingest</h4><p style="font-size:.9rem;color:var(--ink-soft)">A source lands (a report in <code>raw/</code>, a pasted transcript). Claude writes or updates the relevant wiki pages, logs the change, updates the index — discussing takeaways with you as it goes.</p></div>
+    <div class="card" style="margin:0"><h4 style="margin-top:0">🔎 Query</h4><p style="font-size:.9rem;color:var(--ink-soft)">You ask a question. Claude checks the wiki index first, reads the relevant pages, and answers <i>with citations</i>. If the answer is itself new knowledge, it proposes filing it back.</p></div>
+    <div class="card" style="margin:0"><h4 style="margin-top:0">🧹 Lint</h4><p style="font-size:.9rem;color:var(--ink-soft)">Periodically, Claude health-checks the wiki: contradictions, stale claims, orphan pages, missing cross-links. Findings are reported before anything is fixed.</p></div>
+  </div>
+
+  <h3>Rules accumulate — and that's the point</h3>
+  <ul class="pts">
+    <li><b>Month one:</b> you add a rule almost every session — "always audit the whole dataset before declaring a bug fixed," "default my research docs to markdown." Each comes from a real correction and includes its <i>why</i>.</li>
+    <li><b>Month three:</b> additions slow down. The obvious corrections have all been captured.</li>
+    <li><b>Month six:</b> the system mostly runs on rules you've forgotten you wrote. That's what "it gets smarter" actually means — captured corrections that never leak away.</li>
+  </ul>
+  <div class="note">📘 The complete manual for this folder system — including the exact setup conversation your Claude walks you through — ships in the kit as <a href="kit/llm-wiki-hq-system.md" style="color:var(--accent)">llm-wiki-hq-system.md</a>. You don't need to memorize any of this.</div>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+  <h2>Pillar 2 — The Notion Dashboard <span class="chip">live state</span></h2>
+  <p class="lede">The wiki remembers <i>why</i>; Notion shows <i>where things stand right now</i>. One page, a clean division of labor, and Claude maintaining it so you mostly just look at it.</p>
+
+  <h3>How the page is laid out</h3>
+  <ul class="pts">
+    <li><b>Top:</b> quick-action buttons — one click to add a task or jump to a view.</li>
+    <li><b>Middle, in the order you touch them:</b> My Task List, then Meetings, then My Projects.</li>
+    <li><b>Further down:</b> Workspaces (focused sub-dashboards, like a Resources hub with a Doc Library and prompt collection), Buckets (areas of responsibility), Meeting Series, and Goals.</li>
+    <li><b>Toggles hold the slow-moving stuff</b> — medium-term goals, saved messages — so the page stays glanceable.</li>
+  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe of the dashboard page: buttons on top, task list, meetings and projects in the middle, workspaces, buckets, series and goals below">
+      <rect class="box" x="20" y="10" width="720" height="320" rx="14"/>
+      <rect class="boxa" x="44" y="30" width="104" height="26" rx="8"/><text class="sub" x="96" y="47" text-anchor="middle">+ New task</text>
+      <rect class="boxa" x="158" y="30" width="104" height="26" rx="8"/><text class="sub" x="210" y="47" text-anchor="middle">+ New note</text>
+      <rect class="boxa" x="272" y="30" width="104" height="26" rx="8"/><text class="sub" x="324" y="47" text-anchor="middle">Today view</text>
+      <rect class="boxa" x="386" y="30" width="104" height="26" rx="8"/><text class="sub" x="438" y="47" text-anchor="middle">Order view</text>
+      <rect class="boxa" x="500" y="30" width="104" height="26" rx="8"/><text class="sub" x="552" y="47" text-anchor="middle">Journal</text>
+      <rect class="boxa" x="614" y="30" width="104" height="26" rx="8"/><text class="sub" x="666" y="47" text-anchor="middle">Review</text>
+      <rect class="box" x="44" y="72" width="420" height="120" rx="10"/>
+      <text class="lbl" x="60" y="94">✅ My Task List</text>
+      <line class="tick" x1="60" y1="110" x2="448" y2="110"/><line class="tick" x1="60" y1="132" x2="448" y2="132"/><line class="tick" x1="60" y1="154" x2="448" y2="154"/><line class="tick" x1="60" y1="176" x2="448" y2="176"/>
+      <text class="sub" x="60" y="126">☐ task · ⏰ Urgent · ⚠️ Important · date</text>
+      <text class="sub" x="60" y="148">☐ task · Not urgent · Moved the needle</text>
+      <text class="sub" x="60" y="170">☑ task · done — counted by the weekly review</text>
+      <rect class="box" x="478" y="72" width="240" height="56" rx="10"/>
+      <text class="lbl" x="494" y="94">📅 Meetings</text>
+      <text class="sub" x="494" y="112">one page per meeting (fleet-made)</text>
+      <rect class="box" x="478" y="136" width="240" height="56" rx="10"/>
+      <text class="lbl" x="494" y="158">📌 My Projects</text>
+      <text class="sub" x="494" y="176">kanban · linked to tasks &amp; goals</text>
+      <rect class="box" x="44" y="206" width="218" height="52" rx="10"/>
+      <text class="lbl" x="60" y="228">🗂️ Workspaces</text><text class="sub" x="60" y="246">sub-dashboards + Doc Library</text>
+      <rect class="box" x="272" y="206" width="218" height="52" rx="10"/>
+      <text class="lbl" x="288" y="228">🪣 Buckets</text><text class="sub" x="288" y="246">areas of responsibility</text>
+      <rect class="box" x="500" y="206" width="218" height="52" rx="10"/>
+      <text class="lbl" x="516" y="228">🔁 Meeting Series</text><text class="sub" x="516" y="246">recurring meetings, linked</text>
+      <rect class="box" x="44" y="270" width="674" height="44" rx="10"/>
+      <text class="lbl" x="60" y="290">🎯 Goals</text>
+      <text class="sub" x="60" y="306">target metric · progress notes (kept fresh by the reviews) · ▸ toggles: medium-term goals, saved messages</text>
+    </svg>
+    <div class="cap">The dashboard at a glance — one Notion page, everything inline. You'll recognize this exact shape the moment you duplicate the template.</div>
+  </div>
+  <table>
+    <tr><th>Database</th><th>What it holds</th></tr>
+    <tr><td><b>My Task List</b></td><td>Everything you might do, scored on two axes (below). A done checkbox, a date that doubles as your completion ledger, page templates for habits, journal entries, and reviews.</td></tr>
+    <tr><td><b>Meetings + Meeting Series</b></td><td>One page per meeting — agenda, talking points, notes, decisions, action items — created automatically from your calendar by the fleet. Series link recurring meetings to their previous ones.</td></tr>
+    <tr><td><b>My Projects</b></td><td>Active work as a kanban, related to its tasks, meetings, goals, and stakeholders.</td></tr>
+    <tr><td><b>Goals</b></td><td>Quarter-and-beyond goals with target metrics and progress notes the review tasks keep fresh.</td></tr>
+    <tr><td><b>Stakeholders</b></td><td>The people you work with, related to their meetings, tasks, and projects.</td></tr>
+    <tr><td><b>Buckets · Workspaces · Doc Library</b></td><td>Areas of responsibility, focused sub-dashboards, and a document index with lifecycle stages.</td></tr>
+  </table>
+
+  <h3>Why relations make it one system, not nine lists</h3>
+  <p>Every database links to the others — that's what turns a pile of lists into something Claude can reason across:</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relations chain: a goal contains projects, projects contain tasks, tasks come from meetings, meetings belong to a series, stakeholders connect to meetings and tasks">
+      <rect class="box" x="20" y="40" width="130" height="54" rx="10"/>
+      <text class="lbl" x="85" y="62" text-anchor="middle">🎯 Goal</text><text class="sub" x="85" y="80" text-anchor="middle">"grow the program"</text>
+      <rect class="box" x="180" y="40" width="130" height="54" rx="10"/>
+      <text class="lbl" x="245" y="62" text-anchor="middle">📌 Project</text><text class="sub" x="245" y="80" text-anchor="middle">"Q3 rollout"</text>
+      <rect class="box boxa" x="340" y="40" width="130" height="54" rx="10"/>
+      <text class="lbl" x="405" y="62" text-anchor="middle">✅ Task</text><text class="sub" x="405" y="80" text-anchor="middle">"send the brief"</text>
+      <rect class="box" x="500" y="40" width="130" height="54" rx="10"/>
+      <text class="lbl" x="565" y="62" text-anchor="middle">📅 Meeting</text><text class="sub" x="565" y="80" text-anchor="middle">"where it came up"</text>
+      <rect class="box" x="640" y="120" width="100" height="0" rx="0" opacity="0"/>
+      <rect class="box" x="612" y="128" width="128" height="48" rx="10"/>
+      <text class="lbl" x="676" y="148" text-anchor="middle">🔁 Series</text><text class="sub" x="676" y="164" text-anchor="middle">its recurring chain</text>
+      <rect class="box" x="340" y="128" width="130" height="48" rx="10"/>
+      <text class="lbl" x="405" y="148" text-anchor="middle">👥 Stakeholder</text><text class="sub" x="405" y="164" text-anchor="middle">who it involves</text>
+      <path class="edge" d="M180 67 H158"/><path class="edge" d="M340 67 H318"/><path class="edge" d="M500 67 H478"/>
+      <text class="sub" x="169" y="58" text-anchor="middle">feeds</text>
+      <text class="sub" x="329" y="58" text-anchor="middle">contains</text>
+      <text class="sub" x="489" y="58" text-anchor="middle">came from</text>
+      <path class="edgesoft" d="M565 94 L640 132"/>
+      <path class="edgesoft" d="M405 128 V102"/>
+    </svg>
+    <div class="cap">Follow the chain in either direction: "why am I doing this task?" walks left to the goal; "what did we decide last time?" walks right through the meeting to its series. Claude walks these links for you.</div>
+  </div>
+
+  <h3>The Eisenhower engine</h3>
+  <p>Every task carries <b>Urgency</b> (⏰ Urgent / Middling / Not Urgent / Habit) and <b>Importance</b> (Moved the needle / ⚠️ Important / Middling / Not Important). Because they're database properties, Claude can <i>reason</i> about them — the weekly review headlines your "Moved the needle" wins, and bottleneck views surface important tasks that are stuck.</p>
+  <div class="matrix">
+    <div class="q q1"><b>Urgent × Important</b><small>Do now — these lead your daily sync</small></div>
+    <div class="q q2"><b>Not urgent × Important</b><small>Schedule — the compounding work</small></div>
+    <div class="q q3"><b>Urgent × Not important</b><small>Minimize or delegate</small></div>
+    <div class="q q4"><b>Not urgent × Not important</b><small>Ask why it's on the list at all</small></div>
+  </div>
+
+  <h3>A day with the dashboard</h3>
+  <div class="flow">
+    <span class="step">☀️ 8:30 — today's meeting pages appear, agendas filled</span><span class="arr">→</span>
+    <span class="step">✍️ you jot talking points before each call</span><span class="arr">→</span>
+    <span class="step">📝 notes &amp; action items land during meetings</span><span class="arr">→</span>
+    <span class="step">☑️ tasks get checked off as you go</span><span class="arr">→</span>
+    <span class="step">🌙 4:30 — daily sync reads it all and files the keepers</span>
+  </div>
+  <p>That's the whole rhythm: you live in the dashboard, and the fleet moves everything durable down into the Compendium. You never do the filing.</p>
+
+  <h3>Who owns what</h3>
+  <ul class="pts">
+    <li><b>Notion owns live state:</b> task status, next actions, kanban positions, dates.</li>
+    <li><b>The wiki owns durable knowledge:</b> why a decision was made, a person's history, project rationale.</li>
+    <li><b>The one firm rule:</b> Claude never writes "current status" prose into wiki pages. Status drifts, and drifted pages rot a wiki. This line keeps both layers trustworthy.</li>
+  </ul>
+
+  <h3>See it in motion</h3>
+  <p>The dashboard's design is modeled on the <a href="https://productivesetups.gumroad.com/l/headquarters" target="_blank" rel="noopener">Headquarters template by Productive Setups</a> — the Eisenhower prioritization, Buckets, and the review rhythm trace back there. My version cuts a lot (no time tracker, no journaling system, no Order tab) and adds the Claude wiring. Its <a href="https://youtu.be/z4Ce-IKXZhM" target="_blank" rel="noopener">video walkthrough</a> is the best moving-picture tour of how a dashboard like this feels to use day-to-day — worth 30 minutes. If you want the full product it shows, that's the thing to buy.</p>
+  <div class="note">🗂️ <b>Get the template:</b> the exact dashboard — databases, properties, views, buttons — is a one-click duplicate in the <a href="#install" style="color:var(--accent)">install section</a>. It ends with a "Wire up Claude" section that tells your Claude how to connect to your copy.</div>
+</div></section>
+
+<section id="fleet"><div class="wrap">
+  <h2>Pillar 3 — The Fleet <span class="chip">scheduled tasks</span></h2>
+  <p class="lede">Cowork can run Claude on a schedule, unattended. The fleet is six task prompts refined over months of real use. Here's a working day — and a working month — with the fleet on:</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the fleet through a day and a month">
+      <line class="tick" x1="40" y1="60" x2="720" y2="60"/>
+      <circle cx="90" cy="60" r="6" fill="var(--accent)"/>
+      <text class="lbl" x="90" y="34" text-anchor="middle">8:30 am</text>
+      <text class="sub" x="90" y="84" text-anchor="middle">meeting hydration</text>
+      <text class="sub" x="90" y="99" text-anchor="middle">calendar → Notion pages</text>
+      <circle cx="300" cy="60" r="6" fill="var(--ink-soft)"/>
+      <text class="lbl" x="300" y="34" text-anchor="middle">your workday</text>
+      <text class="sub" x="300" y="84" text-anchor="middle">meetings, tasks, notes</text>
+      <circle cx="490" cy="60" r="6" fill="var(--accent)"/>
+      <text class="lbl" x="490" y="34" text-anchor="middle">4:30 pm</text>
+      <text class="sub" x="490" y="84" text-anchor="middle">daily sync</text>
+      <text class="sub" x="490" y="99" text-anchor="middle">mirrors · wiki facts · evidence</text>
+      <circle cx="660" cy="60" r="6" fill="var(--accent)"/>
+      <text class="lbl" x="660" y="34" text-anchor="middle">Fri 2 pm</text>
+      <text class="sub" x="660" y="84" text-anchor="middle">weekly review</text>
+      <line class="tick" x1="40" y1="150" x2="720" y2="150"/>
+      <circle cx="150" cy="150" r="6" fill="var(--accent-soft)"/>
+      <text class="lbl" x="150" y="128" text-anchor="middle">1st Friday</text>
+      <text class="sub" x="150" y="172" text-anchor="middle">monthly review</text>
+      <circle cx="380" cy="150" r="6" fill="var(--accent-soft)"/>
+      <text class="lbl" x="380" y="128" text-anchor="middle">mid-month</text>
+      <text class="sub" x="380" y="172" text-anchor="middle">performance check-in</text>
+      <circle cx="610" cy="150" r="6" fill="var(--accent-soft)"/>
+      <text class="lbl" x="610" y="128" text-anchor="middle">each quarter</text>
+      <text class="sub" x="610" y="172" text-anchor="middle">quarterly review</text>
+    </svg>
+    <div class="cap">Top line: every working day. Bottom line: the longer rhythm that turns daily records into reviews — and reviews into your performance-review case.</div>
+  </div>
+  <div class="ladder">
+    <div class="rung"><span class="lvl">Morning · Level 2 (needs calendar wiring)</span>
+      <h4>Meeting hydration — 8:30 am, weekdays</h4>
+      <p>Reads your next seven days of calendar and prepares a Notion page for every meeting: agenda pulled in, a talking-points section waiting, recurring series linked to their previous meeting. Careful by design — reschedules update pages instead of duplicating, cancellations get flagged, and nothing you've typed is ever overwritten.</p>
+      <div class="files">template: <a href="kit/meeting-hydration.md">meeting-hydration.md</a></div></div>
+    <div class="rung"><span class="lvl">Afternoon · Level 1 — start here</span>
+      <h4>Daily sync — ~4:30 pm, weekdays</h4>
+      <p>The workhorse. Mirrors the day's meeting notes into your Compendium, surfaces facts worth filing to the wiki (you approve or skip each), watches completed tasks for evidence-log material, and appends the day's finished tasks to a monthly ledger. Ten minutes of reading its report replaces an hour of bookkeeping.</p>
+      <div class="files">template: <a href="kit/daily-sync.md">daily-sync.md</a></div></div>
+    <div class="rung"><span class="lvl">Friday · Level 1 — start here</span>
+      <h4>Weekly review — Friday 2 pm</h4>
+      <p>Reads the week — closed tasks, meeting outcomes, project changes — and pre-drafts a review so your part takes ten or fifteen minutes: three standing reflection questions plus one or two bespoke ones earned from what actually happened. Also rolls the week's signals into a Patterns file for the longer reviews to mine.</p>
+      <div class="files">template: <a href="kit/weekly-review.md">weekly-review.md</a></div></div>
+    <div class="rung"><span class="lvl">Monthly and beyond · Level 3</span>
+      <h4>Monthly review · mid-month check-in · quarterly review</h4>
+      <p>The monthly review turns four weeklies into themes and goal progress. The mid-month check-in asks nine targeted questions — informed by what it already found, so it never asks cold. The quarterly review walks your goals one by one and promotes long-running patterns into the evidence log. By review season, your case has been writing itself for months.</p>
+      <div class="files">templates: <a href="kit/monthly-review.md">monthly-review.md</a> · <a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a> · <a href="kit/quarterly-review.md">quarterly-review.md</a></div></div>
+  </div>
+  <p>Every template carries months of quiet engineering you shouldn't have to rediscover:</p>
+  <ul class="pts">
+    <li><b>Reruns never duplicate</b> — each task checks what already exists before creating anything.</li>
+    <li><b>Notion calls are paced</b> — no rate-limit meltdowns on busy days.</li>
+    <li><b>Lookback windows self-heal</b> — a missed day gets caught by the next run automatically.</li>
+    <li><b>Unattended runs never stall</b> — anything ambiguous gets flagged in the report instead of waiting on you.</li>
+    <li><b>"Fill these in first" + "Adapting this"</b> — every template opens with its placeholders and closes with variations.</li>
+  </ul>
+  <p>Start with the Level 1 pair; add the rest as each becomes routine.</p>
+</div></section>
+
+<section id="loop"><div class="wrap">
+  <h2>The habit that compounds <span class="chip">skills</span></h2>
+  <p class="lede">The pillars stay alive because of two habits, both available as one-click skills in the Claude desktop app (Settings → Capabilities).</p>
+  <div class="flow">
+    <span class="step">You work, Claude helps</span><span class="arr">→</span>
+    <span class="step">daily sync files the facts</span><span class="arr">→</span>
+    <span class="step">"audit this session"</span><span class="arr">→</span>
+    <span class="step">rules &amp; wiki get sharper</span><span class="arr">→</span>
+    <span class="step">next session starts ahead</span>
+  </div>
+  <h3>🔍 Session audit — the flywheel</h3>
+  <p>At the end of a real working session, say <b>"audit this session."</b> Claude re-reads the conversation and runs four passes, then presents everything as a proposal you approve item by item:</p>
+  <div class="three">
+    <div class="minicard"><h4>1 · Rule capture</h4><p>Did you correct its behavior? That's a candidate CLAUDE.md rule — scoped to the workstation that triggered it.</p></div>
+    <div class="minicard"><h4>2 · Wiki capture</h4><p>Did the session produce knowledge worth keeping? Propose the pages to file.</p></div>
+    <div class="minicard"><h4>3 · Attachment sweep</h4><p>Did you share files that were treated as one-off input but are worth ingesting?</p></div>
+    <div class="minicard"><h4>4 · Lint</h4><p>Do the wiki pages touched today contradict anything? Stale claims, missing links?</p></div>
+  </div>
+  <p>Every "yes" makes every future session a little better. This is the single habit that separates a Claude that compounds from a Claude that resets.</p>
+  <h3>🔥 Grill me — the pressure test</h3>
+  <p>Before a big decision or design, say <b>"grill me."</b> Claude interviews you patiently but relentlessly — one branch of the decision at a time, with its own recommendation attached to each question — until the plan has no unexamined assumptions. Like a thoughtful colleague who won't let you hand-wave. (This very page was designed under grilling.)</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install it <span class="chip">a guided hour</span></h2>
+  <p class="lede">Three steps, and your Claude does nearly all the work — it interviews you, builds the folder system, wires up Notion, and offers to schedule the fleet. The folder setup is a real conversation (workstations, preferences, key people), so give it an unhurried hour.</p>
+  <div class="install-steps">
+    <div class="ist"><h4>Get Claude ready</h4><p>Install the <b>Claude desktop app</b> on a paid plan (Pro is enough), open <b>Cowork mode</b>, and select an empty folder — name it <code>Compendium</code>. Connect the <b>Notion</b> connector (and <b>Google Calendar</b> if you want morning meeting hydration).</p></div>
+    <div class="ist"><h4>Duplicate the Notion dashboard</h4><p><b>The dashboard template is shared privately — ask me for the link.</b> Duplicate it into your own workspace, then give the Notion connector access to your copy. Heads up on lineage: my dashboard is a trimmed-down homage to the Headquarters template (credited below) — if you want the full product with its time tracker, journaling system, and Order tab, buy the original or build your own from its ideas.</p></div>
+    <div class="ist"><h4>Paste the bootstrap prompt</h4><p>Copy the prompt below into your Cowork session. Claude fetches the kit from this site, walks you through the setup conversation, and takes it from there.</p></div>
+  </div>
+  <div class="copywrap">
+    <button class="copybtn" id="copyBoot">Copy prompt</button>
+    <pre id="bootPre">Loading the bootstrap prompt…</pre>
+  </div>
+  <div class="note">📦 <b>The whole kit, browsable:</b> <a href="kit/llm-wiki-hq-system.md">llm-wiki-hq-system.md</a> (the folder-system manual) · <a href="kit/bootstrap.md">bootstrap.md</a> · <a href="kit/CLAUDE-template.md">CLAUDE-template.md</a> · <a href="kit/MEMORY-template.md">MEMORY-template.md</a> · <a href="kit/meeting-hydration.md">meeting-hydration.md</a> · <a href="kit/daily-sync.md">daily-sync.md</a> · <a href="kit/weekly-review.md">weekly-review.md</a> · <a href="kit/monthly-review.md">monthly-review.md</a> · <a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a> · <a href="kit/quarterly-review.md">quarterly-review.md</a></div>
+  <h3>Questions you probably have</h3>
+  <details><summary>I've barely used Claude. Can I really run this?</summary><div class="body"><p>Yes — that's who this page is written for. The bootstrap is a conversation, not a config file: your Claude asks questions in plain English and builds everything itself. Start with the folder system and the two Level 1 tasks. The orientation section covers every concept the setup mentions. The first couple of weeks feel like light note-taking; around week six, the system starts handing you things before you ask.</p></div></details>
+  <details><summary>Do I need all three pillars?</summary><div class="body"><p>No. The Compendium alone is transformative — it's the memory. Add the Notion dashboard when you want a visual state layer, and the fleet piece by piece as each part earns its keep. The bootstrap asks what you want and never installs more than you say.</p></div></details>
+  <details><summary>Why plain files instead of putting everything in Notion?</summary><div class="body"><p>Files are fast and cheap for Claude to read, survive any tool change, work offline, and can be version-controlled. Notion is wonderful as the glass — the thing humans glance at — but the durable knowledge lives in files you own. The system deliberately mirrors Notion content down to markdown so nothing is hostage to any single tool.</p></div></details>
+  <details><summary>What does this cost to run?</summary><div class="body"><p>A Pro plan ($20/month) covers it. The fleet runs on Sonnet and is engineered to be light: it skips unchanged work, reads local mirrors instead of re-querying Notion, and keeps reviews file-first. Most days it uses a few cents' worth of your plan's allowance.</p></div></details>
+  <details><summary>Is my work data safe in this?</summary><div class="body"><p>The Compendium lives on your machine, in files you can read. The constitution includes an explicit rule keeping sensitive content (HR, compensation, health) out of the wiki, and flags anything sensitive before storing it. The system is also recall-only by design: it never sends email or acts on external services beyond the Notion and calendar wiring you approve.</p></div></details>
+  <details><summary>Something broke, or Claude improvised. Now what?</summary><div class="body"><p>Every task template ends with an "Adapting this" section, and everything is plain text — read it, edit it, tell your Claude what you changed. When you correct its behavior, say "remember this" so the correction becomes a rule and never recurs. That isn't the system failing; that's how it's built to improve.</p></div></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p>The Compendium Method · assembled by Flux · built with gratitude on <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Andrej Karpathy's LLM-Wiki</a>, <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Jeff Su's Cowork Toolkit</a>, and the <a href="https://productivesetups.gumroad.com/l/headquarters" target="_blank" rel="noopener">Headquarters</a> dashboard ideas.</p>
+  <p style="margin-top:6px">Built with Claude, naturally.</p>
+</div></footer>
+
+<script type="text/plain" id="bootFallback">
+You are installing **The Compendium Method** — a Claude-powered work system with three parts: a local folder workspace that acts as your long-term memory (the LLM-Wiki + HQ system), a Notion dashboard for live state, and a fleet of scheduled tasks. Kit files live at {{KIT_BASE_URL}}/kit/ — fetch them as you need them. Be warm and unhurried; this user may be new to Claude. Move step by step, explain what you're doing as you go, and never write a file before the answers that fill it are collected.
+
+## Step 0 — Preflight
+
+Check and tell me the result of each:
+1. Do you have file access to a folder (Cowork with a selected folder)? If not, ask me to select an empty folder named something like `Compendium`.
+2. Is the Notion connector available? If not, point me to Settings → Connectors → Notion, and continue — Notion wiring can happen later.
+3. Optional: Google Calendar connector (needed only for the meeting-hydration task).
+
+## Step 1 — Build the folder workspace (the heart of the system)
+
+Fetch {{KIT_BASE_URL}}/kit/llm-wiki-hq-system.md and read the whole document. Its **Part 2 is written to you**: follow it conversationally, exactly as it instructs — confirm the root folder and workspace name, create the scaffolding, write the root CLAUDE.md and MEMORY.md by interviewing me (preferences, key contacts, current focus), create my first workstations (no more than 4), and explain the wiki's Ingest / Query / Lint operations in plain English. Honor its meta-rules: ask rather than assume for personal content, don't auto-populate the wiki, and confirm before writing files in batches. Budget a real conversation for this — it's the step that makes everything else work.
+
+## Step 2 — Notion dashboard (live state layer)
+
+1. Ask me for the Work Dashboard template link — Flux shares it privately {{NOTION_TEMPLATE_URL}}. Tell me to duplicate it into my own workspace and give the Notion connector access to my copy.
+2. Fetch my duplicated page and list each database's data source ID.
+3. Fetch {{KIT_BASE_URL}}/kit/CLAUDE-template.md — it contains the **Notion + fleet addendum sections**. Append them to my root CLAUDE.md with the DB IDs and placeholders filled in.
+4. Sanity-check: confirm My Task List has the `" "` checkbox property (a single space), plus the Urgency and Importance selects.
+
+If I skipped Notion in Step 0, record "Notion wiring pending" in MEMORY.md and move on.
+
+## Step 3 — Scheduled tasks (the fleet)
+
+The system doc advises using the core system for 2–3 weeks before adding automation — that advice is right for *custom* automations. The two Level 1 tasks below are pre-built and generic, so they're safe to start on day one if I want them; ask me which I'd like now and note the rest for later.
+
+In chronological order through a working day/cycle:
+- **Morning:** {{KIT_BASE_URL}}/kit/meeting-hydration.md — calendar → Notion meeting pages (Level 2: needs Google Calendar; skip on day one unless I insist)
+- **Afternoon:** {{KIT_BASE_URL}}/kit/daily-sync.md — meeting mirrors + wiki facts + evidence candidates (Level 1)
+- **Friday:** {{KIT_BASE_URL}}/kit/weekly-review.md — the reflection ritual (Level 1)
+- **Monthly and beyond (Level 3, add later):** {{KIT_BASE_URL}}/kit/monthly-review.md, {{KIT_BASE_URL}}/kit/quarterly-review.md, {{KIT_BASE_URL}}/kit/monthly-perf-checkin.md
+
+For each task I choose: fetch the template, fill its placeholders (including DB IDs from Step 2), save the filled copy into a `fleet/` folder at the root, and offer to schedule it at my preferred times. Use the saved file contents as the scheduled task's prompt. Confirm each schedule with me before creating it.
+
+## Step 4 — Skills
+
+Tell me to install two skills from Settings → Capabilities (you cannot install them for me):
+- **session audit** — end-of-session scan that proposes saving corrections/decisions to the right file. This is the compounding loop; my root CLAUDE.md (from Step 1) already documents the four passes.
+- **grill me** — relentless plan-stress-testing interview. Use before big decisions.
+
+## Step 5 — First run
+
+1. Append the first entry to the root `wiki/log.md`: today's date + "Compendium bootstrapped via The Compendium Method."
+2. Ask me to tell you one real thing about my work (a project, a person, a decision) — route it to the right workstation and file it properly per the wiki rules.
+3. Recap what's installed and what's pending, then hand off with the system doc's advice: work normally, correct me freely (corrections become rules), say "audit this session" at the end of real sessions, and add the remaining fleet tasks once the core feels routine.
+</script>
+<script>
+(function(){
+  const root=document.documentElement, btn=document.getElementById('themeToggle');
+  const saved=localStorage.getItem('cm-theme');
+  const sys=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  let theme=saved||sys; apply(theme);
+  btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('cm-theme',theme);apply(theme);});
+  function apply(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️':'🌙';}
+
+  const NOTION_URL='(the private template link from Flux — ask him if you don\'t have it)';
+  const local=(location.origin==='null'||location.protocol==='file:');
+  const base=local?'{{KIT_BASE_URL}}':new URL('.',location.href).href.replace(/\/+$/,'');
+  const pre=document.getElementById('bootPre');
+  const sub=t=>t.replaceAll('{{KIT_BASE_URL}}',base).replaceAll('{{NOTION_TEMPLATE_URL}}',NOTION_URL).trim();
+  pre.textContent=sub(document.getElementById('bootFallback').textContent);
+  if(!local){fetch('kit/bootstrap.md').then(r=>r.text()).then(t=>{
+    const body=t.split('---').slice(1).join('---');
+    if(body.trim().length>200) pre.textContent=sub(body);
+  }).catch(()=>{});}
+  document.getElementById('copyBoot').addEventListener('click',e=>{
+    navigator.clipboard.writeText(pre.textContent).then(()=>{e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy prompt',1600);});
+  });
+})();
+</script>
+</body>
+</html>
