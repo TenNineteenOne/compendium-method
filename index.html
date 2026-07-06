@@ -142,41 +142,173 @@ footer{padding:48px 0 64px;text-align:center;color:var(--ink-soft);font-size:.9r
   <p>Claude is an AI assistant made by Anthropic. You give it instructions in ordinary language — typed or spoken — and it reads, writes, researches, organizes, and builds things for you. The versions below are all "the same Claude"; what differs is <i>where</i> it runs and <i>what it can touch</i>.</p>
 
   <h3>The three ways to use Claude</h3>
-  <table>
-    <tr><th>App</th><th>What it is</th><th>When you'd use it</th></tr>
-    <tr><td><b>Claude (web &amp; mobile)</b></td><td>The chat interface at claude.ai and the phone app.</td><td>Quick questions, drafting, thinking out loud. The "occasional chatbot" mode most people know.</td></tr>
-    <tr><td><b>Cowork (desktop app)</b></td><td>Claude working with a real folder on your computer, plus connectors (Notion, Google Calendar…), skills, and scheduled tasks.</td><td><b>Where this system lives.</b> Folder access = memory. Connectors = the dashboard. Scheduled tasks = the fleet.</td></tr>
-    <tr><td><b>Claude Code (terminal)</b></td><td>Claude in your command line. Built for developers, usable by anyone comfortable typing a command.</td><td>Occasional power-ups, like publishing this site. Not required for the system.</td></tr>
-  </table>
+  <div class="diagram">
+    <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One Claude, three homes: chat on web and mobile, Cowork on desktop where this system lives, and Claude Code in the terminal">
+      <rect class="box" x="20" y="116" width="180" height="78" rx="14"/>
+      <text class="lbl" x="110" y="148" text-anchor="middle">🧠 Claude</text>
+      <text class="sub" x="110" y="168" text-anchor="middle">same brain, three homes</text>
+      <path class="edgesoft" d="M200 140 C250 120 260 70 296 58"/>
+      <path class="edge" d="M200 155 H292"/>
+      <path class="edgesoft" d="M200 170 C250 190 260 240 296 252"/>
+      <rect class="box" x="300" y="16" width="440" height="84" rx="12"/>
+      <text class="lbl" x="320" y="42">💬 Claude — web &amp; mobile</text>
+      <text class="sub" x="320" y="62">quick questions, drafting, thinking out loud</text>
+      <text class="sub" x="320" y="80">can touch: just the conversation — and it forgets when the chat ends</text>
+      <rect class="box boxa" x="300" y="112" width="440" height="90" rx="12"/>
+      <text class="lbl" x="320" y="138">🖥️ Cowork — the desktop app · ★ this system lives here</text>
+      <text class="sub" x="320" y="158">can touch: a real folder on your computer · Notion · your calendar · a schedule</text>
+      <text class="sub" x="320" y="176">folder = the memory · connectors = the dashboard · scheduled tasks = the fleet</text>
+      <rect class="box" x="300" y="214" width="440" height="84" rx="12"/>
+      <text class="lbl" x="320" y="240">⌨️ Claude Code — the terminal</text>
+      <text class="sub" x="320" y="260">can touch: your whole computer — runs commands, publishes sites, moves files</text>
+      <text class="sub" x="320" y="278">occasional power-ups; not required for this system</text>
+    </svg>
+    <div class="cap">Same Claude everywhere — what changes is what it's allowed to touch. More reach, more power.</div>
+  </div>
   <div class="note">💡 The one takeaway: <b>chat forgets, Cowork can remember.</b> A chat ends and its contents are effectively gone. In Cowork, anything worth keeping gets written to a file — and files persist.</div>
 
   <h3>Models — which brain to pick</h3>
   <p>The picker at the bottom of the chat box offers a few model sizes. Names change every few months; the tiers don't:</p>
-  <table>
-    <tr><th>Tier</th><th>Currently called</th><th>Use it for</th></tr>
-    <tr><td><b>Fast &amp; light</b></td><td>Haiku</td><td>Quick lookups, simple transformations. You'll rarely pick it by hand.</td></tr>
-    <tr><td><b>Everyday workhorse</b></td><td>Sonnet</td><td><b>The default.</b> Everything in this system — including the whole fleet — runs well on Sonnet.</td></tr>
-    <tr><td><b>Deepest reasoning</b></td><td>Opus (and newer top-tier models)</td><td>The hardest problems. Slower, drains your allowance faster — escalate when it matters, not by default.</td></tr>
-  </table>
+  <div class="diagram">
+    <svg viewBox="0 0 760 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three model tiers shown as ascending bars: Haiku fast and light, Sonnet the everyday default, Opus the deepest reasoning that drains your budget fastest">
+      <line class="tick" x1="40" y1="185" x2="720" y2="185"/>
+      <rect class="box" x="70" y="135" width="160" height="50" rx="8"/>
+      <text class="lbl" x="150" y="125" text-anchor="middle">Haiku</text>
+      <text class="sub" x="150" y="164" text-anchor="middle">fast &amp; light</text>
+      <rect class="box boxa" x="300" y="85" width="160" height="100" rx="8"/>
+      <text class="lbl" x="380" y="75" text-anchor="middle">Sonnet ★ the default</text>
+      <text class="sub" x="380" y="126" text-anchor="middle">the everyday workhorse —</text>
+      <text class="sub" x="380" y="143" text-anchor="middle">this whole system, fleet</text>
+      <text class="sub" x="380" y="160" text-anchor="middle">included, runs on it</text>
+      <rect class="box" x="530" y="35" width="160" height="150" rx="8"/>
+      <text class="lbl" x="610" y="25" text-anchor="middle">Opus &amp; top tiers</text>
+      <text class="sub" x="610" y="96" text-anchor="middle">deepest reasoning</text>
+      <text class="sub" x="610" y="113" text-anchor="middle">for the hardest problems</text>
+      <text class="sub" x="610" y="130" text-anchor="middle">slower · escalate when it</text>
+      <text class="sub" x="610" y="147" text-anchor="middle">matters, not by default</text>
+      <text class="sub" x="150" y="212" text-anchor="middle">budget drain per message:</text>
+      <text class="lbl" x="150" y="234" text-anchor="middle" fill="var(--accent)">▪</text>
+      <text class="lbl" x="380" y="234" text-anchor="middle" fill="var(--accent)">▪ ▪</text>
+      <text class="lbl" x="610" y="234" text-anchor="middle" fill="var(--accent)">▪ ▪ ▪ ▪ ▪</text>
+      <text class="sub" x="380" y="212" text-anchor="middle">moderate — the sweet spot</text>
+      <text class="sub" x="610" y="212" text-anchor="middle">the big gulp</text>
+    </svg>
+    <div class="cap">Taller = deeper thinking, but also a bigger bite out of your usage budget. Sonnet is the sweet spot, which is why the fleet lives there.</div>
+  </div>
+
+  <h3>The meter — how usage limits actually work</h3>
+  <p>Paid plans aren't unlimited; they meter you with two refilling budgets. Knowing how the meter works removes all the mystery when Claude says "limit reached":</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels: a day showing usage filling a rolling five-hour window, hitting the cap, and refilling; a week showing usage accumulating toward a weekly ceiling; and the same hour of work drawn on three models, where Haiku barely dents the budget, Sonnet is moderate, and Opus takes a big gulp">
+      <text class="lbl" x="40" y="22">⏳ Your day — usage lives in a rolling 5-hour window</text>
+      <rect class="box" x="40" y="38" width="680" height="28" rx="8"/>
+      <rect x="42" y="40" width="268" height="24" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <rect x="312" y="40" width="66" height="24" rx="6" fill="var(--bg-soft)" stroke="var(--line)" stroke-width="1"/>
+      <line x1="380" y1="34" x2="380" y2="70" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="382" y="40" width="120" height="24" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <text class="sub" x="44" y="82">8:00 am</text>
+      <text class="sub" x="380" y="82" text-anchor="middle">1:00 pm — window resets</text>
+      <text class="sub" x="716" y="82" text-anchor="end">6:00 pm</text>
+      <text class="sub" x="176" y="57" text-anchor="middle" fill="var(--ink)">busy morning, tank draining…</text>
+      <text class="sub" x="345" y="57" text-anchor="middle">⛔ wait</text>
+      <text class="sub" x="444" y="57" text-anchor="middle" fill="var(--ink)">fresh tank</text>
+      <text class="sub" x="40" y="106">hit the cap at 11:40? nothing is broken — the window refills on its own, and lighter afternoon use never hits it at all</text>
+
+      <text class="lbl" x="40" y="152">📆 Your week — a second, slower ceiling on top</text>
+      <rect class="box" x="40" y="168" width="680" height="28" rx="8"/>
+      <rect x="42" y="170" width="90" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1" rx="6"/>
+      <rect x="134" y="170" width="120" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <rect x="256" y="170" width="70" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <rect x="328" y="170" width="130" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <rect x="460" y="170" width="60" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1" rx="6"/>
+      <line x1="668" y1="160" x2="668" y2="204" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="sub" x="668" y="216" text-anchor="middle">weekly ceiling</text>
+      <text class="sub" x="86" y="212" text-anchor="middle">Mon</text>
+      <text class="sub" x="194" y="212" text-anchor="middle">Tue</text>
+      <text class="sub" x="291" y="212" text-anchor="middle">Wed</text>
+      <text class="sub" x="393" y="212" text-anchor="middle">Thu</text>
+      <text class="sub" x="490" y="212" text-anchor="middle">Fri</text>
+      <text class="sub" x="40" y="240">every session adds up here — a heavy week can reach this ceiling even if no single window did; it resets once a week</text>
+
+      <text class="lbl" x="40" y="288">⚖️ The same hour of work, on three different models</text>
+      <text class="sub" x="40" y="316">Haiku</text>
+      <rect class="box" x="150" y="302" width="570" height="20" rx="6"/>
+      <rect x="152" y="304" width="70" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <text class="sub" x="238" y="316">barely dents the budget</text>
+      <text class="sub" x="40" y="352">Sonnet ★</text>
+      <rect class="box" x="150" y="338" width="570" height="20" rx="6"/>
+      <rect x="152" y="340" width="180" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <text class="sub" x="348" y="352">the sweet spot — the whole fleet lives here</text>
+      <text class="sub" x="40" y="388">Opus</text>
+      <rect class="box" x="150" y="374" width="570" height="20" rx="6"/>
+      <rect x="152" y="376" width="500" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+      <text class="sub" x="664" y="388">big gulp</text>
+      <text class="sub" x="40" y="424">save the big model for the problems that deserve it — actual burn also varies with conversation length,</text>
+      <text class="sub" x="40" y="442">attachments, and effort settings (proportions here are illustrative)</text>
+    </svg>
+    <div class="cap">One mental model: a small tank that refills every 5 hours, a big tank that resets weekly, and your model choice sets how fast both drain.</div>
+  </div>
+  <p>Three practical takeaways: check <b>Settings → Usage</b> in the app to see both progress bars whenever you're curious; do everyday work on <b>Sonnet</b> so the big-gulp models are there when you need them; and this is why the fleet is deliberately Sonnet-only and light — it sips from your budget instead of drinking it. Max plans widen the session tank (5× or 20× Pro's) and add per-tier weekly buckets, which is exactly who they're for.</p>
 
   <h3>Plans — what you need to run this</h3>
-  <ul class="pts">
-    <li><b>Free</b> — fine for tasting Claude, but Cowork needs a paid plan.</li>
-    <li><b>Pro ($20/mo)</b> — <b>enough for everything on this page.</b> The fleet is deliberately light. Start here.</li>
-    <li><b>Max ($100–200/mo)</b> — for people who work inside Claude heavily all day. Upgrade only if you hit Pro's limits regularly.</li>
-    <li><b>Team / Enterprise</b> — the workplace versions. If your company provides Claude, everything here works the same.</li>
-  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan ladder: Free to taste, Pro twenty dollars runs this whole system, Max for heavy all-day use, Team and Enterprise provided by work">
+      <line class="tick" x1="30" y1="170" x2="730" y2="170"/>
+      <rect class="box" x="40" y="120" width="150" height="50" rx="10"/>
+      <text class="lbl" x="115" y="142" text-anchor="middle">Free</text>
+      <text class="sub" x="115" y="160" text-anchor="middle">taste it · no Cowork</text>
+      <rect class="box boxa" x="220" y="85" width="160" height="85" rx="10"/>
+      <text class="lbl" x="300" y="110" text-anchor="middle">Pro · $20/mo ★</text>
+      <text class="sub" x="300" y="130" text-anchor="middle">start here — runs</text>
+      <text class="sub" x="300" y="146" text-anchor="middle">everything on this page</text>
+      <rect class="box" x="410" y="55" width="160" height="115" rx="10"/>
+      <text class="lbl" x="490" y="80" text-anchor="middle">Max · $100–200/mo</text>
+      <text class="sub" x="490" y="100" text-anchor="middle">5× or 20× the session tank</text>
+      <text class="sub" x="490" y="116" text-anchor="middle">for all-day heavy use —</text>
+      <text class="sub" x="490" y="132" text-anchor="middle">upgrade only if Pro's</text>
+      <text class="sub" x="490" y="148" text-anchor="middle">limits actually bite</text>
+      <rect class="box" x="600" y="25" width="140" height="145" rx="10"/>
+      <text class="lbl" x="670" y="50" text-anchor="middle">Team / Ent.</text>
+      <text class="sub" x="670" y="70" text-anchor="middle">the workplace</text>
+      <text class="sub" x="670" y="86" text-anchor="middle">versions — if work</text>
+      <text class="sub" x="670" y="102" text-anchor="middle">provides Claude,</text>
+      <text class="sub" x="670" y="118" text-anchor="middle">everything here</text>
+      <text class="sub" x="670" y="134" text-anchor="middle">works the same</text>
+      <text class="sub" x="380" y="196" text-anchor="middle">prices as of mid-2026 · Cowork needs any paid plan + the desktop app</text>
+    </svg>
+    <div class="cap">Pro is genuinely enough — the whole system was designed to fit inside it.</div>
+  </div>
 
   <h3>Notion in ninety seconds</h3>
-  <ul class="pts">
-    <li><b>Pages</b> — every document is a page built from blocks. Pages nest inside pages.</li>
-    <li><b>Databases</b> — Notion's superpower: a spreadsheet where every row is itself a page you can open and write in.</li>
-    <li><b>Properties</b> — the columns: dates, checkboxes, dropdowns. (Our Urgency and Importance live here.)</li>
-    <li><b>Views</b> — the same rows shown as a table, kanban board, or calendar. One database, many lenses.</li>
-    <li><b>Relations</b> — links between rows in different databases, so a task can point at the meeting it came from.</li>
-    <li><b>Cost</b> — Notion's free plan is all you need for this system.</li>
-  </ul>
-  <p>The dashboard you'll duplicate later is just one page holding nine databases wired together with relations. That's it — you now know enough Notion.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of Notion: a page contains a database; its columns are properties; every row is itself a page; views show the same rows as table, board, or calendar; relations link rows across databases">
+      <rect class="box" x="20" y="14" width="460" height="290" rx="14"/>
+      <text class="lbl" x="40" y="42">📄 A page</text>
+      <text class="sub" x="130" y="42">everything in Notion is a page, built from blocks</text>
+      <rect class="box" x="40" y="60" width="420" height="150" rx="10"/>
+      <text class="lbl" x="56" y="84">🗃️ A database inside it — "My Task List"</text>
+      <line class="tick" x1="56" y1="100" x2="444" y2="100"/>
+      <text class="sub" x="56" y="116">☐ done   |   Task   |   Date   |   Urgency   |   Importance</text>
+      <line class="tick" x1="56" y1="136" x2="444" y2="136"/>
+      <text class="sub" x="56" y="154">☐  send the brief · Tue · ⏰ Urgent · ⚠️ Important</text>
+      <line class="tick" x1="56" y1="166" x2="444" y2="166"/>
+      <text class="sub" x="56" y="184">☐  draft the deck · Fri · Not urgent · Moved the needle</text>
+      <text class="sub" x="56" y="202">↑ every row is itself a page you can open and write in</text>
+      <text class="sub" x="250" y="230" text-anchor="middle">the columns are "properties" — dates, checkboxes, dropdowns</text>
+      <rect class="box" x="40" y="248" width="420" height="40" rx="10"/>
+      <text class="sub" x="250" y="273" text-anchor="middle">🔍 views — the same rows as a table, a kanban board, or a calendar</text>
+      <rect class="box" x="520" y="90" width="220" height="120" rx="10"/>
+      <text class="lbl" x="536" y="116">🗃️ Another database</text>
+      <text class="sub" x="536" y="136">"Meetings"</text>
+      <line class="tick" x1="536" y1="148" x2="724" y2="148"/>
+      <text class="sub" x="536" y="166">📅 vendor sync · Tue</text>
+      <path class="edge" d="M460 150 H512"/>
+      <text class="sub" x="486" y="140" text-anchor="middle">relation</text>
+      <text class="sub" x="630" y="192" text-anchor="middle">"send the brief" points at</text>
+      <text class="sub" x="630" y="204" text-anchor="middle">the meeting it came from</text>
+    </svg>
+    <div class="cap">That's all the Notion you need: pages hold databases, columns are properties, rows are pages, views are lenses, and relations wire databases together. The dashboard you'll duplicate is one page holding nine related databases. Notion's free plan covers it.</div>
+  </div>
 </div></section>
 
 <section id="voice"><div class="wrap">
@@ -188,14 +320,26 @@ footer{padding:48px 0 64px;text-align:center;color:var(--ink-soft);font-size:.9r
     <span class="step">clean text lands in Claude</span><span class="arr">→</span>
     <span class="step">Claude extracts the intent</span>
   </div>
-  <p>Why this matters more than it sounds:</p>
-  <ul class="pts">
-    <li><b>You speak ~150 words a minute and type ~40.</b> Voice isn't just faster — it removes the bottleneck that makes you compress.</li>
-    <li><b>More context in, better answers out.</b> When typing is cheap enough to skip, you skip the details. When you talk, you naturally include who's involved, what you tried, what you actually care about — exactly what Claude needs.</li>
-    <li><b>Rambling is fine.</b> Claude is exceptionally good at pulling intent out of spoken-word run-ons. "Oh — the vendor call moved to Thursday and, um, I think Dana owns the follow-up now" becomes two filed facts and a to-do. No editing.</li>
-    <li><b>It powers the whole system.</b> Session debriefs, meeting afterthoughts, corrections — once the system below is running, nearly everything you feed it arrives by voice, in the time it takes to say it.</li>
-  </ul>
-  <p>Any good dictation tool works; WisprFlow is the one I use daily because it's system-wide, fast, and handles punctuation well.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Typing at 40 words per minute versus speaking at 150, and what that changes: a compressed typed prompt with missing context versus a spoken one where Claude extracts facts, owners, and to-dos">
+      <text class="lbl" x="40" y="28">⌨️ typing ~40 wpm</text>
+      <rect x="40" y="38" width="176" height="18" rx="9" fill="var(--code-bg)" stroke="var(--line)"/>
+      <text class="lbl" x="40" y="86">🎙️ speaking ~150 wpm</text>
+      <rect x="40" y="96" width="660" height="18" rx="9" fill="var(--accent-bg)" stroke="var(--accent)"/>
+      <text class="sub" x="40" y="136">the bottleneck was never Claude — it's the keyboard, and it makes you compress away the context Claude needs</text>
+      <rect class="box" x="40" y="152" width="330" height="84" rx="12"/>
+      <text class="sub" x="56" y="176">what you type:</text>
+      <text class="lbl" x="56" y="198">"reschedule vendor stuff"</text>
+      <text class="sub" x="56" y="220">short, missing the who / when / why</text>
+      <rect class="box boxa" x="390" y="152" width="350" height="84" rx="12"/>
+      <text class="sub" x="406" y="172">what you say (messy is fine):</text>
+      <text class="sub" x="406" y="190">"oh — vendor call moved to Thursday, and, um,</text>
+      <text class="sub" x="406" y="205">I think Dana owns the follow-up now"</text>
+      <text class="lbl" x="406" y="226">→ Claude files 2 facts + 1 to-do. No editing.</text>
+    </svg>
+    <div class="cap">More context in, better answers out — and Claude is exceptionally good at pulling clean intent from spoken run-ons.</div>
+  </div>
+  <p>This is why voice comes first in the guide: once the system below is running, nearly everything you feed it — session debriefs, meeting afterthoughts, corrections — arrives by voice, in the time it takes to say it. Any good dictation tool works; WisprFlow is the one I use daily because it's system-wide, fast, and handles punctuation well.</p>
 </div></section>
 
 <section id="idea"><div class="wrap">
