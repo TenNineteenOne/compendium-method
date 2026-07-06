@@ -19,10 +19,10 @@ Fetch {{KIT_BASE_URL}}/kit/llm-wiki-hq-system.md and read the whole document. It
 
 ## Step 2 — Notion dashboard (live state layer)
 
-1. Ask me for the Work Dashboard template link — Flux shares it privately {{NOTION_TEMPLATE_URL}}. Tell me to duplicate it into my own workspace and give the Notion connector access to my copy.
+1. Ask me to paste the Work Dashboard template link {{NOTION_TEMPLATE_URL}} — and **wait until I have pasted a real notion.so / notion.site URL before going further**. If I do not have it yet, tell me to text Flux for it and pause here. Then tell me to duplicate it into my own workspace (Duplicate button, top-right) and give the Notion connector access to my copy.
 2. Fetch my duplicated page and list each database's data source ID.
 3. Fetch {{KIT_BASE_URL}}/kit/CLAUDE-template.md — it contains the **Notion + fleet addendum sections**. Append them to my root CLAUDE.md with the DB IDs and placeholders filled in.
-4. Sanity-check: confirm My Task List has the `" "` checkbox property (a single space), plus the Urgency and Importance selects.
+4. Sanity-check: confirm My Task List has the `" "` checkbox property (a single space), plus the Urgency and Importance selects. (This is your check, not the user's — verify it yourself and report; never ask them to find it.)
 
 If I skipped Notion in Step 0, record "Notion wiring pending" in MEMORY.md and move on.
 
