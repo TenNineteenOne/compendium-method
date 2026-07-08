@@ -7,19 +7,26 @@
 <meta name="description" content="A friendly, complete walkthrough of a Claude-powered work system: what Claude is, what Notion is, how to talk to both, and how to build a workspace where knowledge compounds instead of evaporating.">
 <meta name="robots" content="noindex, nofollow">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root{
-  --bg:#faf7f0; --bg-soft:#f3eee3; --card:#ffffff; --ink:#2a2520; --ink-soft:#6b6257;
-  --accent:#c2643c; --accent-soft:#e8c8b5; --accent-bg:#f7e8de;
-  --line:#e5ddcf; --code-bg:#f0eadc; --good:#4a7a52; --shadow:0 2px 12px rgba(60,45,30,.07);
+  --bg:#f5f0e7; --bg-soft:#f1eadc; --card:#fffdf8; --ink:#2c2620; --ink-soft:#5c5347;
+  --accent:#9c4329; --accent-soft:#dcae98; --accent-bg:#f3e2d8;
+  --line:#e3d8c4; --code-bg:#f2ead9; --good:#5a7d54; --shadow:0 1px 2px rgba(60,45,30,.05),0 8px 28px rgba(60,45,30,.06);
+  --petrol:#1f5f63; --petrol-soft:#3b7d80; --petrol-bg:#dcecec; --petrol-line:#bcd8d8;
+  --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 [data-theme="dark"]{
-  --bg:#1c1a17; --bg-soft:#232019; --card:#262320; --ink:#ece5da; --ink-soft:#a89d8e;
-  --accent:#d97e52; --accent-soft:#6b4531; --accent-bg:#33261e;
-  --line:#3a352d; --code-bg:#2e2a24; --good:#7fb287; --shadow:0 2px 14px rgba(0,0,0,.35);
+  --bg:#16120e; --bg-soft:#1b1611; --card:#201a14; --ink:#ece3d5; --ink-soft:#b8ac9a;
+  --accent:#d98a68; --accent-soft:#7a4a34; --accent-bg:#2c211a;
+  --line:#322a20; --code-bg:#262019; --good:#9fbf94; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  --petrol:#74b7ba; --petrol-soft:#8ecacc; --petrol-bg:#17302f; --petrol-line:#274744;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .3s,color .3s}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
 a,a:visited{color:var(--accent);text-decoration-color:var(--accent-soft);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--accent)}
 .wrap{max-width:900px;margin:0 auto;padding:0 24px}
@@ -65,8 +72,8 @@ ul.pts li::before{content:"▸";position:absolute;left:6px;color:var(--accent);f
 .minicard .tagline{display:inline-block;background:var(--accent-bg);color:var(--accent);font-size:.7rem;font-weight:700;border-radius:14px;padding:2px 10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
 .minicard.lit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft), var(--shadow)}
 .minicard.dim{opacity:.45}
-pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:.83rem;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.87em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:.83rem;line-height:1.55;font-family:var(--mono)}
+code{font-family:var(--mono);background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.87em;color:var(--accent)}
 pre code{background:none;padding:0}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .flow .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.86rem;box-shadow:var(--shadow)}
@@ -167,6 +174,20 @@ svg .tick{stroke:var(--line);stroke-width:1.5}
 .q .placed{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.8rem;margin-top:6px;animation:fadein .3s}
 #eisreset{font-size:.8rem;color:var(--accent);cursor:pointer;background:none;border:none;text-decoration:underline}
 footer{padding:44px 0 60px;text-align:center;color:var(--ink-soft);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* ============ Flux brand cohesion layer ============ */
+/* mono for kickers / labels / data, per brand type spec */
+nav .logo{font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;text-transform:uppercase;font-weight:600}
+.chip,.pillar .num,.minicard .tagline,.rung .lvl,.diagram .cap .b{font-family:var(--mono)}
+.hero h1{letter-spacing:-.03em;font-weight:700}
+.hero h1 em{font-style:italic}
+/* petrol = the disciplined second accent (interactive / annotation markers) */
+.try{background:var(--petrol-bg);color:var(--petrol);border:1px solid var(--petrol-line);white-space:nowrap}
+.annot{background:var(--petrol-bg);color:var(--petrol);border-color:var(--petrol-line)}
+/* D1 callout: soft top-to-bottom wash + clay left rule */
+.note{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-bg) 55%,var(--card)),var(--accent-bg));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-left:3px solid var(--accent);border-radius:12px}
+/* section chips: quiet pill, clay primary signal */
+.chip{border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
 </style>
 </head>
 <body>
