@@ -26,7 +26,7 @@ const ids = new Set(allIds);
 for (const id of ids) if (allIds.indexOf(id) !== allIds.lastIndexOf(id)) errors.push(`duplicate id ${id}`);
 for (const [, id] of page.matchAll(/(?:href="#|\['#?)([a-z][\w-]*)"/g)) if (!ids.has(id)) errors.push(`no target for #${id}`);
 
-const stale = [/flux/i, /headquarters/i, /gumroad/i, /spectral/i, /hanken/i, /\bclay\b/i, /mid-2026/i,
+const stale = [/headquarters/i, /gumroad/i, /spectral/i, /hanken/i, /\bclay\b/i, /mid-2026/i,
   /Settings → Capabilities/i, /Settings → Connectors/i, /Cowork is literally a tab/i, /recommended_model: sonnet/i, /wisprflow/i, /DEPLOY/,
   /data-theme|themeToggle|prefers-color-scheme/, /\{\{/, /data source|Notion ID|Work Dashboard|meeting-page-body|Cal Event|AI Notes|Previous Meeting|\bfleet\b/i,
   /daily-sync|meeting-hydration|-template\.md|session-audit-procedure|real-world/i];

@@ -324,7 +324,7 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
       <p>When you ask for something, Claude looks through the folder. It opens the notes that the request needs. Most notes are one of three kinds. The three rings at the top show them.</p>
       <p class="name">An orrery is a tabletop model of the sun and its planets. Turn it and you can see how everything moves. A compendium does that for your work.</p>
     </div>
-    <div class="folder" id="folder"><p>my-compendium/</p><h3 class="grp">About you</h3><ul class="files"><li><b>about-me.md</b><span>Who you are and what the studio does.</span></li><li><b>how-i-write.md</b><span>How you sound, so drafts sound like you.</span></li><li><b>my-week.md</b><span>Which days are for making, teaching and selling.</span></li></ul><h3 class="grp">What you have decided</h3><ul class="files"><li><b>decisions.md</b><span>What you have settled, and why.</span></li><li><b>prices.md</b><span>What each piece and each class costs.</span></li><li><b>policies.md</b><span>Returns, breakages and cancelled classes.</span></li><li><b>goals-this-year.md</b><span>What you are working towards.</span></li></ul><h3 class="grp">Your day-to-day work</h3><ul class="files"><li><b>suppliers.md</b><span>Who you buy from and how long they take.</span></li><li><b>thursday-class.md</b><span>The beginners’ class: when, how many, what they make.</span></li><li><b>customers.md</b><span>Regulars, commissions and who is waiting on what.</span></li><li><b>spring-market.md</b><span>Your stall, what sold last year, what to bring.</span></li><li><b>glaze-recipes.md</b><span>The recipes that worked, and the ones that did not.</span></li><li><b>kiln-log.md</b><span>What is firing and when it comes out.</span></li><li><b>website.md</b><span>What the site says and what needs updating.</span></li></ul></div>
+    <div class="folder" id="folder"><p>Compendium/</p><h3 class="grp">About you</h3><ul class="files"><li><b>about-me.md</b><span>Who you are and what the studio does.</span></li><li><b>how-i-write.md</b><span>How you sound, so drafts sound like you.</span></li><li><b>my-week.md</b><span>Which days are for making, teaching and selling.</span></li></ul><h3 class="grp">What you have decided</h3><ul class="files"><li><b>decisions.md</b><span>What you have settled, and why.</span></li><li><b>prices.md</b><span>What each piece and each class costs.</span></li><li><b>policies.md</b><span>Returns, breakages and cancelled classes.</span></li><li><b>goals-this-year.md</b><span>What you are working towards.</span></li></ul><h3 class="grp">Your day-to-day work</h3><ul class="files"><li><b>suppliers.md</b><span>Who you buy from and how long they take.</span></li><li><b>thursday-class.md</b><span>The beginners’ class: when, how many, what they make.</span></li><li><b>customers.md</b><span>Regulars, commissions and who is waiting on what.</span></li><li><b>spring-market.md</b><span>Your stall, what sold last year, what to bring.</span></li><li><b>glaze-recipes.md</b><span>The recipes that worked, and the ones that did not.</span></li><li><b>kiln-log.md</b><span>What is firing and when it comes out.</span></li><li><b>website.md</b><span>What the site says and what needs updating.</span></li></ul></div>
   </div>
 </section>
 
@@ -470,7 +470,7 @@ Then read 00_Resources/voice-principles.md and propose changes to it. Keep its h
 Show me the changes and wait for my yes.</pre>
   </div>
   <p>When you rewrite a draft from Claude, tell it to learn from the edit. You read and approve everything before it goes out.</p>
-  <p>This prompt is adapted from Jeff Su’s <a class="tap" href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
+  <p>This prompt is adapted from Jeff Su’s <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
 </section>
 
 <section id="loop" class="band">
@@ -503,6 +503,7 @@ Show me the changes and wait for my yes.</pre>
 <section id="install">
   <h2>Install it with the kit</h2>
   <p class="warn">Keep pay, HR, health and other people’s private details out of your compendium. Do not store passwords or other secrets in it.</p>
+  <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to save files in your folder. It tells Claude never to overwrite a file.</p>
   <ol class="steps">
     <li>Get a paid Claude plan. <a class="tap" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></li>
     <li>Download the Claude desktop app. <a class="tap" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></li>
@@ -510,26 +511,25 @@ Show me the changes and wait for my yes.</pre>
     <li>In the desktop app, give Claude access to that folder.
       <p>If you see <b>Chat</b> and <b>Cowork</b>, select <b>Cowork</b>. Then click <b>Project or folder</b> below the message box, then <b>Add folder</b>, and pick your folder.</p>
       <p>If you do not see them, look for the control that adds a folder to your session, and pick your folder.</p></li>
+    <li>Turn on code execution: go to <b>Settings &gt; Capabilities</b> and ensure that <b>Code execution and file creation</b> (called <b>Create and edit files</b> in the updated Settings layout) is enabled. Claude needs it to make files and to use skills.</li>
     <li><span data-nojs>Select and copy the prompt below.</span><span data-js hidden>Press <b>Copy install prompt</b> below.</span> Paste the text into Claude and send it.</li>
     <li>Answer Claude’s questions. Check each group of notes before you say yes.</li>
     <li>Add the two skills.
       <ol>
-        <li>Ask Claude to make a ZIP file of each skill and to show you where it is.</li>
-        <li>Turn on code execution: go to <b>Settings &gt; Capabilities</b> and ensure that <b>Code execution and file creation</b> (called <b>Create and edit files</b> in the updated Settings layout) is enabled.</li>
+        <li>Claude makes a ZIP file of each skill during setup. Note where each one is.</li>
         <li>Click <b>Plugins</b> in the sidebar.</li>
         <li>Click <b>Add</b>.</li>
         <li>Select <b>Upload plugin</b>.</li>
-        <li>Upload one ZIP file. Then do steps 3 to 6 for the other one.</li>
+        <li>Upload one ZIP file. Then do steps 2 to 5 for the other one.</li>
       </ol>
       <p>If you still see <b>Customize</b> in your sidebar, go to <b>Customize &gt; Skills</b>, click the <b>+</b> button, click <b>+ Create skill</b>, then select <b>Upload a skill</b>.</p></li>
     <li>Next time, give Claude access to the same folder again. Claude reads <code>CLAUDE.md</code> from that folder at the start.</li>
   </ol>
-  <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to save files in your folder. It tells Claude never to overwrite a file.</p>
   <div class="copybox">
     <button class="ctl" type="button" id="copyBoot" data-copy="bootPre" data-js hidden>Copy install prompt</button><span class="status" role="status"></span>
     <pre id="bootPre">You are installing **The Compendium Method**. A compendium is a folder of plain notes about my work. You read it before you answer, and you keep it up to date with my yes.
 
-The kit is at https://tennineteenone.github.io/compendium-method/kit/ and you fetch the files as you need them. When you save a kit file, save it verbatim. Do not shorten it or change its words.
+The kit is at https://tennineteenone.github.io/compendium-method/kit/ and you fetch the files as you need them. When you save a kit file, save it verbatim. Do not shorten it or change its words. If you cannot fetch a file word for word, tell me. Give me its link, ask me to paste the text, and wait. Never write it from memory.
 
 I may be new to Claude, so be warm and do not hurry. Work one step at a time and tell me what you are doing.
 
@@ -554,21 +554,22 @@ A skill is a saved set of instructions that you follow when I ask for it by name
 
 Save them verbatim inside the compendium, as `skills/session-audit/SKILL.md` and `skills/grill-me/SKILL.md`. Do not write to `~/.claude`. If a skill with the same name is already there, ask me: keep, merge, or stop.
 
-**In the Claude desktop app:** make one ZIP file of each skill folder, as `skills/session-audit.zip` and `skills/grill-me.zip`. If a ZIP file is already there, ask me first. Tell me the full path of each ZIP file on my computer. Then give me these steps.
+**In the Claude desktop app:** first ask me to turn on code execution: go to **Settings &gt; Capabilities** and ensure that **Code execution and file creation** (called **Create and edit files** in the updated Settings layout) is enabled. You need it to make files and I need it to use skills. Wait until I say it is on. Then make one ZIP file of each skill folder, as `skills/session-audit.zip` and `skills/grill-me.zip`. If a ZIP file is already there, ask me first. Tell me the full path of each ZIP file on my computer. Then give me these steps.
 
-1. Turn on code execution: go to **Settings &gt; Capabilities** and ensure that **Code execution and file creation** (called **Create and edit files** in the updated Settings layout) is enabled.
-2. Click **Plugins** in the sidebar.
-3. Click **Add**.
-4. Select **Upload plugin**.
-5. Upload one ZIP file. Then do steps 2 to 5 for the other one.
+1. Click **Plugins** in the sidebar.
+2. Click **Add**.
+3. Select **Upload plugin**.
+4. Upload one ZIP file. Then do steps 1 to 4 for the other one.
 
-If I still see **Customize** in my sidebar, give me these steps in place of steps 2 to 5.
+If I still see **Customize** in my sidebar, give me these steps in place of those steps.
 
 1. Go to **Customize &gt; Skills**.
 2. Click the **+** button.
 3. Click **+ Create skill**.
 4. Select **Upload a skill**.
 5. Upload one ZIP file. Then do the same for the other one.
+
+Wait until I say the uploads are done.
 
 **In Claude Code:** ask me first. If I say yes, copy the two files to `.claude/skills/session-audit/SKILL.md` and `.claude/skills/grill-me/SKILL.md` inside the compendium.
 
@@ -630,7 +631,7 @@ The four files:
 
 <section id="dashboard">
   <h2>Optional: a dashboard</h2>
-  <p>A compendium works without a dashboard. A dashboard could hold your tasks, meetings and projects on one screen. If you want one, build it in Notion. Then add the Notion connector on the <b>Plugins</b> page. A connector lets Claude reach another app. The kit does not include or support a dashboard.</p>
+  <p>A compendium works without a dashboard. A dashboard could hold your tasks, meetings and projects on one screen. If you want one, build it in Notion. If Notion is listed on the <b>Plugins</b> page, add it there. A connector lets Claude reach another app. The kit does not include or support a dashboard.</p>
 </section>
 
 <section id="faq">
@@ -796,7 +797,7 @@ if (!SNAP && !RM) { const io = new IntersectionObserver(es => { if (es[0].isInte
 
 /* ---------- the folder ---------- */
 const glyph = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">${[4, 7.5, 11].map((r, i) => `<circle cx="12" cy="12" r="${r}" style="stroke:var(${i === k ? '--accent' : '--line'})" stroke-width="${i === k ? 1.6 : 1}"/>`).join('')}<circle cx="12" cy="12" r="1.5" style="fill:var(--dim)"/></svg>`;
-document.getElementById('folder').innerHTML = '<p>my-compendium/</p>' + RINGS.map((g, k) => { const ns = NOTES.filter(n => n.ring === k);
+document.getElementById('folder').innerHTML = '<p>Compendium/</p>' + RINGS.map((g, k) => { const ns = NOTES.filter(n => n.ring === k);
   return `<h3 class="grp">${glyph(k)}${g.name} <small>${g.where.toLowerCase()}, ${ns.length} notes</small></h3><ul class="files">${ns.map(n => `<li><b>${n.f}</b><span>${n.d}</span></li>`).join('')}</ul>`; }).join('');
 
 /* ---------- the header marks where you are ---------- */
