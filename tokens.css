@@ -1,0 +1,33 @@
+/* Orrery brand tokens (Midnight + teal). Dark only. */
+:root {
+  color-scheme: dark;
+
+  /* core */
+  --ground: #0b1020;      /* page background, midnight navy */
+  --surface: #18213a;     /* raised cards and panels */
+  --text: #e8ebf4;
+  --dim: #98a0b8;         /* secondary text */
+  --line: #2c3757;        /* hairlines. Too faint for form-field borders: use --dim there */
+  --accent: #3fd6c8;      /* teal. The one accent */
+  --on-accent: #06201c;   /* text on a teal fill */
+
+  /* tonal steps */
+  --ground-2: #0f1730;
+  --surface-2: #202b4a;
+  --soft: #c9cfdf;        /* text one step down from --text */
+  --teal-soft: #8fe6dc;
+  --teal-wash: rgba(63,214,200,.15);
+
+  /* signal, not a second accent: only for the "without" or
+     "forgotten" state. If you cannot say what went wrong, it is teal. */
+  --rose: #f08aa8;
+
+  /* type */
+  --serif: "Sentient", Georgia, serif;                       /* display, headings, quoted requests */
+  --sans: "General Sans", system-ui, sans-serif;             /* body and UI */
+  --mono: "IBM Plex Mono", ui-monospace, monospace;          /* labels, file names, data */
+
+  /* shape */
+  --radius: 4px;          /* buttons, controls, panels */
+  --radius-pill: 999px;   /* choice pills only */
+}

@@ -1,1023 +1,983 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Compendium Method — a complete guide to working with Claude</title>
-<meta name="description" content="A friendly, complete walkthrough of a Claude-powered work system: what Claude is, what Notion is, how to talk to both, and how to build a workspace where knowledge compounds instead of evaporating.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<title>The Compendium Method. Give Claude a memory of your work.</title>
+<meta name="description" content="A free guide and install kit for a compendium: a folder of plain notes that Claude reads before it answers and keeps up to date.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="tokens.css" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-:root{
-  --bg:#f5f0e7; --bg-soft:#f1eadc; --card:#fffdf8; --ink:#2c2620; --ink-soft:#5c5347;
-  --accent:#9c4329; --accent-soft:#dcae98; --accent-bg:#f3e2d8;
-  --line:#e3d8c4; --code-bg:#f2ead9; --good:#5a7d54; --shadow:0 1px 2px rgba(60,45,30,.05),0 8px 28px rgba(60,45,30,.06);
-  --petrol:#1f5f63; --petrol-soft:#3b7d80; --petrol-bg:#dcecec; --petrol-line:#bcd8d8;
-  --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --serif:"Spectral",Georgia,"Times New Roman",serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-[data-theme="dark"]{
-  --bg:#16120e; --bg-soft:#1b1611; --card:#201a14; --ink:#ece3d5; --ink-soft:#b8ac9a;
-  --accent:#d98a68; --accent-soft:#7a4a34; --accent-bg:#2c211a;
-  --line:#322a20; --code-bg:#262019; --good:#9fbf94; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
-  --petrol:#74b7ba; --petrol-soft:#8ecacc; --petrol-bg:#17302f; --petrol-line:#274744;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
-a,a:visited{color:var(--accent);text-decoration-color:var(--accent-soft);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--accent)}
-.wrap{max-width:900px;margin:0 auto;padding:0 24px}
-#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:99;transition:width .15s}
-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
-nav .logo{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-nav .logo span{color:var(--accent)}
-nav .links{display:flex;gap:14px;overflow-x:auto;font-size:.86rem;flex:1}
-nav .links a{color:var(--ink-soft);text-decoration:none;white-space:nowrap;padding:4px 2px}
-nav .links a:hover{color:var(--accent)}
-#themeToggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.85rem}
-header.hero{padding:68px 0 48px;text-align:center}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.03em;line-height:1.15}
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero p.tag{margin:18px auto 0;max-width:640px;color:var(--ink-soft);font-size:1.08rem}
-.hero .byline{margin-top:12px;font-size:.9rem;color:var(--ink-soft)}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:38px 0 0}
-.pillar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);text-align:left}
-.pillar .num{display:inline-block;background:var(--accent-bg);color:var(--accent);font-weight:700;border-radius:8px;padding:2px 10px;font-size:.8rem;margin-bottom:10px}
-.pillar h3{font-size:1.05rem;margin-bottom:6px}
-.pillar p{font-size:.9rem;color:var(--ink-soft)}
-.sam{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:30px auto 0;max-width:720px;text-align:left;box-shadow:var(--shadow)}
-.sam .face{font-size:1.9rem}
-.sam p{font-size:.92rem;color:var(--ink-soft)}
-section{padding:52px 0;border-top:1px solid var(--line)}
-section h2{font-size:1.85rem;letter-spacing:-.02em;margin-bottom:8px}
-section h2 .chip{display:inline-block;vertical-align:middle;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;border-radius:20px;padding:3px 12px;margin-left:10px;letter-spacing:.04em;text-transform:uppercase}
-section .lede{color:var(--ink-soft);max-width:680px;margin-bottom:24px;font-size:1.04rem}
-h3{margin:30px 0 8px;font-size:1.18rem}
-h4{margin:16px 0 6px;font-size:1rem}
-p+p{margin-top:10px}
-ul.pts{margin:12px 0 12px 2px;list-style:none;display:grid;gap:7px}
-ul.pts li{padding-left:26px;position:relative;font-size:.95rem}
-ul.pts li::before{content:"▸";position:absolute;left:6px;color:var(--accent);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
-@media(max-width:700px){.two{grid-template-columns:1fr}}
-.minicard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow);transition:border-color .2s, box-shadow .2s}
-.minicard h4{margin:0 0 6px}
-.minicard p{font-size:.88rem;color:var(--ink-soft)}
-.minicard .tagline{display:inline-block;background:var(--accent-bg);color:var(--accent);font-size:.7rem;font-weight:700;border-radius:14px;padding:2px 10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
-.minicard.lit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft), var(--shadow)}
-.minicard.dim{opacity:.45}
-pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:.83rem;line-height:1.55;font-family:var(--mono)}
-code{font-family:var(--mono);background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.87em;color:var(--accent)}
-pre code{background:none;padding:0}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.flow .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.86rem;box-shadow:var(--shadow)}
-.flow .arr{color:var(--accent);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:14px 0}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--ink-soft);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:700px){table{display:block;overflow-x:auto}}
-.matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.q{border-radius:12px;padding:14px;border:1px solid var(--line);min-height:96px}
-.q b{display:block;margin-bottom:4px}
-.q small{color:var(--ink-soft);display:block;margin-bottom:8px}
-.q1{background:var(--accent-bg)} .q2{background:var(--bg-soft)} .q3{background:var(--bg-soft)} .q4{background:var(--bg-soft);opacity:.85}
-.ladder{display:grid;gap:14px;margin:18px 0}
-.rung{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow)}
-.rung .lvl{color:var(--accent);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-.rung h4{margin:4px 0 6px;font-size:1.05rem}
-.rung p{font-size:.9rem;color:var(--ink-soft)}
-.rung .files{margin-top:8px;font-size:.82rem}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;box-shadow:var(--shadow)}
-details summary{cursor:pointer;padding:13px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details summary::after{content:"+";color:var(--accent);font-size:1.2rem}
-details[open] summary::after{content:"–"}
-details .body{padding:0 18px 16px;color:var(--ink-soft);font-size:.93rem}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .1s}
-.btn:hover{transform:translateY(-1px)}
-.install-steps{counter-reset:st;display:grid;gap:14px;margin:22px 0}
-.ist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px 16px 62px;position:relative;box-shadow:var(--shadow)}
-.ist::before{counter-increment:st;content:counter(st);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.ist h4{margin-bottom:4px}
-.ist p{font-size:.92rem;color:var(--ink-soft)}
-.copywrap{position:relative;margin:14px 0}
-.copywrap pre{max-height:300px;overflow:auto;padding-top:44px}
-.copybtn{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:.82rem;font-weight:600;cursor:pointer}
-.note{background:var(--accent-bg);border:1px solid var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:.9rem;margin:14px 0}
-.diagram{margin:20px 0;text-align:center}
-.diagram svg{max-width:100%;height:auto}
-.diagram .cap,.widget .cap{font-size:.82rem;color:var(--ink-soft);margin-top:8px;text-align:center}
-svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-svg .boxa{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
-svg .boxdim{fill:var(--bg-soft);stroke:var(--line);stroke-width:1;opacity:.6}
-svg .lbl{fill:var(--ink);font-size:13px;font-weight:600}
-svg .sub{fill:var(--ink-soft);font-size:11px}
-svg .edge{stroke:var(--accent);stroke-width:1.8;fill:none;marker-end:url(#arr)}
-svg .edgesoft{stroke:var(--ink-soft);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
-svg .tick{stroke:var(--line);stroke-width:1.5}
-.widget{margin:20px 0}
-.rungviz{margin:10px 0;text-align:center}
-.rungviz svg{max-width:100%;height:auto}
-.try{display:inline-block;background:var(--accent-bg);color:var(--accent);font-size:.72rem;font-weight:700;border-radius:14px;padding:2px 10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
-/* ---------- faux-Notion (fixed light, looks like the real app) ---------- */
-.nwin{background:#ffffff;color:#37352f;border:1px solid #d9d7d2;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;text-align:left;font-size:.88rem;line-height:1.5}
-.nbar{background:#f7f6f3;padding:8px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid #e9e9e7}
-.nbar .dot{width:10px;height:10px;border-radius:50%}
-.nbar .t{margin-left:8px;color:#787774;font-size:.78rem}
-.nbody{padding:16px 20px 20px}
-.ntitle{font-size:1.15rem;font-weight:700;margin-bottom:2px}
-.nsub{color:#787774;font-size:.8rem;margin-bottom:10px}
-.ntabs{display:flex;gap:14px;border-bottom:1px solid #e9e9e7;margin-bottom:2px}
-.ntab{padding:6px 2px;color:#787774;cursor:pointer;font-size:.84rem;border-bottom:2px solid transparent;user-select:none}
-.ntab.on{color:#37352f;font-weight:600;border-bottom-color:#37352f}
-.nhead{display:grid;grid-template-columns:26px 1fr 84px 120px 140px;gap:8px;padding:7px 6px;color:#9b9a97;font-size:.76rem;border-bottom:1px solid #e9e9e7}
-.nrow{display:grid;grid-template-columns:26px 1fr 84px 120px 140px;gap:8px;padding:8px 6px;border-bottom:1px solid #f1f0ee;align-items:center;cursor:pointer;border-radius:6px}
-.nrow:hover{background:#f7f6f3}
-.ncb{width:15px;height:15px;border:1.6px solid #b8b7b4;border-radius:3px;display:inline-block}
-.ncb.done{background:#2383e2;border-color:#2383e2;position:relative}
-.ncb.done::after{content:"✓";color:#fff;font-size:11px;position:absolute;left:2px;top:-2px}
-.ntag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.75rem;white-space:nowrap}
-.tred{background:#fdebec;color:#c4554d}.tyel{background:#fdecc8;color:#b1863b}.tgrn{background:#edf3ec;color:#548164}.tgry{background:#f1f0ef;color:#787774}.tblu{background:#e7f3f8;color:#487ca5}.tpur{background:#f6f3f9;color:#9065b0}
-.nname{font-weight:500;color:#37352f}
-.nname .done{text-decoration:line-through;color:#9b9a97}
-.nboard{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-top:10px}
-.ncol{background:#f7f6f3;border-radius:8px;padding:8px}
-.ncol .ch{font-size:.76rem;color:#787774;margin-bottom:6px;padding-left:2px}
-.ncardn{background:#fff;border:1px solid #e9e9e7;border-radius:6px;padding:7px 9px;font-size:.8rem;margin-bottom:6px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.ncal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:10px}
-.nday{background:#fbfbfa;border:1px solid #e9e9e7;border-radius:6px;min-height:86px;padding:6px;font-size:.74rem;color:#9b9a97}
-.nday .chipn{background:#e7f3f8;color:#487ca5;border-radius:4px;padding:1px 5px;display:block;margin-top:5px;font-size:.72rem}
-.npage{border-top:1px solid #e9e9e7;margin-top:10px;padding-top:12px;display:none}
-.npage.show{display:block;animation:fadein .25s}
-@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.nprop{display:grid;grid-template-columns:130px 1fr;gap:6px;font-size:.82rem;padding:3px 0;color:#57564f}
-.nprop b{color:#9b9a97;font-weight:500}
-.nh2{font-weight:700;font-size:.95rem;margin:12px 0 4px;color:#37352f}
-.nlink{color:#37352f;background:#f1f0ef;border-radius:4px;padding:1px 6px;text-decoration:underline;text-decoration-color:#c9c8c5;cursor:default}
-.annots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.annot{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-soft);border-radius:16px;padding:3px 12px;font-size:.78rem;font-weight:600}
-/* route picker */
-.reqs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.reqbtn{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.88rem;cursor:pointer;color:var(--ink);transition:border-color .2s}
-.reqbtn:hover{border-color:var(--accent)}
-.reqbtn.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600}
-#routeout{min-height:26px;font-size:.9rem;margin:8px 0 4px;color:var(--ink-soft);text-align:center}
-/* eisenhower widget */
-.tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.taskchip{background:var(--card);border:1.5px dashed var(--accent-soft);border-radius:10px;padding:7px 12px;font-size:.85rem;cursor:pointer;transition:transform .15s}
-.taskchip:hover{transform:translateY(-2px);border-color:var(--accent)}
-.q .placed{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.8rem;margin-top:6px;animation:fadein .3s}
-#eisreset{font-size:.8rem;color:var(--accent);cursor:pointer;background:none;border:none;text-decoration:underline}
-footer{padding:44px 0 60px;text-align:center;color:var(--ink-soft);font-size:.9rem;border-top:1px solid var(--line)}
+:root{--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4.5vw,64px);--edge:max(var(--pad),calc((100vw - 1296px)/2 + var(--pad)))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--ground);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--teal-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+h1,h2,h3,p,ol,ul,figure,blockquote,pre{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0}
+code{font:400 .86em var(--mono);color:var(--teal-soft);overflow-wrap:anywhere}
+.wrap{max-width:1296px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:12px;z-index:20}
+[id]{scroll-margin-top:16px}
 
-/* ============ Flux brand cohesion layer ============ */
-/* mono for kickers / labels / data, per brand type spec */
-nav .logo{font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;text-transform:uppercase;font-weight:600}
-.chip,.pillar .num,.minicard .tagline,.rung .lvl,.diagram .cap .b{font-family:var(--mono)}
-.hero h1{letter-spacing:-.03em;font-weight:700}
-.hero h1 em{font-style:italic}
-/* petrol = the disciplined second accent (interactive / annotation markers) */
-.try{background:var(--petrol-bg);color:var(--petrol);border:1px solid var(--petrol-line);white-space:nowrap}
-.annot{background:var(--petrol-bg);color:var(--petrol);border-color:var(--petrol-line)}
-/* D1 callout: soft top-to-bottom wash + clay left rule */
-.note{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-bg) 55%,var(--card)),var(--accent-bg));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-left:3px solid var(--accent);border-radius:12px}
-/* section chips: quiet pill, clay primary signal */
-.chip{border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+/* shared header and footer */
+.site{border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:64px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand a{display:flex;align-items:center;gap:8px;min-height:44px;font:500 21px/1 var(--serif);text-decoration:none}
+.brand svg{width:28px;height:28px;color:var(--text);--c:var(--accent)}
+.brand .name{border-left:1px solid var(--line);padding-left:10px;font:500 15px/1.25 var(--sans);color:var(--soft)}
+.site nav ul{display:flex;gap:clamp(14px,2.4vw,34px);font-size:15px}
+.site nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--dim)}
+.site nav a:hover,.site nav a[aria-current]{color:var(--text)}
+.menu{display:none}
+.menu summary{list-style:none;min-height:44px;min-width:64px;display:flex;align-items:center;justify-content:center;border:1px solid var(--dim);border-radius:var(--radius);padding:0 14px;font-size:15px}
+.menu summary::-webkit-details-marker{display:none}
+.site .menu ul{display:block;position:absolute;right:var(--pad);top:100%;z-index:10;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;min-width:220px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .wrap{padding-block:28px 40px;display:grid;gap:6px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer .more{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+
+/* opening: the orrery leads */
+.hero{position:relative;min-height:min(calc(100vh - 65px),920px);min-height:min(calc(100svh - 65px),920px);display:grid;grid-template-rows:1fr auto;isolation:isolate}
+#orrery{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero-in{align-self:center;max-width:calc(31rem + var(--edge));padding:48px 0 48px var(--edge)}
+h1{font-size:clamp(2.45rem,5vw,4.5rem);line-height:1.06}
+.hero .lede{margin-top:26px;font-size:19px;color:var(--soft);max-width:27rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:34px}
+.actions a{display:inline-flex;align-items:center;min-height:48px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:10px 22px;border-radius:var(--radius)}
+.btn:hover{color:var(--on-accent);background:var(--teal-soft)}
+.key{display:flex;align-items:center;gap:14px clamp(20px,3vw,44px);flex-wrap:wrap;padding:16px var(--edge);border-top:1px solid var(--line);font-size:14.5px;color:var(--dim)}
+.key li{display:flex;align-items:center;gap:10px}
+.key b{font-weight:500;color:var(--text)}
+.key svg{flex:none;color:var(--accent)}
+.key .sessions svg{color:var(--dim)}
+.key .hold{margin-left:auto}
+.ctl{font:400 13px/1 var(--mono);color:var(--accent);min-height:44px;padding:0 14px;border:1px solid var(--dim);border-radius:var(--radius);display:inline-flex;gap:8px;align-items:center}
+.ctl:hover{border-color:var(--accent);color:var(--teal-soft)}
+.plate{position:absolute;top:0;left:0;z-index:4;width:15.5rem;pointer-events:none;padding:13px 16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);opacity:0;transition:opacity .18s}
+.plate.on{opacity:1}
+.plate b{display:block;font:500 13px/1.3 var(--mono);color:var(--teal-soft);margin-bottom:5px}
+.plate span{display:block;font-size:14.5px;line-height:1.45}
+.plate i{display:block;margin-top:9px;font:400 12px/1.3 var(--mono);font-style:normal;color:var(--dim)}
+
+/* the worked example. serif = the person, sans = Claude, mono = what was read */
+.sec{padding-block:clamp(56px,8vw,120px)}
+h2{font-size:clamp(2rem,3.6vw,3.1rem);max-width:19ch}
+.head{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--dim);max-width:44ch}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14.5px;color:var(--dim)}
+.pick span{margin-right:6px}
+.pick button{min-height:44px;padding:0 16px;border:1px solid var(--dim);border-radius:var(--radius-pill);color:var(--soft)}
+.pick button[aria-pressed=true]{border-color:var(--accent);background:var(--teal-wash);color:var(--text)}
+.you{font-family:var(--serif);line-height:1.28}
+.you::before{content:"\201C";color:var(--accent);margin-right:.05em}
+.ask{font-size:clamp(1.3rem,2.1vw,1.85rem);text-align:center;max-width:34ch;margin:34px auto 0;padding-bottom:30px}
+.cols{display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--line);min-height:480px}
+.side{padding:26px 40px 34px 0;min-width:0}
+.side+.side{padding:26px 0 34px 40px;border-left:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:0 34px;align-content:start}
+.side h3{font:600 16px/1.3 var(--sans);letter-spacing:0}
+.side h3+p{color:var(--dim);font-size:14.5px;margin-bottom:20px}
+.side+.side>header{grid-column:1/-1}
+.say{max-width:46ch}
+.say+.say,.draft+.say,.say+.draft{margin-top:14px}
+.draft{font:400 18px/1.5 var(--serif);padding:14px 16px;background:var(--ground-2);border-radius:var(--radius);max-width:44ch}
+.draft p+p{margin-top:10px}
+cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-space:nowrap;margin-left:6px;vertical-align:2px}
+.w,cite,.log li,.wrong,.count{opacity:0;animation:in .55s var(--ease) forwards}
+.w.bad{text-decoration:underline wavy var(--rose) 1px;text-underline-offset:.28em}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.count{font:400 13px/1.3 var(--mono);color:var(--dim);margin-bottom:10px}
+.count em{font-style:normal;color:var(--accent)}
+.log{font:400 13px/1.9 var(--mono);color:var(--dim);margin-bottom:22px;max-width:350px}
+.log li{display:flex;gap:10px;border-bottom:1px solid var(--line)}
+.log b{font-weight:400;color:var(--text);flex:1}
+.log i{font-style:normal}.log .used{color:var(--accent)}
+.wrong{margin-top:22px;font-size:14.5px;line-height:1.5;color:var(--rose);max-width:40ch;padding-top:14px;border-top:1px solid var(--line)}
+.doc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0 14px 13px}
+.fn{font:500 12px/1.3 var(--mono);color:var(--teal-soft);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ln{font-size:14px;line-height:1.45;color:var(--dim);padding:2px 4px;margin-inline:-4px;border-radius:2px;background:linear-gradient(var(--teal-wash),var(--teal-wash)) no-repeat 0 0/0% 100%}
+.ln.hl{animation:mark .7s var(--ease) forwards}
+@keyframes mark{to{background-size:100% 100%;color:var(--text)}}
+.stackcap{font:400 12px/1.4 var(--mono);color:var(--dim);margin-bottom:10px}
+.stack{display:grid;gap:12px}
+.stack .doc{opacity:0;transform:rotate(var(--r));animation:land .8s var(--ease) forwards}
+@keyframes land{from{opacity:0;transform:translate(-20px,-14px) rotate(-3deg)}to{opacity:1;transform:rotate(var(--r))}}
+.stagefoot{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font:400 12px/1.5 var(--mono);color:var(--dim)}
+.instant *{animation-duration:.01ms!important;animation-delay:0ms!important}
+
+/* what a compendium is */
+.what{border-block:1px solid var(--line);background:var(--ground-2)}
+.what .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
+.what .txt p{color:var(--soft);max-width:42ch;margin-top:18px}
+.what .txt p.name{color:var(--dim);margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.folder{background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:8px clamp(16px,2.4vw,30px) 18px}
+.folder>p{font:500 12px/1 var(--mono);color:var(--dim);padding:16px 0 4px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font:500 15px/1.2 var(--sans);letter-spacing:0;padding:18px 0 8px}
+.grp small{font:400 12px/1 var(--mono);color:var(--dim);margin-left:auto}
+.files li{display:grid;grid-template-columns:11.5rem 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0}
+.files b{font:400 13px/1.5 var(--mono);color:var(--teal-soft)}
+.files span{font-size:14.5px;line-height:1.45;color:var(--dim)}
+
+/* the guide: one reading column */
+.guide{max-width:920px;margin:0 auto;padding-inline:var(--pad)}
+.guide>section{padding-block:56px;border-bottom:1px solid var(--line)}
+.guide>section:last-child{border:0}
+.guide h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:18px;max-width:none}
+.guide h3{font-size:1.35rem;margin:32px 0 10px}
+.guide p{max-width:66ch;margin-top:12px}
+.dots{margin-top:14px;display:grid;gap:8px;max-width:68ch}
+.dots li{position:relative;padding-left:22px}
+.dots li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.toc{columns:2;column-gap:32px}
+.toc a{display:flex;align-items:center;min-height:44px;break-inside:avoid}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.panel b{display:block;font-weight:600}
+.panel span{font-size:15px;color:var(--soft)}
+.panel em{display:block;font:400 13px/1.5 var(--mono);color:var(--teal-soft);font-style:normal;margin-top:8px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow{display:flex;gap:28px;margin-top:20px}
+.flow>li{flex:1;position:relative;min-width:0}
+.flow>li+li::before{content:"";position:absolute;left:-20px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.lines{margin-top:20px;border-top:1px solid var(--line)}
+.lines>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lines b{font:500 14px/1.6 var(--mono);color:var(--teal-soft);overflow-wrap:anywhere}
+pre{background:var(--ground-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;font:400 14px/1.6 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.tree{margin-top:20px}
+.tree li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:0 18px;padding:5px 0}
+.tree code{font-size:14px}
+.tree span{font-size:15px;color:var(--dim)}
+.tree span code{font-size:13px}
+.tree ul{margin-left:8px;padding-left:14px;border-left:1px solid var(--line);grid-column:1/-1}
+.tree ul li{grid-template-columns:minmax(0,calc(16rem - 23px)) minmax(0,1fr)}
+.scroll{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.copybox{margin-top:14px}
+.copybox .ctl{margin-bottom:8px}
+details.more{border-bottom:1px solid var(--line)}
+details.more summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;list-style:none;padding:8px 0}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}
+details.more[open] summary::after{transform:rotate(225deg)}
+details.more>p,details.more>div{padding-bottom:16px;margin-top:0;color:var(--soft)}
+.files-list{margin-top:12px;columns:2;column-gap:24px}
+.files-list a{display:flex;align-items:center;min-height:44px;font:400 14px var(--mono);break-inside:avoid;overflow-wrap:anywhere}
+.guide p.warn{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-top:16px;background:var(--surface);max-width:none}
+a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:940px){
+  .head,.what .wrap{grid-template-columns:1fr;gap:20px}
+  .cols{grid-template-columns:1fr;min-height:0}
+  .side{padding:24px 0 30px}
+  .side+.side{padding:24px 0 30px;border-left:0;border-top:1px solid var(--line)}
+  .ask{text-align:left;margin-inline:0;padding-bottom:22px}
+}
+@media (max-width:759px){
+  body{font-size:16px}
+  .site nav.wide{display:none}
+  .menu{display:block}
+  .brand .name{font-size:14px}
+  .hero-in{align-self:end;max-width:none;padding:372px var(--pad) 34px}
+  .hero .lede{font-size:17px}
+  .key{align-items:flex-start;flex-direction:column}
+  .key .hold{margin-left:0}
+  .side+.side{grid-template-columns:1fr}
+  .stackcap{margin-top:28px}
+  .files li,.lines>li,.tree li,.tree ul li{grid-template-columns:minmax(0,1fr);gap:0}
+  .row,.row.two{grid-template-columns:minmax(0,1fr)}
+  .flow{flex-direction:column}
+  .flow>li+li::before{left:50%;top:-20px;transform:translateX(-50%) rotate(135deg)}
+  .toc,.files-list{columns:1}
+  .plate{width:13.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+  .key .hold{display:none}
+}
 </style>
 </head>
 <body>
-<div id="prog"></div>
-<nav><div class="wrap">
-  <div class="logo">The <span>Compendium</span> Method</div>
-  <div class="links">
-    <a href="#orientation">Orientation</a><a href="#voice">Voice</a><a href="#idea">The Idea</a><a href="#compendium">Compendium</a><a href="#notion">Notion</a><a href="#dashboard">Dashboard</a><a href="#fleet">The Fleet</a><a href="#loop">The Loop</a><a href="#install">Install</a>
-  </div>
-  <button id="themeToggle">🌙</button>
-</div></nav>
+<a class="skip" href="#example">Skip to the worked example</a>
 
-<header class="hero"><div class="wrap">
-  <h1>A complete guide to working with Claude —<br><em>and helping it remember.</em></h1>
-  <p class="tag">The system I use to run my workday: a memory Claude keeps in plain files, a Notion dashboard it maintains, and scheduled tasks that do the bookkeeping. No Claude or Notion experience assumed — and at the end, your own Claude installs everything for you.</p>
-  <p class="byline">by Flux · built on Claude (Cowork), Notion, and plain markdown files</p>
-  <p class="byline" style="font-size:.82rem"><b>Cowork</b> = the desktop version of Claude that can work with your files · <b>Notion</b> = a free notes-and-databases app · <b>markdown</b> = plain text files</p>
-  <div class="pillars">
-    <div class="pillar"><span class="num">Pillar 1</span><h3>📁 The Compendium</h3><p>A folder of files that becomes Claude's long-term memory: rules, current facts, and a wiki of everything worth keeping.</p></div>
-    <div class="pillar"><span class="num">Pillar 2</span><h3>🗂️ The Notion Dashboard</h3><p>Tasks, meetings, projects, goals — the live "where things stand" layer. My exact template, one click to duplicate.</p></div>
-    <div class="pillar"><span class="num">Pillar 3</span><h3>🤖 The Fleet</h3><p>Scheduled Claude runs: meeting pages ready each morning, knowledge filed each afternoon, reviews written for you.</p></div>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <a href="#top" aria-label="Orrery, back to the top"><svg viewBox="-5 -5 110 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M35.22 31.09A24 24 0 1 1 26.52 54.99"/><path d="M31.83 88.97A43 43 0 1 1 71.5 12.76"/><path d="M90.41 35.29A43 43 0 0 1 61.13 91.53"/></g><circle cx="50" cy="50" r="9" style="fill:var(--c,currentColor)"/><circle cx="27.45" cy="41.79" r="7.5" style="fill:var(--b1,currentColor)"/><circle cx="82.94" cy="22.36" r="8.5" style="fill:var(--b2,currentColor)"/><circle cx="46.25" cy="92.84" r="8.5" style="fill:var(--b3,currentColor)"/></svg>Orrery</a>
+      <span class="name">The Compendium Method</span>
+    </div>
+    <nav class="wide" aria-label="Page"><ul><li><a href="#example">The example</a></li><li><a href="#contents">The guide</a></li><li><a href="#install">Install</a></li><li><a href="#plans">Current plans</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Page menu"><ul><li><a href="#example">The example</a></li><li><a href="#contents">The guide</a></li><li><a href="#install">Install</a></li><li><a href="#plans">Current plans</a></li></ul></nav></details>
   </div>
-  <div class="sam">
-    <div class="face">👩‍💼</div>
-    <div><p><b>Meet Sam.</b> She's a project manager, and we'll follow one of her weeks through every section of this guide — her Tuesday <b>Vendor Sync</b>, her task <b>"Send Dana the vendor brief,"</b> and the decision she makes about a vendor called <b>Meridian</b>. Watch how one ordinary week flows through the whole system.</p>
-    <p style="margin-top:6px"><b>Not a project manager?</b> Same pillars, different nouns: a freelancer's clients, a grad student's papers, a founder's investors. If your week creates knowledge you keep losing, this is for you.</p></div>
-  </div>
-  <p style="margin-top:32px"><a class="btn" href="#install">Skip to install ↓</a></p>
-</div></header>
+</header>
 
-<section id="orientation"><div class="wrap">
-  <h2>A quick map of Claude <span class="chip">orientation</span></h2>
-  <p class="lede">No background assumed. Claude is an AI assistant made by Anthropic — you tell it what you need in ordinary language (typed or spoken) and it reads, writes, researches, organizes, and builds. Every version below is "the same Claude"; what differs is <i>where it runs</i> and <i>what it can touch</i>.</p>
-
-  <h3>The three ways to use Claude</h3>
-  <div class="diagram">
-    <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One Claude, three homes: chat on web and mobile, Cowork on desktop where this system lives, and Claude Code in the terminal">
-      <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="var(--accent)" stroke-width="1.6"/></marker></defs>
-      <rect class="box" x="20" y="116" width="180" height="78" rx="14"/>
-      <text class="lbl" x="110" y="148" text-anchor="middle">🧠 Claude</text>
-      <text class="sub" x="110" y="168" text-anchor="middle">same brain, three homes</text>
-      <path class="edgesoft" d="M200 140 C250 120 260 70 296 58"/>
-      <path class="edge" d="M200 155 H292"/>
-      <path class="edgesoft" d="M200 170 C250 190 260 240 296 252"/>
-      <rect class="box" x="300" y="16" width="440" height="84" rx="12"/>
-      <text class="lbl" x="320" y="42">💬 Claude — web &amp; mobile</text>
-      <text class="sub" x="320" y="62">quick questions, drafting, thinking out loud</text>
-      <text class="sub" x="320" y="80">can touch: just the conversation — and it forgets when the chat ends</text>
-      <rect class="box boxa" x="300" y="112" width="440" height="90" rx="12"/>
-      <text class="lbl" x="320" y="138">🖥️ Cowork — the desktop app · ★ this system lives here</text>
-      <text class="sub" x="320" y="158">can touch: a real folder on your computer · Notion · your calendar · a schedule</text>
-      <text class="sub" x="320" y="176">folder = the memory · connectors = the dashboard · scheduled tasks = the fleet</text>
-      <rect class="box" x="300" y="214" width="440" height="84" rx="12"/>
-      <text class="lbl" x="320" y="240">⌨️ Claude Code — the terminal</text>
-      <text class="sub" x="320" y="260">can touch: your whole computer — runs commands, publishes sites, moves files</text>
-      <text class="sub" x="320" y="278">occasional power-ups; not required for this system</text>
-    </svg>
-    <div class="cap">Same Claude everywhere — what changes is what it's allowed to touch. <b>Chat forgets; Cowork can remember</b> — that one difference is the foundation of this entire guide. (Cowork is literally a tab in the app's sidebar: <b>Chat · Cowork · Code</b>.)</div>
+<main>
+<section class="hero" id="top">
+  <canvas id="orrery" role="img" aria-label="A turning orrery. Claude is at the centre. Fourteen notes circle it on three rings. On the outer ring are sessions: when one asks for something, lines run from Claude to the few notes it reads."></canvas>
+  <div class="hero-in">
+    <h1>Give Claude a memory of your work.</h1>
+    <p class="lede">A compendium is a folder of plain notes that Claude reads before it answers. This free guide shows you how to build one.</p>
+    <div class="actions">
+      <a class="btn" href="#example">See one request answered</a>
+      <a href="#install">Get the install prompt</a>
+    </div>
   </div>
-
-  <h3>Models — which brain to pick</h3>
-  <p>The picker at the bottom of the chat box offers a few model sizes. Names change every few months; the tiers don't:</p>
-  <div class="diagram">
-    <svg viewBox="0 0 760 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three model tiers shown as ascending bars: Haiku fast and light, Sonnet the everyday default, Opus the deepest reasoning that drains your budget fastest">
-      <line class="tick" x1="40" y1="185" x2="720" y2="185"/>
-      <rect class="box" x="70" y="135" width="160" height="50" rx="8"/>
-      <text class="lbl" x="150" y="125" text-anchor="middle">Haiku</text>
-      <text class="sub" x="150" y="164" text-anchor="middle">fast &amp; light</text>
-      <rect class="box boxa" x="300" y="85" width="160" height="100" rx="8"/>
-      <text class="lbl" x="380" y="75" text-anchor="middle">Sonnet ★ the default</text>
-      <text class="sub" x="380" y="126" text-anchor="middle">the everyday workhorse —</text>
-      <text class="sub" x="380" y="143" text-anchor="middle">this whole system, fleet</text>
-      <text class="sub" x="380" y="160" text-anchor="middle">included, runs on it</text>
-      <rect class="box" x="530" y="35" width="160" height="150" rx="8"/>
-      <text class="lbl" x="610" y="25" text-anchor="middle">Opus &amp; top tiers</text>
-      <text class="sub" x="610" y="96" text-anchor="middle">deepest reasoning</text>
-      <text class="sub" x="610" y="113" text-anchor="middle">for the hardest problems</text>
-      <text class="sub" x="610" y="130" text-anchor="middle">slower · escalate when it</text>
-      <text class="sub" x="610" y="147" text-anchor="middle">matters, not by default</text>
-      <text class="sub" x="150" y="212" text-anchor="middle">budget drain per message:</text>
-      <text class="lbl" x="150" y="234" text-anchor="middle" fill="var(--accent)">▪</text>
-      <text class="lbl" x="380" y="234" text-anchor="middle" fill="var(--accent)">▪ ▪</text>
-      <text class="lbl" x="610" y="234" text-anchor="middle" fill="var(--accent)">▪ ▪ ▪ ▪ ▪</text>
-      <text class="sub" x="380" y="212" text-anchor="middle">moderate — the sweet spot</text>
-      <text class="sub" x="610" y="212" text-anchor="middle">the big gulp</text>
-    </svg>
-    <div class="cap">Taller = deeper thinking, but a bigger bite out of your usage budget. Sonnet is the sweet spot — which is why the fleet lives there.</div>
-  </div>
-
-  <h3>The meter — how usage limits actually work</h3>
-  <p>Paid plans aren't unlimited; they meter you with two refilling budgets. You likely won't bump into either for a while — this is the mental model for when you do. Here's Sam's Tuesday on the meter:</p>
-  <div class="diagram">
-    <svg viewBox="0 0 760 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels: a day showing usage filling a rolling five-hour window, hitting the cap, and refilling; a week showing usage accumulating toward a weekly ceiling; and the same hour of work drawn on three models, where Haiku barely dents the budget, Sonnet is moderate, and Opus takes a big gulp">
-      <text class="lbl" x="40" y="22">⏳ Sam's day — usage lives in a rolling 5-hour window</text>
-      <rect class="box" x="40" y="38" width="680" height="28" rx="8"/>
-      <rect x="42" y="40" width="268" height="24" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <rect x="312" y="40" width="66" height="24" rx="6" fill="var(--bg-soft)" stroke="var(--line)" stroke-width="1"/>
-      <line x1="380" y1="34" x2="380" y2="70" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <rect x="382" y="40" width="120" height="24" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <text class="sub" x="44" y="82">8:00 am</text>
-      <text class="sub" x="380" y="82" text-anchor="middle">1:00 pm — window resets</text>
-      <text class="sub" x="716" y="82" text-anchor="end">6:00 pm</text>
-      <text class="sub" x="176" y="57" text-anchor="middle" fill="var(--ink)">busy morning, tank draining…</text>
-      <text class="sub" x="345" y="57" text-anchor="middle">⛔ wait</text>
-      <text class="sub" x="444" y="57" text-anchor="middle" fill="var(--ink)">fresh tank</text>
-      <text class="sub" x="40" y="106">hit the cap at 11:40? nothing is broken — the window refills on its own, and lighter afternoon use never hits it at all</text>
-      <text class="lbl" x="40" y="152">📆 Sam's week — a second, slower ceiling on top</text>
-      <rect class="box" x="40" y="168" width="680" height="28" rx="8"/>
-      <rect x="42" y="170" width="90" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1" rx="6"/>
-      <rect x="134" y="170" width="120" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <rect x="256" y="170" width="70" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <rect x="328" y="170" width="130" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <rect x="460" y="170" width="60" height="24" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1" rx="6"/>
-      <line x1="668" y1="160" x2="668" y2="204" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-      <text class="sub" x="668" y="216" text-anchor="middle">weekly ceiling</text>
-      <text class="sub" x="86" y="212" text-anchor="middle">Mon</text>
-      <text class="sub" x="194" y="212" text-anchor="middle">Tue</text>
-      <text class="sub" x="291" y="212" text-anchor="middle">Wed</text>
-      <text class="sub" x="393" y="212" text-anchor="middle">Thu</text>
-      <text class="sub" x="490" y="212" text-anchor="middle">Fri</text>
-      <text class="sub" x="40" y="240">every session adds up here — a heavy week can reach this ceiling even if no single window did; it resets once a week</text>
-      <text class="lbl" x="40" y="288">⚖️ The same hour of work, on three different models</text>
-      <text class="sub" x="40" y="316">Haiku</text>
-      <rect class="box" x="150" y="302" width="570" height="20" rx="6"/>
-      <rect x="152" y="304" width="70" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <text class="sub" x="238" y="316">barely dents the budget</text>
-      <text class="sub" x="40" y="352">Sonnet ★</text>
-      <rect class="box" x="150" y="338" width="570" height="20" rx="6"/>
-      <rect x="152" y="340" width="180" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <text class="sub" x="348" y="352">the sweet spot — the whole fleet lives here</text>
-      <text class="sub" x="40" y="388">Opus</text>
-      <rect class="box" x="150" y="374" width="570" height="20" rx="6"/>
-      <rect x="152" y="376" width="500" height="16" rx="5" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
-      <text class="sub" x="664" y="388">big gulp</text>
-      <text class="sub" x="40" y="424">save the big model for the problems that deserve it — actual burn also varies with conversation length,</text>
-      <text class="sub" x="40" y="442">attachments, and effort settings (proportions here are illustrative)</text>
-    </svg>
-    <div class="cap">One mental model: a small tank that refills every 5 hours, a big tank that resets weekly, and your model choice sets how fast both drain.</div>
-  </div>
-  <ul class="pts">
-    <li><b>Check anytime:</b> Settings → Usage shows both progress bars.</li>
-    <li><b>Live on Sonnet</b> so the big-gulp models are there when you need them.</li>
-    <li><b>The fleet is Sonnet-only and light by design</b> — it sips, never drinks.</li>
+  <ul class="key" aria-label="What the orrery shows">
+    <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><circle cx="11" cy="11" r="5"/><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="1.5 3"/></svg><span><b>The centre</b> is Claude.</span></li>
+    <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="M2 17A14 14 0 0 1 20 6" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="10" cy="9.3" r="3.6"/></svg><span><b>Each body</b> is one of your notes.</span></li>
+    <li class="sessions"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="M2 17A14 14 0 0 1 20 6" fill="none" stroke="currentColor" stroke-opacity=".7"/><circle cx="10" cy="9.3" r="3.6"/></svg><span><b>The outer ring</b> is your sessions: each time you ask for something.</span></li>
+    <li class="hold"><button class="ctl" id="hold" type="button" aria-pressed="false">Pause the orrery</button></li>
   </ul>
+  <div class="plate" id="plate" aria-hidden="true"><b></b><span></span><i></i></div>
+</section>
 
-  <h3>Plans — what you need to run this</h3>
-  <div class="diagram">
-    <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan ladder: Free to taste, Pro twenty dollars runs this whole system, Max for heavy all-day use, Team and Enterprise provided by work">
-      <line class="tick" x1="30" y1="170" x2="730" y2="170"/>
-      <rect class="box" x="40" y="120" width="150" height="50" rx="10"/>
-      <text class="lbl" x="115" y="142" text-anchor="middle">Free</text>
-      <text class="sub" x="115" y="160" text-anchor="middle">taste it · no Cowork</text>
-      <rect class="box boxa" x="220" y="85" width="160" height="85" rx="10"/>
-      <text class="lbl" x="300" y="110" text-anchor="middle">Pro · $20/mo ★</text>
-      <text class="sub" x="300" y="130" text-anchor="middle">start here — runs</text>
-      <text class="sub" x="300" y="146" text-anchor="middle">everything on this page</text>
-      <rect class="box" x="410" y="55" width="160" height="115" rx="10"/>
-      <text class="lbl" x="490" y="80" text-anchor="middle">Max · $100–200/mo</text>
-      <text class="sub" x="490" y="100" text-anchor="middle">5× or 20× the session tank</text>
-      <text class="sub" x="490" y="116" text-anchor="middle">for all-day heavy use —</text>
-      <text class="sub" x="490" y="132" text-anchor="middle">upgrade only if Pro's</text>
-      <text class="sub" x="490" y="148" text-anchor="middle">limits actually bite</text>
-      <rect class="box" x="600" y="25" width="140" height="145" rx="10"/>
-      <text class="lbl" x="670" y="50" text-anchor="middle">Team / Ent.</text>
-      <text class="sub" x="670" y="70" text-anchor="middle">the workplace</text>
-      <text class="sub" x="670" y="86" text-anchor="middle">versions — if work</text>
-      <text class="sub" x="670" y="102" text-anchor="middle">provides Claude,</text>
-      <text class="sub" x="670" y="118" text-anchor="middle">everything here</text>
-      <text class="sub" x="670" y="134" text-anchor="middle">works the same</text>
-      <text class="sub" x="380" y="196" text-anchor="middle">prices as of mid-2026 · Cowork needs any paid plan + the desktop app</text>
-    </svg>
-    <div class="cap">Pro is genuinely enough — the whole system was designed to fit inside it.</div>
+<section class="sec wrap" id="example">
+  <div class="head">
+    <h2>One request, answered twice.</h2>
+    <p>First, Claude answers with nothing to go on. Then it looks through a compendium, reads the notes for this request and answers again. Claude chooses what to open. You only ask.</p>
   </div>
-  <details><summary>📖 A little glossary — ten words this page leans on</summary><div class="body"><p style="font-size:.9rem;line-height:1.9">
-  <b>Cowork</b> — the tab in the Claude desktop app where Claude can work with a folder on your computer.<br>
-  <b>markdown / .md</b> — plain text files with simple formatting; they open in anything.<br>
-  <b>wiki</b> — here, just a folder of linked notes: one page per person, project, or idea.<br>
-  <b>[[double brackets]]</b> — how wiki pages link to each other.<br>
-  <b>connector</b> — a permission that lets Claude read/write another app (Notion, Google Calendar). Lives in Settings → Connectors.<br>
-  <b>template / duplicate</b> — a pre-built Notion page you copy into your own account with one click.<br>
-  <b>workstation</b> — a sub-folder with its own rules for one kind of work (email, posts, prep docs).<br>
-  <b>root</b> — the top level of your Compendium folder.<br>
-  <b>the kit</b> — the small set of files this site hosts, which your Claude reads during install.<br>
-  <b>bootstrap prompt</b> — the one message you paste to kick off the guided install.</p></div></details>
-</div></section>
+  <div class="pick" id="pick" role="group" aria-label="Pick a request"><span>Pick a request</span></div>
+  <div id="stage" aria-live="polite"></div>
+  <div class="stagefoot">
+    <span>A demonstration, scripted in this page. No AI is running, and the ceramics studio is made up.</span>
+    <button class="ctl" id="replay" type="button">Play it again</button>
+  </div>
+</section>
 
-<section id="voice"><div class="wrap">
-  <h2>Talk, don't type <span class="chip">the first unlock</span></h2>
-  <p class="lede">Before any folders or dashboards: the habit that changes how much you get out of Claude is dictation. I use <b>WisprFlow</b> (wisprflow.ai) — hold a key, talk, release, and clean text appears in whatever app has focus. (Dictation is a power-up, not a prerequisite — you can type everything and add voice later.)</p>
-  <div class="flow">
-    <span class="step">🎙️ hold the key</span><span class="arr">→</span>
-    <span class="step">say it messy — rambling is fine</span><span class="arr">→</span>
-    <span class="step">clean text lands in Claude</span><span class="arr">→</span>
-    <span class="step">Claude extracts the intent</span>
+<section class="sec what" id="compendium">
+  <div class="wrap">
+    <div class="txt">
+      <h2>A compendium is a folder of plain notes about your work.</h2>
+      <p>Each note is an ordinary text file. You can open it, read it and correct it. So you always know what is in your notes.</p>
+      <p>At the start of a session Claude looks through the folder. It opens the notes that the request needs. Most folders settle into three kinds of note. Those are the three rings at the top of this page.</p>
+      <p class="name">An orrery is a tabletop model of the sun and its planets. Turn it and you can see how everything moves. A compendium does that for your work.</p>
+    </div>
+    <div class="folder" id="folder" aria-label="The fourteen notes in the example compendium"></div>
   </div>
-  <div class="diagram">
-    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Typing at 40 words per minute versus speaking at 150, and what that changes: a compressed typed prompt with missing context versus a spoken one where Claude extracts facts, owners, and to-dos">
-      <text class="lbl" x="40" y="28">⌨️ typing ~40 wpm</text>
-      <rect x="40" y="38" width="176" height="18" rx="9" fill="var(--code-bg)" stroke="var(--line)"/>
-      <text class="lbl" x="40" y="86">🎙️ speaking ~150 wpm</text>
-      <rect x="40" y="96" width="660" height="18" rx="9" fill="var(--accent-bg)" stroke="var(--accent)"/>
-      <text class="sub" x="40" y="136">the bottleneck was never Claude — it's the keyboard, and it makes you compress away the context Claude needs</text>
-      <rect class="box" x="40" y="152" width="330" height="84" rx="12"/>
-      <text class="sub" x="56" y="176">what Sam types:</text>
-      <text class="lbl" x="56" y="198">"reschedule vendor stuff"</text>
-      <text class="sub" x="56" y="220">short, missing the who / when / why</text>
-      <rect class="box boxa" x="390" y="152" width="350" height="84" rx="12"/>
-      <text class="sub" x="406" y="172">what Sam says (messy is fine):</text>
-      <text class="sub" x="406" y="190">"oh — vendor sync moved to Thursday, and, um,</text>
-      <text class="sub" x="406" y="205">I think Dana owns the follow-up now"</text>
-      <text class="lbl" x="406" y="226">→ Claude files 2 facts + 1 to-do. No editing.</text>
-    </svg>
-    <div class="cap">More context in, better answers out — Claude is exceptionally good at pulling clean intent from spoken run-ons.</div>
-  </div>
-  <p>Once the system below is running, nearly everything you feed it — debriefs, meeting afterthoughts, corrections — arrives by voice, in the time it takes to say it. Any good dictation tool works; WisprFlow is the one I use daily.</p>
-</div></section>
+</section>
 
-<section id="idea"><div class="wrap">
-  <h2>The idea that holds it together <span class="chip">why this works</span></h2>
-  <p class="lede">Out of the box, every Claude conversation starts from zero — yesterday's context is gone. The fix isn't clever prompting. It's giving Claude a <b>place to remember</b> and a <b>habit of writing things down</b>.</p>
-  <div class="two">
-    <div class="card"><h3 style="margin-top:0">💬 Claude in a chat tab</h3><p style="color:var(--ink-soft);font-size:.94rem">Sam explains the Meridian situation on Monday. On Wednesday she has to explain it again. Every insight ends up buried in chat history.</p></div>
-    <div class="card"><h3 style="margin-top:0">🖥️ Claude in Cowork + a folder</h3><p style="color:var(--ink-soft);font-size:.94rem">Monday's explanation became a wiki page. On Wednesday, Claude already knows — it read <code>MEMORY.md</code> and searched its wiki notes before answering. Every session starts ahead of the last.</p></div>
-  </div>
-  <div class="diagram">
-    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System map: you and Claude in the middle, the Compendium folder on the left, Notion and calendar on the right, the fleet running on a schedule">
-      <rect class="box boxa" x="300" y="90" width="160" height="70" rx="12"/>
-      <text class="lbl" x="380" y="119" text-anchor="middle">You + Claude</text>
-      <text class="sub" x="380" y="138" text-anchor="middle">Cowork session (often by voice)</text>
-      <rect class="box" x="20" y="80" width="200" height="90" rx="12"/>
-      <text class="lbl" x="120" y="108" text-anchor="middle">📁 The Compendium</text>
-      <text class="sub" x="120" y="126" text-anchor="middle">CLAUDE.md · MEMORY.md</text>
-      <text class="sub" x="120" y="142" text-anchor="middle">wiki/ · workstations</text>
-      <rect class="box" x="540" y="30" width="200" height="64" rx="12"/>
-      <text class="lbl" x="640" y="56" text-anchor="middle">🗂️ Notion dashboard</text>
-      <text class="sub" x="640" y="74" text-anchor="middle">tasks · meetings · projects</text>
-      <rect class="box" x="540" y="130" width="200" height="64" rx="12"/>
-      <text class="lbl" x="640" y="156" text-anchor="middle">📅 Google Calendar</text>
-      <text class="sub" x="640" y="174" text-anchor="middle">read by the morning task</text>
-      <path class="edge" d="M300 112 H228"/><path class="edge" d="M220 140 H292"/>
-      <text class="sub" x="260" y="104" text-anchor="middle">writes</text>
-      <text class="sub" x="260" y="158" text-anchor="middle">reads</text>
-      <path class="edge" d="M460 108 L532 70"/><path class="edge" d="M532 152 L468 130"/>
-      <rect class="box" x="290" y="200" width="180" height="38" rx="10"/>
-      <text class="lbl" x="380" y="224" text-anchor="middle">🤖 The fleet</text>
-      <path class="edgesoft" d="M380 200 V164"/>
-      <text class="sub" x="470" y="228" text-anchor="start">runs on a schedule, same loop</text>
-    </svg>
-    <div class="cap">The whole system on one napkin: what Claude learns flows into files you own; Notion shows live state; the fleet runs the loop even when you're not there.</div>
-  </div>
-  <ul class="pts">
-    <li><b>Lineage, with gratitude:</b> the wiki pattern is Andrej Karpathy's <b>LLM-Wiki</b> (knowledge compounds instead of evaporating).</li>
-    <li>The workstation/memory structure is Jeff Su's <b>Cowork Toolkit</b> (many kinds of work, no bleed-through).</li>
-    <li>I merged them, ran the result as my real work system for months, and kept what survived.</li>
+<div class="guide">
+
+<section id="contents">
+  <h2>The guide</h2>
+  <ul class="toc">
+    <li><a href="#start">What you need</a></li>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#compare">Projects, memory and a compendium</a></li>
+    <li><a href="#folders">The folders</a></li>
+    <li><a href="#triage">Where a thing goes</a></li>
+    <li><a href="#wiki">Ingest, Query, Lint</a></li>
+    <li><a href="#voice">Teach it your voice</a></li>
+    <li><a href="#loop">The loop</a></li>
+    <li><a href="#onramps">Three ways to start</a></li>
+    <li><a href="#install">Install it with the kit</a></li>
+    <li><a href="#tasks">Optional: scheduled tasks</a></li>
+    <li><a href="#notion">Optional: a dashboard in Notion</a></li>
+    <li><a href="#faq">Questions</a></li>
+    <li><a href="#plans">Current models and plans</a></li>
   </ul>
-</div></section>
+</section>
 
-<section id="compendium"><div class="wrap">
-  <h2>Pillar 1 — The Compendium <span class="chip">Claude's memory</span></h2>
-  <p class="lede">A plain folder of markdown files — no app, no lock-in. You can read every byte of what Claude knows, and so can any future tool.</p>
-<pre><code>Compendium/                        ← the root: cross-cutting rules and knowledge
-├── CLAUDE.md                      ← the constitution: rules, preferences, routing map
-├── MEMORY.md                      ← hot facts: contacts, current focus, recent decisions
-├── 00_Resources/voice-principles.md   ← how Claude writes when it writes as you
-├── wiki/                          ← the compounding knowledge base
-│   ├── index.md  ·  log.md       ← catalog + append-only audit trail
-│   ├── entities/                  ← people, products, accounts   ← Sam's [[meridian]] page lives here
-│   └── concepts/                  ← ideas, patterns, decisions
-├── raw/                           ← immutable sources (reports, transcripts, exports)
-│
-├── Email HQ/     LinkedIn/     Vendor Ops/     Performance Review prep/
-     └── workstations — each a mini-root with its own CLAUDE.md,
-         MEMORY.md, Resources/, wiki/, and raw/</code></pre>
-
-  <h3>Workstations: one Claude, a bench of specialists</h3>
-  <p><b>Try it — where should Sam's request go?</b> Click a request and watch the routing:</p>
-  <div class="widget">
-    <span class="try">▶ Try it</span>
-    <div class="reqs">
-      <button class="reqbtn" data-r="email">"Draft a reply to Dana's email"</button>
-      <button class="reqbtn" data-r="ops">"Prep me for Tuesday's Vendor Sync"</button>
-      <button class="reqbtn" data-r="li">"Polish my post about Q3 lessons"</button>
-    </div>
-    <div id="routeout">↑ click a request</div>
-    <div class="three" id="wscards">
-      <div class="minicard" id="ws-email"><span class="tagline">HQ — writes as you</span><h4>✉️ Email HQ</h4><p>Holds Sam's email voice — greetings, sign-offs, how direct she is with externals. Its MEMORY knows Dana. Replies come back sounding like <i>Sam</i>, not like an AI.</p><p class="loads" style="display:none;color:var(--accent);font-weight:600;font-size:.82rem;margin-top:8px">loads: its email rules · its memory of Dana · your voice guide</p></div>
-      <div class="minicard" id="ws-ops"><span class="tagline">Ops — thinks with you</span><h4>🔍 Vendor Ops</h4><p>A <i>group of tasks</i>: meeting prep docs, vendor comparisons, open-thread tracking. Its rules encode how Sam's prep docs are structured.</p><p class="loads" style="display:none;color:var(--accent);font-weight:600;font-size:.82rem;margin-top:8px">loads: its prep-doc format · this week's open threads</p></div>
-      <div class="minicard" id="ws-li"><span class="tagline">HQ — writes as you</span><h4>💼 LinkedIn</h4><p>Coach mode: Sam brings the idea, it refines. Resources hold her post archetypes and hooks that worked before. No corporate-AI voice.</p><p class="loads" style="display:none;color:var(--accent);font-weight:600;font-size:.82rem;margin-top:8px">loads: your post archetypes · hooks that worked · your voice guide</p></div>
-    </div>
-    <div class="cap">Specificity without burden: one request loads one specialist — everything else stays out of the way. Corrections land in the workstation that triggered them, so the root stays small. Your workstations will differ; the setup conversation asks which kinds of work feel different to you.</div>
-  </div>
-
-  <h3>Where does a thing go? The three-test triage</h3>
-  <div class="diagram">
-    <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-test triage flowchart">
-      <rect class="box boxa" x="290" y="12" width="180" height="44" rx="10"/>
-      <text class="lbl" x="380" y="39" text-anchor="middle">"Remember this…"</text>
-      <path class="edge" d="M330 56 L140 96"/><path class="edge" d="M380 56 V96"/><path class="edge" d="M430 56 L620 96"/>
-      <rect class="box" x="30" y="100" width="220" height="88" rx="12"/>
-      <text class="lbl" x="140" y="126" text-anchor="middle">Prescribes behavior?</text>
-      <text class="sub" x="140" y="146" text-anchor="middle">"vendor emails: always CC legal"</text>
-      <text class="lbl" x="140" y="172" text-anchor="middle" fill="var(--accent)">→ CLAUDE.md</text>
-      <rect class="box" x="270" y="100" width="220" height="88" rx="12"/>
-      <text class="lbl" x="380" y="126" text-anchor="middle">Fact that could change?</text>
-      <text class="sub" x="380" y="146" text-anchor="middle">"Dana owns the follow-up now"</text>
-      <text class="lbl" x="380" y="172" text-anchor="middle" fill="var(--accent)">→ MEMORY.md</text>
-      <rect class="box" x="510" y="100" width="220" height="88" rx="12"/>
-      <text class="lbl" x="620" y="126" text-anchor="middle">Knowledge you'll reuse?</text>
-      <text class="sub" x="620" y="146" text-anchor="middle">"why we chose Meridian"</text>
-      <text class="lbl" x="620" y="172" text-anchor="middle" fill="var(--accent)">→ wiki/</text>
-    </svg>
-    <div class="cap">Every "remember this" is routed by three questions. Claude enforces the triage so the system stays tidy for months.</div>
-  </div>
-
-  <h3>How the wiki stays alive: Ingest, Query, Lint</h3>
-  <div class="three">
-    <div class="minicard"><h4>📥 Ingest — file it</h4><p>Sam drops the Meridian contract PDF into <code>raw/</code>. Claude reads it, updates the <code>[[meridian]]</code> entity page, logs the change, updates the index. (The <code>[[double brackets]]</code> are just how wiki pages link to each other.)</p></div>
-    <div class="minicard"><h4>🔎 Query — ask it</h4><p>Three weeks later: "what were the Meridian payment terms?" Claude checks the index, reads the page, answers <i>with a citation</i>.</p></div>
-    <div class="minicard"><h4>🧹 Lint — tidy it</h4><p>Periodically: contradictions, stale claims, orphan pages, missing links — reported to Sam before anything gets fixed.</p></div>
-  </div>
-
-  <h3>Rules accumulate — and that's the point</h3>
-  <div class="flow">
-    <span class="step">month 1 — a rule almost every session</span><span class="arr">→</span>
-    <span class="step">month 3 — additions slow down</span><span class="arr">→</span>
-    <span class="step">month 6 — it runs on rules you forgot you wrote</span>
-  </div>
-  <div class="note">📘 The complete manual — including the exact setup conversation your Claude walks you through — ships in the kit as <a href="kit/llm-wiki-hq-system.md">llm-wiki-hq-system.md</a>. You don't need to memorize any of this.</div>
-</div></section>
-
-<section id="notion"><div class="wrap">
-  <h2>Notion, from absolute zero <span class="chip">before pillar 2</span></h2>
-  <p class="lede">The dashboard in the next section is built in Notion — so let's learn Notion first. Never opened it? Perfect: it's a workspace app where documents can also be databases. Below is a working replica of the exact thing you'll use. <b>Click around; it's interactive.</b></p>
-
-  <h3>Concept 1 — everything is a page</h3>
-  <ul class="pts">
-    <li>A Notion <b>page</b> is like a document, built from blocks (text, headings, to-dos, images).</li>
-    <li>Pages nest inside pages — your workspace is a tree of them.</li>
-    <li>The magic ingredient is the next concept…</li>
+<section id="start">
+  <h2>What you need</h2>
+  <ul class="row">
+    <li class="panel"><b>A paid Claude plan</b><a class="tap" href="#plans">See current models and plans</a></li>
+    <li class="panel"><b>Claude with a folder</b><span>Use the Claude desktop app or Claude Code, and give it one folder on your computer.</span></li>
+    <li class="panel"><b>One quiet hour</b><span>Claude interviews you during setup. It is a conversation, not a form.</span></li>
   </ul>
-
-  <h3>Concept 2 — the database (this is the one that matters)</h3>
-  <p>A <b>database</b> looks like a spreadsheet, but every row is secretly <i>a full page you can open</i>. Here's Sam's task list — <b>try the view tabs, then click a task row:</b></p>
-  <div class="widget">
-    <span class="try">▶ Try it</span>
-    <div class="nwin">
-      <div class="nbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Notion — Sam's workspace</span></div>
-      <div class="nbody">
-        <div class="ntitle">✅ My Task List</div>
-        <div class="nsub">a database: rows below, and every row is a page</div>
-        <div class="ntabs">
-          <span class="ntab on" data-v="table">⊞ Table</span>
-          <span class="ntab" data-v="board">▤ Board</span>
-          <span class="ntab" data-v="cal">📅 Calendar</span>
-        </div>
-        <div class="nview" id="v-table">
-          <div class="nhead"><span></span><span>Task</span><span>Date</span><span>Urgency</span><span>Importance</span></div>
-          <div class="nrow" data-page="p1"><span class="ncb"></span><span class="nname">Send Dana the vendor brief</span><span style="color:#787774">Tue</span><span><span class="ntag tred">⏰ Urgent</span></span><span><span class="ntag tyel">⚠️ Important</span></span></div>
-          <div class="nrow" data-page="p2"><span class="ncb"></span><span class="nname">Draft Q3 kickoff deck</span><span style="color:#787774">Fri</span><span><span class="ntag tgry">Not Urgent</span></span><span><span class="ntag tgrn">Moved the needle</span></span></div>
-          <div class="nrow"><span class="ncb done"></span><span class="nname"><span class="done">Book team lunch</span></span><span style="color:#787774">Mon</span><span><span class="ntag tred">⏰ Urgent</span></span><span><span class="ntag tgry">Not Important</span></span></div>
-        </div>
-        <div class="nview" id="v-board" style="display:none">
-          <div style="color:#9b9a97;font-size:.76rem;padding:8px 2px 0">boards can group by any property — this one groups by Urgency</div>
-          <div class="nboard">
-            <div class="ncol"><div class="ch">⏰ Urgent</div><div class="ncardn">Send Dana the vendor brief</div><div class="ncardn" style="opacity:.55;text-decoration:line-through">Book team lunch</div></div>
-            <div class="ncol"><div class="ch">Middling</div></div>
-            <div class="ncol"><div class="ch">Not Urgent</div><div class="ncardn">Draft Q3 kickoff deck</div></div>
-          </div>
-        </div>
-        <div class="nview" id="v-cal" style="display:none">
-          <div class="ncal">
-            <div class="nday">Mon<span class="chipn" style="opacity:.55">Book team lunch ✓</span></div>
-            <div class="nday">Tue<span class="chipn">Send Dana the vendor brief</span></div>
-            <div class="nday">Wed</div>
-            <div class="nday">Thu</div>
-            <div class="nday">Fri<span class="chipn">Draft Q3 kickoff deck</span></div>
-          </div>
-        </div>
-        <div class="npage" id="np">
-          <div class="ntitle" id="np-title">Send Dana the vendor brief</div>
-          <div class="nsub">← this is the row you clicked, opened as a page</div>
-          <div class="nprop"><b>Date</b><span id="np-date">Tue</span></div>
-          <div class="nprop"><b>Urgency</b><span id="np-urg"><span class="ntag tred">⏰ Urgent</span></span></div>
-          <div class="nprop"><b>Meeting</b><span id="np-rel"><span class="nlink">📅 Vendor Sync · Tue</span> &nbsp;<span style="color:#9b9a97;font-size:.78rem">← a “relation”: this task points at the meeting it came from</span></span></div>
-          <div class="nh2">Notes</div>
-          <div style="font-size:.84rem;color:#57564f" id="np-body">Dana needs the Meridian pricing tab included. Attach the compliance one-pager.</div>
-        </div>
-      </div>
-    </div>
-    <div class="annots">
-      <span class="annot">columns = "properties"</span>
-      <span class="annot">tabs = "views" — same rows, different lenses</span>
-      <span class="annot">every row opens into a page</span>
-      <span class="annot">the Meeting link = a "relation"</span>
-    </div>
-    <div class="cap">That's 90% of Notion: pages, databases, properties, views, relations. Free plan covers all of it.</div>
-  </div>
-
-  <h3>Concept 3 — relations turn lists into a system</h3>
-  <p>Sam's task points at the meeting it came from; the meeting points at its project; the project points at a goal. Now "why am I doing this?" is a chain you can walk:</p>
-  <div class="diagram">
-    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relations chain: a goal contains projects, projects contain tasks, tasks come from meetings, meetings belong to a series, stakeholders connect to meetings and tasks">
-      <rect class="box" x="20" y="40" width="130" height="54" rx="10"/>
-      <text class="lbl" x="85" y="62" text-anchor="middle">🎯 Goal</text><text class="sub" x="85" y="80" text-anchor="middle">"land Q3 vendor"</text>
-      <rect class="box" x="180" y="40" width="130" height="54" rx="10"/>
-      <text class="lbl" x="245" y="62" text-anchor="middle">📌 Project</text><text class="sub" x="245" y="80" text-anchor="middle">"vendor selection"</text>
-      <rect class="box boxa" x="340" y="40" width="130" height="54" rx="10"/>
-      <text class="lbl" x="405" y="62" text-anchor="middle">✅ Task</text><text class="sub" x="405" y="80" text-anchor="middle">"send Dana the brief"</text>
-      <rect class="box" x="500" y="40" width="130" height="54" rx="10"/>
-      <text class="lbl" x="565" y="62" text-anchor="middle">📅 Meeting</text><text class="sub" x="565" y="80" text-anchor="middle">Vendor Sync · Tue</text>
-      <rect class="box" x="612" y="128" width="128" height="48" rx="10"/>
-      <text class="lbl" x="676" y="148" text-anchor="middle">🔁 Series</text><text class="sub" x="676" y="164" text-anchor="middle">every Vendor Sync</text>
-      <rect class="box" x="340" y="128" width="130" height="48" rx="10"/>
-      <text class="lbl" x="405" y="148" text-anchor="middle">👥 Stakeholder</text><text class="sub" x="405" y="164" text-anchor="middle">Dana</text>
-      <path class="edge" d="M180 67 H158"/><path class="edge" d="M340 67 H318"/><path class="edge" d="M500 67 H478"/>
-      <text class="sub" x="169" y="58" text-anchor="middle">feeds</text>
-      <text class="sub" x="329" y="58" text-anchor="middle">contains</text>
-      <text class="sub" x="489" y="58" text-anchor="middle">came from</text>
-      <path class="edgesoft" d="M565 94 L640 132"/>
-      <path class="edgesoft" d="M405 128 V102"/>
-    </svg>
-    <div class="cap">Walk left for "why?", right for "what did we decide last time?" — and Claude walks these links for you.</div>
-  </div>
-</div></section>
-
-<section id="dashboard"><div class="wrap">
-  <h2>Pillar 2 — The Notion Dashboard <span class="chip">live state</span></h2>
-  <p class="lede">The wiki remembers <i>why</i>; Notion shows <i>where things stand right now</i>. Here's Sam's dashboard — the exact shape you'll duplicate:</p>
-
-  <div class="widget">
-    <div class="nwin">
-      <div class="nbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Notion — Work Dashboard</span></div>
-      <div class="nbody">
-        <div class="ntitle">🏠 Work Dashboard</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
-          <span class="ntag tblu">+ New task</span><span class="ntag tblu">+ New note</span><span class="ntag tblu">Today</span><span class="ntag tblu">Order</span><span class="ntag tblu">Journal</span><span class="ntag tblu">Review</span>
-        </div>
-        <div class="nh2">✅ My Task List</div>
-        <div class="nhead"><span></span><span>Task</span><span>Date</span><span>Urgency</span><span>Importance</span></div>
-        <div class="nrow" style="cursor:default"><span class="ncb"></span><span class="nname">Send Dana the vendor brief</span><span style="color:#787774">Tue</span><span><span class="ntag tred">⏰ Urgent</span></span><span><span class="ntag tyel">⚠️ Important</span></span></div>
-        <div class="nrow" style="cursor:default"><span class="ncb"></span><span class="nname">Draft Q3 kickoff deck</span><span style="color:#787774">Fri</span><span><span class="ntag tgry">Not Urgent</span></span><span><span class="ntag tgrn">Moved the needle</span></span></div>
-        <div class="nh2">📅 Meetings</div>
-        <div class="nrow" style="grid-template-columns:26px 1fr 120px 120px;cursor:default"><span>📄</span><span class="nname">Vendor Sync 7/14</span><span><span class="ntag tyel">Upcoming</span></span><span style="color:#787774;font-size:.78rem">series: Vendor Sync</span></div>
-        <div class="nrow" style="grid-template-columns:26px 1fr 120px 120px;cursor:default"><span>📄</span><span class="nname">Vendor Sync 7/7</span><span><span class="ntag tgrn">Done</span></span><span style="color:#787774;font-size:.78rem">notes filed ✓</span></div>
-        <div class="nh2">📌 My Projects</div>
-        <div class="nrow" style="grid-template-columns:26px 1fr 140px;cursor:default"><span>📄</span><span class="nname">Q3 Vendor Selection</span><span><span class="ntag tblu">Ongoing</span></span></div>
-        <div style="color:#9b9a97;font-size:.78rem;margin-top:12px">▸ further down: 🎯 Goals · 👥 Stakeholders · 🪣 Buckets · 🗂️ Workspaces · 📚 Doc Library — all wired together with relations</div>
-      </div>
-    </div>
-    <div class="annots">
-      <span class="annot">the fleet creates these meeting pages every morning</span>
-      <span class="annot">the weekly review counts these checkboxes on Friday</span>
-      <span class="annot">buttons: one click to add a task or jump to a view</span>
-    </div>
-    <div class="cap">One page, nine related databases. You live here; the fleet files everything durable down into the Compendium.</div>
-  </div>
-
-  <h3>The Eisenhower engine — <span style="color:var(--accent)">sort Sam's tasks yourself</span></h3>
-  <p>Every task carries <b>Urgency</b> and <b>Importance</b>. Cross them and priorities sort themselves. <b>Click each task to file it:</b></p>
-  <div class="widget">
-    <span class="try">▶ Try it</span>
-    <div class="tray" id="eistray">
-      <span class="taskchip" data-q="q1">Send Dana the vendor brief · ⏰ + ⚠️</span>
-      <span class="taskchip" data-q="q2">Draft Q3 kickoff deck · not urgent + moves the needle</span>
-      <span class="taskchip" data-q="q3">Book team lunch · ⏰ + meh</span>
-      <span class="taskchip" data-q="q4">Reorganize drive folders · neither</span>
-    </div>
-    <div class="matrix">
-      <div class="q q1" id="q1"><b>Urgent × Important</b><small>do now — these lead the daily sync</small></div>
-      <div class="q q2" id="q2"><b>Not urgent × Important</b><small>schedule — the compounding work</small></div>
-      <div class="q q3" id="q3"><b>Urgent × Not important</b><small>minimize or delegate</small></div>
-      <div class="q q4" id="q4"><b>Not urgent × Not important</b><small>why is this on the list?</small></div>
-    </div>
-    <div class="cap" id="eiscap">Because Urgency and Importance are database properties, Claude can <i>reason</i> about them — the weekly review headlines "Moved the needle" wins automatically. <button id="eisreset" style="display:none">reset</button></div>
-  </div>
-
-  <h3>Who owns what</h3>
-  <div class="two">
-    <div class="card" style="margin:0"><h4 style="margin-top:0">🗂️ Notion owns live state</h4><p style="font-size:.9rem;color:var(--ink-soft)">task status · next actions · kanban positions · dates. Fast-moving, glanceable.</p></div>
-    <div class="card" style="margin:0"><h4 style="margin-top:0">📁 The wiki owns durable knowledge</h4><p style="font-size:.9rem;color:var(--ink-soft)">why Meridian won · Dana's history · project rationale. Slow-moving, citable.</p></div>
-  </div>
-  <p style="font-size:.92rem;color:var(--ink-soft)">One firm rule keeps both honest: Claude never writes "current status" prose into wiki pages — status drifts, and drifted pages rot a wiki.</p>
-
-  <h3>See it in motion</h3>
-  <p style="font-size:.95rem">The dashboard's design is modeled on the <a href="https://productivesetups.gumroad.com/l/headquarters" target="_blank" rel="noopener">Headquarters template by Productive Setups</a> — my version cuts a lot (no time tracker, journaling system, or Order tab) and adds the Claude wiring. Its <a href="https://youtu.be/z4Ce-IKXZhM" target="_blank" rel="noopener">video walkthrough</a> is a great moving-picture tour of the underlying ideas; if you want the full product it shows, that's the thing to buy.</p>
-</div></section>
-
-<section id="fleet"><div class="wrap">
-  <h2>Pillar 3 — The Fleet <span class="chip">scheduled tasks</span></h2>
-  <p class="lede">Cowork can run Claude on a schedule, unattended — and unattended never means unsupervised: these runs only read and file, propose rather than decide, and never send anything on your behalf. Here's Sam's week with the fleet on:</p>
-  <div class="diagram">
-    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the fleet through a day and a month">
-      <line class="tick" x1="40" y1="60" x2="720" y2="60"/>
-      <circle cx="90" cy="60" r="6" fill="var(--accent)"/>
-      <text class="lbl" x="90" y="34" text-anchor="middle">8:30 am</text>
-      <text class="sub" x="90" y="84" text-anchor="middle">meeting hydration</text>
-      <text class="sub" x="90" y="99" text-anchor="middle">Vendor Sync page appears</text>
-      <circle cx="300" cy="60" r="6" fill="var(--ink-soft)"/>
-      <text class="lbl" x="300" y="34" text-anchor="middle">Sam's workday</text>
-      <text class="sub" x="300" y="84" text-anchor="middle">meeting notes · tasks checked off</text>
-      <circle cx="490" cy="60" r="6" fill="var(--accent)"/>
-      <text class="lbl" x="490" y="34" text-anchor="middle">4:30 pm</text>
-      <text class="sub" x="490" y="84" text-anchor="middle">daily sync</text>
-      <text class="sub" x="490" y="99" text-anchor="middle">Meridian decision → wiki</text>
-      <circle cx="660" cy="60" r="6" fill="var(--accent)"/>
-      <text class="lbl" x="660" y="34" text-anchor="middle">Fri 2 pm</text>
-      <text class="sub" x="660" y="84" text-anchor="middle">weekly review</text>
-      <line class="tick" x1="40" y1="150" x2="720" y2="150"/>
-      <circle cx="150" cy="150" r="6" fill="var(--accent-soft)"/>
-      <text class="lbl" x="150" y="128" text-anchor="middle">1st Friday</text>
-      <text class="sub" x="150" y="172" text-anchor="middle">monthly review</text>
-      <circle cx="380" cy="150" r="6" fill="var(--accent-soft)"/>
-      <text class="lbl" x="380" y="128" text-anchor="middle">mid-month</text>
-      <text class="sub" x="380" y="172" text-anchor="middle">performance check-in</text>
-      <circle cx="610" cy="150" r="6" fill="var(--accent-soft)"/>
-      <text class="lbl" x="610" y="128" text-anchor="middle">each quarter</text>
-      <text class="sub" x="610" y="172" text-anchor="middle">quarterly review</text>
-    </svg>
-    <div class="cap">Top line: every working day. Bottom line: the longer rhythm that turns daily records into reviews — and reviews into Sam's performance-review case.</div>
-  </div>
-  <div class="ladder">
-    <div class="rung"><span class="lvl">Morning · Level 2 (needs calendar wiring)</span>
-      <h4>Meeting hydration — 8:30 am, weekdays</h4>
-      <p>Sam opens her laptop at 9:00 and "Vendor Sync 7/14" already exists — she never made it.</p>
-      <div class="rungviz"><svg viewBox="0 0 680 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A calendar event becomes a ready Notion meeting page at 8:30 am">
-        <rect class="box" x="6" y="14" width="220" height="64" rx="10"/>
-        <text class="lbl" x="116" y="40" text-anchor="middle">📅 calendar event</text>
-        <text class="sub" x="116" y="60" text-anchor="middle">Vendor Sync · Tue 10:00</text>
-        <path class="edge" d="M232 46 H310"/>
-        <text class="sub" x="271" y="36" text-anchor="middle">8:30 am ✨</text>
-        <rect class="box boxa" x="316" y="8" width="358" height="76" rx="10"/>
-        <text class="lbl" x="495" y="32" text-anchor="middle">📄 Notion meeting page, ready</text>
-        <text class="sub" x="495" y="52" text-anchor="middle">agenda ✓ · talking points ▢ · linked to Vendor Sync 7/7</text>
-        <text class="sub" x="495" y="70" text-anchor="middle">reschedules update in place — never a duplicate</text>
-      </svg></div>
-      <details style="margin-top:10px"><summary style="font-size:.86rem">👀 Peek at a hydrated meeting page</summary><div class="body">
-        <div class="nwin" style="margin:10px 0">
-          <div class="nbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Notion — Meetings</span></div>
-          <div class="nbody">
-            <div class="ntitle">📅 Vendor Sync 7/14</div>
-            <div class="nprop"><b>Date</b><span>Tue, Jul 14 · 10:00</span></div>
-            <div class="nprop"><b>Series</b><span class="nlink">🔁 Vendor Sync</span></div>
-            <div class="nprop"><b>Previous</b><span class="nlink">📅 Vendor Sync 7/7</span></div>
-            <div class="nh2">Calendar Agenda</div>
-            <div style="font-size:.84rem;color:#57564f">Finalize Meridian vs. Northstar decision · pricing review</div>
-            <div class="nh2">My Talking Points</div>
-            <div style="font-size:.84rem;color:#9b9a97"><i>(Sam types here before the call)</i></div>
-            <div class="nh2">Notes &amp; Discussion · Decisions Made · Action Items</div>
-            <div style="font-size:.84rem;color:#9b9a97"><i>(filled during the meeting — the daily sync reads these at 4:30)</i></div>
-          </div>
-        </div>
-      </div></details>
-      <div class="files">template: <a href="kit/meeting-hydration.md">meeting-hydration.md</a></div></div>
-    <div class="rung"><span class="lvl">Afternoon · Level 1 — start here</span>
-      <h4>Daily sync — ~4:30 pm, weekdays</h4>
-      <p>The workhorse: at 4:30 it sweeps the day and surfaces the keepers — Sam just taps approve or skip. Wins land in her <b>evidence log</b> (the running file that becomes her performance-review case); decisions land in the wiki. Ten minutes of report-reading replaces an hour of bookkeeping.</p>
-      <div class="rungviz"><svg viewBox="0 0 680 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The day's meeting notes and completed tasks get filed to the wiki and evidence log at 4:30 pm, with approve and skip buttons">
-        <rect class="box" x="6" y="14" width="220" height="70" rx="10"/>
-        <text class="lbl" x="116" y="38" text-anchor="middle">📝 today's crumbs</text>
-        <text class="sub" x="116" y="56" text-anchor="middle">Vendor Sync notes</text>
-        <text class="sub" x="116" y="72" text-anchor="middle">☑ "send Dana the brief"</text>
-        <path class="edge" d="M232 50 H310"/>
-        <text class="sub" x="271" y="40" text-anchor="middle">4:30 pm 🧹</text>
-        <rect class="box boxa" x="316" y="8" width="358" height="84" rx="10"/>
-        <text class="lbl" x="495" y="30" text-anchor="middle">filed where it belongs</text>
-        <text class="sub" x="495" y="48" text-anchor="middle">decision → wiki [[meridian]] · win → evidence log</text>
-        <rect class="box" x="395" y="58" width="90" height="24" rx="12"/>
-        <text class="sub" x="440" y="74" text-anchor="middle">approve ✓</text>
-        <rect class="box" x="497" y="58" width="60" height="24" rx="12"/>
-        <text class="sub" x="527" y="74" text-anchor="middle">skip</text>
-      </svg></div>
-      <div class="files">template: <a href="kit/daily-sync.md">daily-sync.md</a></div></div>
-    <div class="rung"><span class="lvl">Friday · Level 1 — start here</span>
-      <h4>Weekly review — Friday 2 pm</h4>
-      <p>Pre-drafts the whole week, then asks Sam three standing reflection questions plus one earned from the week's data. Ten minutes, and the week is captured forever.</p>
-      <div class="rungviz"><svg viewBox="0 0 680 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five workdays become a written weekly review with a headline and three reflection questions">
-        <rect class="box" x="6" y="14" width="220" height="70" rx="10"/>
-        <text class="sub" x="116" y="38" text-anchor="middle">Mon&#160;&#160;Tue&#160;&#160;Wed&#160;&#160;Thu&#160;&#160;Fri</text>
-        <text class="lbl" x="116" y="58" text-anchor="middle" fill="var(--accent)">●&#160;&#160;&#160;●&#160;&#160;&#160;●&#160;&#160;&#160;●&#160;&#160;&#160;●</text>
-        <text class="sub" x="116" y="76" text-anchor="middle">12 tasks · 6 meetings · 1 big call</text>
-        <path class="edge" d="M232 50 H310"/>
-        <text class="sub" x="271" y="40" text-anchor="middle">Fri 2 pm 📖</text>
-        <rect class="box boxa" x="316" y="8" width="358" height="84" rx="10"/>
-        <text class="lbl" x="495" y="34" text-anchor="middle">the week, written</text>
-        <text class="sub" x="495" y="54" text-anchor="middle">🌟 headline: the Meridian decision</text>
-        <text class="sub" x="495" y="72" text-anchor="middle">+ 3 questions only Sam can answer</text>
-      </svg></div>
-      <div class="files">template: <a href="kit/weekly-review.md">weekly-review.md</a></div></div>
-    <div class="rung"><span class="lvl">Monthly and beyond · Level 3</span>
-      <h4>Monthly review · mid-month check-in · quarterly review</h4>
-      <p>Reviews that read the reviews — each layer compresses the one below it. By review season, Sam's case has been writing itself for months.</p>
-      <div class="rungviz"><svg viewBox="0 0 680 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four weekly reviews compress into monthly themes, then a quarterly review, ending in a review-ready case; the mid-month check-in taps into the monthly layer">
-        <rect class="box" x="10" y="26" width="26" height="36" rx="4"/>
-        <rect class="box" x="42" y="26" width="26" height="36" rx="4"/>
-        <rect class="box" x="74" y="26" width="26" height="36" rx="4"/>
-        <rect class="box" x="106" y="26" width="26" height="36" rx="4"/>
-        <text class="sub" x="72" y="82" text-anchor="middle">4 weeklies</text>
-        <path class="edge" d="M140 44 H192"/>
-        <text class="sub" x="166" y="34" text-anchor="middle">1st Fri</text>
-        <rect class="box" x="196" y="20" width="130" height="48" rx="10"/>
-        <text class="lbl" x="261" y="40" text-anchor="middle">📊 monthly</text>
-        <text class="sub" x="261" y="58" text-anchor="middle">themes &amp; goals</text>
-        <text class="sub" x="261" y="96" text-anchor="middle">the mid-month check-in</text>
-        <text class="sub" x="261" y="110" text-anchor="middle">taps in here — 9 questions, never cold</text>
-        <path class="edge" d="M330 44 H382"/>
-        <rect class="box" x="386" y="20" width="150" height="48" rx="10"/>
-        <text class="lbl" x="461" y="40" text-anchor="middle">🧭 quarterly</text>
-        <text class="sub" x="461" y="58" text-anchor="middle">patterns promoted</text>
-        <path class="edge" d="M540 44 H562"/>
-        <rect class="box boxa" x="566" y="14" width="108" height="60" rx="10"/>
-        <text class="lbl" x="620" y="40" text-anchor="middle">🏆 review-</text>
-        <text class="lbl" x="620" y="58" text-anchor="middle">ready case</text>
-      </svg></div>
-      <div class="files">templates: <a href="kit/monthly-review.md">monthly-review.md</a> · <a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a> · <a href="kit/quarterly-review.md">quarterly-review.md</a></div></div>
-  </div>
-  <p style="margin-top:18px"><b>Built-in guardrails</b> — months of quiet engineering you shouldn't have to rediscover:</p>
-  <div class="flow">
-    <span class="step">🔁 reruns never duplicate</span>
-    <span class="step">🩹 lookbacks self-heal missed days</span>
-    <span class="step">🚦 never stalls waiting on you</span>
-    <span class="step">🎛️ placeholders in, variations documented</span>
-  </div>
-</div></section>
-
-<section id="loop"><div class="wrap">
-  <h2>The habit that compounds <span class="chip">skills</span></h2>
-  <p class="lede">The pillars stay alive because of two habits — both one-click skills in the Claude desktop app (Settings → Capabilities).</p>
-  <div class="flow">
-    <span class="step">Sam works, Claude helps</span><span class="arr">→</span>
-    <span class="step">daily sync files the facts</span><span class="arr">→</span>
-    <span class="step">"audit this session"</span><span class="arr">→</span>
-    <span class="step">rules &amp; wiki get sharper</span><span class="arr">→</span>
-    <span class="step">next session starts ahead</span>
-  </div>
-  <h3>🔍 Session audit — the flywheel</h3>
-  <p>At the end of a working session, Sam says <b>"audit this session."</b> Claude re-reads the conversation and runs four passes, presenting everything as approve/skip proposals:</p>
-  <div class="three">
-    <div class="minicard"><h4>1 · Rule capture</h4><p>Sam corrected a draft twice for tone → proposed rule for Email HQ: "vendor emails: always CC legal."</p></div>
-    <div class="minicard"><h4>2 · Wiki capture</h4><p>The session produced a Meridian-vs-Northstar comparison → proposed page: <code>[[vendor-comparison-q3]]</code>.</p></div>
-    <div class="minicard"><h4>3 · Attachment sweep</h4><p>Sam pasted the contract PDF as a one-off → flag it: worth ingesting into <code>raw/</code>?</p></div>
-    <div class="minicard"><h4>4 · Lint</h4><p>The <code>[[meridian]]</code> page still says "decision pending" → stale, propose the fix.</p></div>
-  </div>
-  <p>Every "yes" makes every future session better. This is the single habit that separates a Claude that compounds from a Claude that resets.</p>
-  <h3>🔥 Grill me — the pressure test</h3>
-  <p>Before a big decision, say <b>"grill me."</b> Claude interviews you patiently but relentlessly — one branch at a time, its own recommendation attached to each question — until the plan has no unexamined assumptions. (This very page was designed under grilling.)</p>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <h2>Install it <span class="chip">a guided hour</span></h2>
-  <p class="lede">Three steps, and your Claude does nearly all the work — it interviews you, builds the folder system, wires up Notion, and offers to schedule the fleet. Give the setup conversation an unhurried hour.</p>
-  <div class="card" style="border-left:5px solid var(--accent)"><h4 style="margin-top:0">🌤️ Six weeks later…</h4><p style="font-size:.95rem;color:var(--ink-soft)">It's review season. Sam's manager asks for her Q3 highlights. The old Sam would have spent a Sunday spelunking through chat logs and half-remembered wins. Instead she opens her reviews folder: the Meridian decision with its full "why," an evidence log already sorted into Shipped / Led / Learned / Helped Others, twelve weekly reviews compressed into monthly themes. She sends the summary before lunch — none of it assembled the night before, all of it accumulated one ten-minute Friday at a time.</p><p style="font-size:.95rem"><b>That isn't Sam's reward for being organized. It's the system's default output — and it starts with one guided hour.</b></p></div>
-  <div class="card"><h4 style="margin-top:0">🎒 Before you start — round these up (5 minutes)</h4><ul class="pts">
-    <li><b>Text me first</b> for the two links — this site's live address and the private Notion template — so they're waiting when you sit down.</li>
-    <li><b>A Claude account on the Pro plan</b> ($20/mo) — sign up or upgrade at claude.ai.</li>
-    <li><b>The Claude desktop app</b> — download from claude.ai/download (not an app store).</li>
-    <li><b>A free Notion account</b> — notion.so, takes a minute.</li>
-    <li><b>Optional, can wait:</b> Google Calendar connected (for morning meeting pages) and a dictation tool.</li>
-  </ul></div>
-  <div class="install-steps">
-    <div class="ist"><h4>Get Claude ready</h4><p style="margin-bottom:6px">Five small clicks, in order:</p><ul class="pts" style="font-size:.9rem">
-      <li>Subscribe to <b>Pro</b> at claude.ai, then install the <b>desktop app</b> from claude.ai/download.</li>
-      <li>Open the app. In the left sidebar you'll see <b>Chat · Cowork · Code</b> — click <b>Cowork</b>.</li>
-      <li>On your computer, create a folder called <code>Cowork</code>, and inside it one called <code>Compendium</code> (right-click → New Folder).</li>
-      <li>When Cowork asks where to work, choose <code>Compendium</code> — and click the ⭐ beside it to make it your default.</li>
-      <li>In the app: <b>Settings → Connectors</b> → connect <b>Notion</b> (and <b>Google Calendar</b> if you want morning meeting pages).</li>
+  <ul class="dots">
+    <li>You do not need to write code.</li>
+    <li>Optional: a dictation tool. It lets you say a long, messy message instead of typing it.</li>
+    <li>The examples follow Sam, a made-up project manager. Sam has a weekly Vendor Sync, a colleague called Dana and a vendor called Meridian.</li>
+  </ul>
+  <details class="more"><summary>Words this guide uses</summary>
+    <div><ul class="dots">
+      <li><b>Markdown (.md)</b>: a plain text file with simple formatting.</li>
+      <li><b>Wiki</b>: a folder of linked notes, one page for each person, project or idea.</li>
+      <li><b>[[Double brackets]]</b>: how one wiki page links to another.</li>
+      <li><b>Workstation</b>: a sub-folder with its own rules for one kind of work.</li>
+      <li><b>Root</b>: the top folder of your compendium.</li>
+      <li><b>The kit</b>: the files on this site that Claude reads during setup.</li>
     </ul></div>
-    <div class="ist"><h4>Duplicate the Notion dashboard</h4><p><b>Text me for the template link</b> — I share it privately. Then: sign in to your free Notion account → open my link → click <b>Duplicate</b> (top-right) → choose your workspace. The whole dashboard is now yours. Last: back in Claude, <b>Settings → Connectors → Notion</b>, and when Notion asks which pages Claude may see, include your new dashboard. <span style="color:var(--ink-soft)">Lineage: my dashboard is a trimmed-down homage to Headquarters (credited below) — for the full product, buy the original.</span></p></div>
-    <div class="ist"><h4>Paste the bootstrap prompt</h4><p>Copy the prompt below and paste it into your Cowork chat like any normal message, then hit enter. Claude reads the kit from this site, checks your setup, and walks you through everything else in one guided conversation.</p></div>
+  </details>
+</section>
+
+<section id="idea">
+  <h2>The idea</h2>
+  <p>Give Claude a place to remember and a habit of writing things down.</p>
+  <ol class="flow">
+    <li class="panel"><b>You and Claude</b><span>You work, ask and correct.</span></li>
+    <li class="panel"><b>The folder</b><span>Claude saves what is worth keeping, with your yes.</span></li>
+    <li class="panel"><b>The next session</b><span>Claude reads the folder first, so it starts ahead.</span></li>
+  </ol>
+  <ul class="dots">
+    <li>Some folders set <b>behaviour</b>: the tone and rules for one kind of work.</li>
+    <li>A wiki holds <b>knowledge</b>: what you worked out in March is still there in November.</li>
+    <li>The wiki pattern is Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM-Wiki</a>. The folder shape comes from Jeff Su's <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</li>
+  </ul>
+</section>
+
+<section id="compare">
+  <h2>Projects, memory and a compendium</h2>
+  <p>Claude has its own ways to remember. You can use them together with a compendium.</p>
+  <ul class="row">
+    <li class="panel"><b>Claude's memory</b><span>Claude saves topics from your chats. You can view, edit and delete them in Settings.</span></li>
+    <li class="panel"><b>A Claude Project</b><span>A self-contained workspace in Claude with its own chats and knowledge base.</span></li>
+    <li class="panel"><b>A compendium</b><span>Plain files on your computer. Claude reads and writes them. You own them and can move them.</span></li>
+  </ul>
+  <ul class="dots">
+    <li>Use memory and Projects for quick work.</li>
+    <li>Use a compendium when you want sorted notes: rules, facts and knowledge, each with its own place.</li>
+  </ul>
+</section>
+
+<section id="folders">
+  <h2>The folders</h2>
+  <p>The top folder holds what applies to all your work. Each workstation is a small copy of it for one kind of work.</p>
+  <ul class="tree">
+    <li><code>Compendium/</code><span>the root, read in every session</span>
+      <ul>
+        <li><code>CLAUDE.md</code><span>how Claude behaves: your rules and the routing map</span></li>
+        <li><code>MEMORY.md</code><span>facts that are true now: contacts, focus, decisions</span></li>
+        <li><code>00_Resources/</code><span>reference files, such as <code>voice-principles.md</code></span></li>
+        <li><code>wiki/</code><span><code>index.md</code>, <code>log.md</code>, <code>entities/</code>, <code>concepts/</code></span></li>
+        <li><code>raw/</code><span>source files that Claude reads and never changes</span></li>
+        <li><code>Email HQ/</code><span>a workstation with its own <code>CLAUDE.md</code>, <code>MEMORY.md</code>, <code>00_Resources/</code>, <code>wiki/</code> and <code>raw/</code></span></li>
+        <li><code>Vendor Ops/</code><span>another workstation, same shape</span></li>
+      </ul>
+    </li>
+  </ul>
+  <h3>One request opens one workstation</h3>
+  <p>The root keeps a routing map. It says which workstation to open for which request.</p>
+  <ul class="lines">
+    <li><b>Email HQ</b><span>"Draft a reply to Dana's email." Claude loads Sam's email voice and what it knows about Dana.</span></li>
+    <li><b>Vendor Ops</b><span>"Prepare me for Tuesday's Vendor Sync." Claude loads the prep format and the open threads.</span></li>
+    <li><b>LinkedIn</b><span>"Improve my post about last quarter." Claude loads the post style. Sam brings the idea.</span></li>
+  </ul>
+  <ul class="dots">
+    <li>The other workstations stay closed, so their rules do not mix in.</li>
+    <li>If Claude opens the wrong one, correct it. The correction becomes a rule.</li>
+    <li>Start with one or two workstations. Add one only for a truly different kind of work.</li>
+  </ul>
+</section>
+
+<section id="triage">
+  <h2>Where a thing goes</h2>
+  <p>When you say "remember this", Claude asks three questions.</p>
+  <ul class="row">
+    <li class="panel"><b>Is it a rule?</b><span>"Always copy legal on vendor emails."</span><em>CLAUDE.md</em></li>
+    <li class="panel"><b>Is it a fact that can change?</b><span>"Dana owns the follow-up now."</span><em>MEMORY.md</em></li>
+    <li class="panel"><b>Is it knowledge you will use again?</b><span>"Why we chose Meridian."</span><em>wiki/</em></li>
+  </ul>
+  <p>If Claude is not sure, it proposes a place and asks you.</p>
+</section>
+
+<section id="wiki">
+  <h2>Ingest, Query, Lint</h2>
+  <ul class="row">
+    <li class="panel"><b>Ingest: file it</b><span>Sam puts the Meridian contract in <code>raw/</code>. Claude updates the <code>[[meridian]]</code> page, the index and the log.</span></li>
+    <li class="panel"><b>Query: ask it</b><span>Sam asks for the Meridian payment terms. Claude reads the index, then the page, and names the page it used.</span></li>
+    <li class="panel"><b>Lint: check it</b><span>Claude looks for old claims, clashes and missing links. It reports before it fixes.</span></li>
+  </ul>
+  <ul class="dots">
+    <li>If you attach a file to an ordinary question, Claude uses it for that question first.</li>
+    <li>Then, if the file is worth keeping, Claude proposes a path and waits for your yes.</li>
+    <li>If you say "remember this" or "ingest this", Claude files it at once.</li>
+    <li>If the content is sensitive, Claude asks you before it stores anything.</li>
+    <li>Do not write "current status" text in wiki pages. Status changes, and old status makes a page wrong.</li>
+  </ul>
+</section>
+
+<section id="voice">
+  <h2>Teach it your voice</h2>
+  <p>Claude can learn how you write. Your voice lives in <code>00_Resources/voice-principles.md</code>, and each writing workstation points to it.</p>
+  <ol class="flow">
+    <li class="panel"><b>Give samples</b><span>Your sent email, or five pieces you paste in.</span></li>
+    <li class="panel"><b>Claude finds patterns</b><span>Tone, rhythm, favourite words and habits.</span></li>
+    <li class="panel"><b>You check</b><span>Claude shows what changed. You correct it.</span></li>
+  </ol>
+  <h3>The prompt to use</h3>
+  <p>If Claude can read your sent email, copy this prompt. If it cannot, replace the first sentence with five writing samples of your own.</p>
+  <div class="copybox">
+    <button class="ctl" type="button" data-copy="voicePrompt">Copy voice prompt</button>
+    <pre id="voicePrompt">Search my sent email for the last 30 emails I wrote.
+
+Read them and find my writing patterns: tone, sentence rhythm, word choices, phrases I repeat, and habits that show up in everything I write. Skip greetings, sign-offs and signature lines.
+
+Then read 00_Resources/voice-principles.md and update it with what you found. Keep the section structure. Replace the generic defaults with my real patterns. Keep the list of words to avoid, and add new ones that you see.
+
+After that, show me what changed.</pre>
   </div>
-  <div class="copywrap">
-    <button class="copybtn" id="copyBoot">Copy prompt</button>
-    <pre id="bootPre">Loading the bootstrap prompt…</pre>
+  <ul class="dots">
+    <li>For one channel, run it again on that channel's messages. Save the result in that workstation.</li>
+    <li>When you rewrite a draft from Claude, tell it to learn from the edit.</li>
+    <li>You read and approve everything before it goes out.</li>
+    <li>This prompt is adapted from Jeff Su's Cowork Toolkit.</li>
+  </ul>
+</section>
+
+<section id="loop">
+  <h2>The loop</h2>
+  <p>A compendium only grows if what you learn gets written down. Two skills help. The kit installs both.</p>
+  <h3>Session audit</h3>
+  <p>At the end of a session, say <b>"audit this session"</b>. Claude reads the conversation again and makes four passes.</p>
+  <ul class="row two">
+    <li class="panel"><b>1. Corrections</b><span>Sam fixed the tone of a draft twice. Claude proposes a rule.</span></li>
+    <li class="panel"><b>2. Preferences</b><span>Sam said "from now on, bullets first". Claude proposes a rule.</span></li>
+    <li class="panel"><b>3. Decisions</b><span>Sam chose Meridian. Claude proposes a fact.</span></li>
+    <li class="panel"><b>4. New context</b><span>Sam compared two vendors. Claude proposes a wiki page.</span></li>
+  </ul>
+  <ul class="dots">
+    <li>Claude shows the wording and the file for each finding.</li>
+    <li>Claude writes nothing until you approve it.</li>
+    <li>If there is nothing to save, Claude says so.</li>
+    </ul>
+  <p>The skill file: <a class="tap" href="kit/skills/session-audit/SKILL.md">session-audit/SKILL.md</a></p>
+  <h3>Grill me</h3>
+  <p>Before a big decision, say <b>"grill me"</b>. Claude asks one question at a time and gives its own recommended answer each time.</p>
+  <p>The skill file: <a class="tap" href="kit/skills/grill-me/SKILL.md">grill-me/SKILL.md</a></p>
+</section>
+
+<section id="onramps">
+  <h2>Three ways to start</h2>
+  <ul class="row">
+    <li class="panel"><b>From nothing</b><span>Give Claude an empty folder and the install prompt. It builds the folders and interviews you.</span><em>empty but tidy</em></li>
+    <li class="panel"><b>From documents</b><span>Put notes or reports in <code>raw/</code> and ask Claude to ingest them. It proposes pages.</span><em>useful fast</em></li>
+    <li class="panel"><b>From a system</b><span>Point Claude at your notes. It maps them into rules, facts and knowledge. Your sources stay as they are.</span><em>keeps your work</em></li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Install it with the kit</h2>
+  <ol class="flow">
+    <li class="panel"><b>1. Make a folder</b><span>Create an empty folder called <code>Compendium</code>. Open it in the Claude desktop app or Claude Code.</span></li>
+    <li class="panel"><b>2. Paste the prompt</b><span>Copy the prompt below into Claude and send it.</span></li>
+    <li class="panel"><b>3. Answer</b><span>Claude asks about your work, then writes the files.</span></li>
+  </ol>
+  <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to create files in your folder.</p>
+  <div class="copybox">
+    <button class="ctl" type="button" id="copyBoot" data-copy="bootPre">Copy install prompt</button>
+    <pre id="bootPre">Turn on JavaScript, or open kit/bootstrap.md.</pre>
   </div>
-  <div class="flow">
-    <span class="step">⏱️ minute 1 — Claude checks your setup (folder · Notion · calendar) and reports what it found</span><span class="arr">→</span>
-    <span class="step">🗣️ minutes 5–30 — it interviews you; take your time (voice shines here)</span><span class="arr">→</span>
-    <span class="step">🏗️ ~minute 45 — it builds the folders, wires Notion, offers to schedule the fleet</span>
-  </div>
-  <p style="font-size:.9rem;color:var(--ink-soft)">If Claude pauses to ask you something, that's the design — it never writes a file without your answers.</p>
-  <div class="card"><h4 style="margin-top:0">✅ How you know it worked</h4><ul class="pts" style="font-size:.9rem">
-    <li>Your <code>Compendium</code> folder now contains <code>CLAUDE.md</code> and <code>MEMORY.md</code> — open them; they're plain text, about you.</li>
-    <li>Ask Claude "what do you know about me so far?" — it should answer from those files, not guess.</li>
-    <li><code>wiki/log.md</code> has its first dated entry.</li>
-  </ul><p style="font-size:.9rem;color:var(--ink-soft)">Anything missing? Tell Claude "the install looks incomplete" and it picks up where it left off.</p></div>
-  <div class="flow">
-    <span class="step">Day 1 — a guided hour; the folders exist</span><span class="arr">→</span>
-    <span class="step">Week 1 — feels like light note-taking</span><span class="arr">→</span>
-    <span class="step">Week 6 — Claude hands you things before you ask</span><span class="arr">→</span>
-    <span class="step">Month 3 — it runs on rules you forgot you wrote</span>
-  </div>
-  <div class="note">📦 <b>The whole kit, browsable:</b> <a href="kit/llm-wiki-hq-system.md">llm-wiki-hq-system.md</a> (the folder-system manual) · <a href="kit/bootstrap.md">bootstrap.md</a> · <a href="kit/CLAUDE-template.md">CLAUDE-template.md</a> · <a href="kit/MEMORY-template.md">MEMORY-template.md</a> · <a href="kit/meeting-hydration.md">meeting-hydration.md</a> · <a href="kit/daily-sync.md">daily-sync.md</a> · <a href="kit/weekly-review.md">weekly-review.md</a> · <a href="kit/monthly-review.md">monthly-review.md</a> · <a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a> · <a href="kit/quarterly-review.md">quarterly-review.md</a></div>
-  <h3>Questions you probably have</h3>
-  <details><summary>I've barely used Claude. Can I really run this?</summary><div class="body"><p>Yes — that's who this page is written for. The bootstrap is a conversation, not a config file: your Claude asks questions in plain English and builds everything itself. Start with the folder system and the two Level 1 tasks. The first couple of weeks feel like light note-taking; around week six, the system starts handing you things before you ask.</p></div></details>
-  <details><summary>Do I need all three pillars?</summary><div class="body"><p>No. The Compendium alone is transformative — it's the memory. Add the Notion dashboard when you want a visual state layer, and the fleet piece by piece. The bootstrap never installs more than you say.</p></div></details>
-  <details><summary>Why plain files instead of putting everything in Notion?</summary><div class="body"><p>Files are fast and cheap for Claude to read, survive any tool change, work offline, and can be version-controlled. Notion is the glass — great for glancing at state — but the durable knowledge lives in files you own.</p></div></details>
-  <details><summary>What does this cost to run?</summary><div class="body"><p>A Pro plan ($20/month) covers it. The fleet runs on Sonnet and skips unchanged work, reads local mirrors instead of re-querying Notion, and keeps reviews file-first. Most days it uses a few cents' worth of allowance.</p></div></details>
-  <details><summary>Is my work data safe in this?</summary><div class="body"><p>The Compendium lives on your machine, in files you can read. The constitution keeps sensitive content (HR, compensation, health) out of the wiki and flags anything sensitive before storing. The system is recall-only: it never sends email or acts on services beyond the Notion/calendar wiring you approve.</p></div></details>
-  <details><summary>Something broke, or Claude improvised. Now what?</summary><div class="body"><p>Everything is plain text — read it, edit it, tell your Claude what you changed. When you correct behavior, say "remember this" so the correction becomes a rule and never recurs. That's the system working, not failing.</p></div></details>
-</div></section>
+  <h3>How you know it worked</h3>
+  <ul class="dots">
+    <li>Your folder has <code>CLAUDE.md</code> and <code>MEMORY.md</code>. Open them. They are about you.</li>
+    <li>Ask "what do you know about me so far?". Claude answers from those files.</li>
+    <li><code>wiki/log.md</code> has its first dated line.</li>
+    <li>If something is missing, tell Claude "the install looks incomplete".</li>
+  </ul>
+  <h3>The kit files</h3>
+  <ul class="files-list">
+    <li><a href="kit/bootstrap.md">bootstrap.md</a></li>
+    <li><a href="kit/llm-wiki-hq-system.md">llm-wiki-hq-system.md</a></li>
+    <li><a href="kit/skills/session-audit/SKILL.md">session-audit/SKILL.md</a></li>
+    <li><a href="kit/skills/grill-me/SKILL.md">grill-me/SKILL.md</a></li>
+    <li><a href="kit/CLAUDE-template.md">CLAUDE-template.md</a></li>
+    <li><a href="kit/MEMORY-template.md">MEMORY-template.md</a></li>
+    <li><a href="kit/daily-sync.md">daily-sync.md</a></li>
+    <li><a href="kit/weekly-review.md">weekly-review.md</a></li>
+    <li><a href="kit/meeting-hydration.md">meeting-hydration.md</a></li>
+    <li><a href="kit/monthly-review.md">monthly-review.md</a></li>
+    <li><a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a></li>
+    <li><a href="kit/quarterly-review.md">quarterly-review.md</a></li>
+  </ul>
+</section>
+
+<section id="tasks">
+  <h2>Optional: scheduled tasks</h2>
+  <p>Claude's scheduled tasks run a set of instructions on a schedule or when you ask. Add them after the folders feel normal.</p>
+  <p class="warn">A task that uses a folder on your computer needs that computer to be awake. The kit's task templates also need the <a href="#notion">Notion dashboard</a>.</p>
+  <ul class="lines">
+    <li><b>Weekday mornings</b><span>Meeting preparation: a page for each meeting on the calendar.</span></li>
+    <li><b>Weekday afternoons</b><span>Daily sync: saves the day's notes and proposes new facts. Start here.</span></li>
+    <li><b>Fridays</b><span>Weekly review: drafts the week, then asks you a few questions. Start here.</span></li>
+    <li><b>Monthly</b><span>Monthly review and a mid-month performance check-in.</span></li>
+    <li><b>Quarterly</b><span>Quarterly review, built from the monthly ones.</span></li>
+  </ul>
+  <ul class="dots">
+    <li>The kit tells Claude not to send messages or make decisions for you.</li>
+    <li>They are written so that a second run does not make duplicates.</li>
+    <li>Confirm each schedule before Claude creates it.</li>
+  </ul>
+</section>
+
+<section id="notion">
+  <h2>Optional: a dashboard in Notion</h2>
+  <p>A compendium works without it. Add a dashboard if you want one screen that shows where things stand. You build your own in Notion.</p>
+  <ul class="row two">
+    <li class="panel"><b>Notion holds live status</b><span>Task status, next actions and dates. It changes fast.</span></li>
+    <li class="panel"><b>The wiki holds lasting knowledge</b><span>Why Meridian won, Dana's history, the reason for a project.</span></li>
+  </ul>
+  <h3>What the dashboard holds</h3>
+  <p>Each list is a Notion database. A database is a table in which every row is also a page.</p>
+  <ul class="lines">
+    <li><b>Tasks</b><span>Date, Urgency, Importance and a done checkbox.</span></li>
+    <li><b>Meetings</b><span>Agenda, notes, decisions and action items.</span></li>
+    <li><b>Meeting series</b><span>Groups repeat meetings, such as each Vendor Sync.</span></li>
+    <li><b>Projects</b><span>Status and deadline.</span></li>
+    <li><b>Goals</b><span>What the projects work towards.</span></li>
+    <li><b>Stakeholders and buckets</b><span>The people you work with and your main areas of work.</span></li>
+  </ul>
+  <p>Link the rows to each other. Notion calls a link a relation.</p>
+  <ol class="flow">
+    <li class="panel"><b>Goal</b><span>Choose a vendor this quarter</span></li>
+    <li class="panel"><b>Project</b><span>Vendor selection</span></li>
+    <li class="panel"><b>Task</b><span>Send Dana the vendor brief</span></li>
+    <li class="panel"><b>Meeting</b><span>Vendor Sync, Tuesday</span></li>
+  </ol>
+  <h3>Sort tasks by urgency and importance</h3>
+  <ul class="row two">
+    <li class="panel"><b>Urgent and important: do now</b><span>Send Dana the vendor brief</span></li>
+    <li class="panel"><b>Important, not urgent: schedule</b><span>Draft the kickoff deck</span></li>
+    <li class="panel"><b>Urgent, not important: hand off</b><span>Book the team lunch</span></li>
+    <li class="panel"><b>Neither: drop it</b><span>Sort old drive folders</span></li>
+  </ul>
+  <ul class="dots">
+    <li>The task templates expect these names. Urgency: ⏰ Urgent, Middling, Not Urgent, Habit. Importance: Not Important, Middling, ⚠️ Important, Moved the needle.</li>
+    <li>The templates expect the done checkbox to be named with a single space. If yours has another name, tell Claude.</li>
+    <li>To connect Notion, add it on Claude's Plugins page. Then share your dashboard page with it.</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details class="more"><summary>I am new to Claude. Can I run this?</summary><p>Yes. The setup is a conversation in plain English, and Claude builds the files.</p></details>
+  <details class="more"><summary>Do I need every part?</summary><p>No. The folders are the system. Scheduled tasks and the Notion dashboard are optional.</p></details>
+  <details class="more"><summary>Why plain files?</summary><p>You can read them, move them and keep them in version control. Any text editor opens them.</p></details>
+  <details class="more"><summary>What does it cost?</summary><p>The guide and the kit are free. You pay for your Claude plan. See <a href="#plans">current models and plans</a>.</p></details>
+  <details class="more"><summary>Is my work safe in it?</summary><p>The files are on your computer. But Claude reads them to use them. Treat their content like anything else you share with Claude. Do not store secrets in them. Check your privacy settings in Claude.</p></details>
+  <details class="more"><summary>Claude did something odd. What now?</summary><p>Open the files and read them. Fix what is wrong, tell Claude what you changed, and say "remember this" to make it a rule.</p></details>
+</section>
+
+<section id="plans">
+  <h2>Current models and plans</h2>
+  <p>Last checked 25 December 2026. US prices, before tax. Vendors change these, so follow the links before you pay.</p>
+  <h3>Plans</h3>
+  <p>The table scrolls sideways on a small screen.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Plan table"><table style="min-width:520px">
+    <tr><th>Plan</th><th>Price</th><th>Notes</th></tr>
+    <tr><td>Free</td><td>$0</td><td>Sonnet and Haiku, limited usage with 5-hour and weekly limits. No Claude Code.</td></tr>
+    <tr><td>Pro</td><td>$17 a month billed yearly ($200 up front), or $20 monthly</td><td>Includes Claude Code, Projects and scheduled tasks. Fable with usage credits.</td></tr>
+    <tr><td>Max</td><td>$100 a month</td><td>5 times Pro usage.</td></tr>
+    <tr><td>Ultra</td><td>$200 a month</td><td>10 times Pro usage each week. No 5-hour limit on verified accounts.</td></tr>
+    <tr><td>Team, 2 to 150 people</td><td>Standard seat $20 a month billed yearly ($25 monthly). Premium seat $100 ($125 monthly).</td><td>Includes Claude Code.</td></tr>
+  </table></div>
+  <p class="src"><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing page</a></p>
+  <h3>Models</h3>
+  <ul class="lines">
+    <li><b>Claude Fable 5.2</b><span>"For demanding reasoning and long-horizon agentic work"</span></li>
+    <li><b>Claude Opus 5.6</b><span>"For long-running agentic coding and knowledge work"</span></li>
+    <li><b>Claude Sonnet 5.6</b><span>"The best combination of speed and intelligence". The default on Free.</span></li>
+    <li><b>Claude Haiku 5.5</b><span>"For high-volume, latency-sensitive tasks such as classification, extraction, and routing"</span></li>
+  </ul>
+  <p>Opus 5.6 and Sonnet 5.6 are on all paid plans. To start, keep the model that Claude has selected.</p>
+  <p class="src"><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Model overview</a>&emsp;<a href="https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Model announcement</a></p>
+  <h3>Where things are in the app</h3>
+  <ul class="dots">
+    <li>Chat and Cowork are now one Claude. Pro, Max and Ultra got the change first. Team and Free follow soon. Some people still see a "Chat" and "Cowork" selector.</li>
+    <li>Skills, connectors and plugins are on one Plugins page. Team and Enterprise accounts are still getting it.</li>
+  </ul>
+  <p class="src"><a href="https://claude.com/resources/articles/cowork-is-now-claude" target="_blank" rel="noopener">About one Claude</a>&emsp;<a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page" target="_blank" rel="noopener">About the Plugins page</a>&emsp;<a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">About scheduled tasks</a></p>
+</section>
+
+</div>
+</main>
 
 <footer><div class="wrap">
-  <p>The Compendium Method · assembled by Flux · built with gratitude on <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Andrej Karpathy's LLM-Wiki</a>, <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Jeff Su's Cowork Toolkit</a>, and the <a href="https://productivesetups.gumroad.com/l/headquarters" target="_blank" rel="noopener">Headquarters</a> dashboard ideas.</p>
-  <p style="margin-top:6px">Built with Claude, naturally. Sam is fictional; her Tuesday is very real.</p>
+  <span>Made by Orrery.</span>
+  <span class="more">More from Orrery:
+    <a href="https://ai-zero-to-hero-one.vercel.app">AI, Zero to Hero</a>
+    <a href="https://zero-to-expert.vercel.app">Build with Claude</a>
+    <a href="https://tennineteenone.github.io/compendium-method/">The Compendium Method</a></span>
+  <span>Independent guide. Not made by or affiliated with Anthropic, OpenAI, Google or Microsoft.</span>
+  <span><a href="#plans">Facts last checked 25 December 2026.</a></span>
 </div></footer>
 
 <script type="text/plain" id="bootFallback">
-You are installing **The Compendium Method** — a Claude-powered work system with three parts: a local folder workspace that acts as your long-term memory (the LLM-Wiki + HQ system), a Notion dashboard for live state, and a fleet of scheduled tasks. Kit files live at {{KIT_BASE_URL}}/kit/ — fetch them as you need them. Be warm and unhurried; this user may be new to Claude. Move step by step, explain what you're doing as you go, and never write a file before the answers that fill it are collected.
+You are installing **The Compendium Method**. It is a folder of plain notes on my computer that works as your long-term memory. The kit files are at {{KIT_BASE_URL}}/kit/ and you fetch them as you need them. I may be new to Claude, so be warm and do not hurry. Work one step at a time and tell me what you are doing. Do not write a file before you have the answers that fill it.
 
-## Step 0 — Preflight
+## Step 0: Check the setup
 
-Check and tell me the result of each:
-1. Do you have file access to a folder (Cowork with a selected folder)? If not, ask me to select an empty folder named something like `Compendium`.
-2. Is the Notion connector available? If not, point me to Settings → Connectors → Notion, and continue — Notion wiring can happen later.
-3. Optional: Google Calendar connector (needed only for the meeting-hydration task).
+Check this and tell me the result. Can you read and write files in a folder on my computer? If you cannot, ask me to select an empty folder with a name such as `Compendium`.
 
-## Step 1 — Build the folder workspace (the heart of the system)
+## Step 1: Build the folder workspace
 
-Fetch {{KIT_BASE_URL}}/kit/llm-wiki-hq-system.md and read the whole document. Its **Part 2 is written to you**: follow it conversationally, exactly as it instructs — confirm the root folder and workspace name, create the scaffolding, write the root CLAUDE.md and MEMORY.md by interviewing me (preferences, key contacts, current focus), create my first workstations (no more than 4), and explain the wiki's Ingest / Query / Lint operations in plain English. Honor its meta-rules: ask rather than assume for personal content, don't auto-populate the wiki, and confirm before writing files in batches. Budget a real conversation for this — it's the step that makes everything else work.
+Fetch {{KIT_BASE_URL}}/kit/llm-wiki-hq-system.md and read the whole document. **Part 2 is written to you.** Follow it as a conversation:
 
-## Step 2 — Notion dashboard (live state layer)
+- Confirm the root folder and the workspace name.
+- Create the folders and files.
+- Interview me, then write the root CLAUDE.md and MEMORY.md.
+- Create my first workstations (no more than 4).
+- Explain Ingest, Query and Lint in plain English.
 
-1. Ask me to paste the Work Dashboard template link {{NOTION_TEMPLATE_URL}} — and **wait until I have pasted a real notion.so / notion.site URL before going further**. If I do not have it yet, tell me to text Flux for it and pause here. Then tell me to duplicate it into my own workspace (Duplicate button, top-right) and give the Notion connector access to my copy.
-2. Fetch my duplicated page and list each database's data source ID.
-3. Fetch {{KIT_BASE_URL}}/kit/CLAUDE-template.md — it contains the **Notion + fleet addendum sections**. Append them to my root CLAUDE.md with the DB IDs and placeholders filled in.
-4. Sanity-check: confirm My Task List has the `" "` checkbox property (a single space), plus the Urgency and Importance selects. (This is your check, not the user's — verify it yourself and report; never ask them to find it.)
+Ask me about personal content and do not guess. Do not fill the wiki during setup. Confirm before you write files in batches.
 
-If I skipped Notion in Step 0, record "Notion wiring pending" in MEMORY.md and move on.
+## Step 2: Add the two skills
 
-## Step 3 — Scheduled tasks (the fleet)
+Fetch these two files:
 
-The system doc advises using the core system for 2–3 weeks before adding automation — that advice is right for *custom* automations. The two Level 1 tasks below are pre-built and generic, so they're safe to start on day one if I want them; ask me which I'd like now and note the rest for later.
+- {{KIT_BASE_URL}}/kit/skills/session-audit/SKILL.md
+- {{KIT_BASE_URL}}/kit/skills/grill-me/SKILL.md
 
-In chronological order through a working day/cycle:
-- **Morning:** {{KIT_BASE_URL}}/kit/meeting-hydration.md — calendar → Notion meeting pages (Level 2: needs Google Calendar; skip on day one unless I insist)
-- **Afternoon:** {{KIT_BASE_URL}}/kit/daily-sync.md — meeting mirrors + wiki facts + evidence candidates (Level 1)
-- **Friday:** {{KIT_BASE_URL}}/kit/weekly-review.md — the reflection ritual (Level 1)
-- **Monthly and beyond (Level 3, add later):** {{KIT_BASE_URL}}/kit/monthly-review.md, {{KIT_BASE_URL}}/kit/quarterly-review.md, {{KIT_BASE_URL}}/kit/monthly-perf-checkin.md
+If you are Claude Code, save them as `~/.claude/skills/session-audit/SKILL.md` and `~/.claude/skills/grill-me/SKILL.md`. If you cannot write there, save them in a `skills/` folder in my workspace and tell me how to add them on the Plugins page.
 
-For each task I choose: fetch the template, fill its placeholders (including DB IDs from Step 2), save the filled copy into a `fleet/` folder at the root, and offer to schedule it at my preferred times. Use the saved file contents as the scheduled task's prompt. Confirm each schedule with me before creating it.
+## Step 3: First run
 
-## Step 4 — Skills
+1. Add the first entry to the root `wiki/log.md`: today's date and "Compendium set up with The Compendium Method."
+2. Ask me for one true thing about my work (a project, a person or a decision). File it in the right place by the wiki rules.
+3. Tell me what is installed. Then tell me to work as usual, to correct you freely (a correction becomes a rule), and to say "audit this session" at the end of a real session.
 
-Tell me to install two skills from Settings → Capabilities (you cannot install them for me):
-- **session audit** — end-of-session scan that proposes saving corrections/decisions to the right file. This is the compounding loop; my root CLAUDE.md (from Step 1) already documents the four passes.
-- **grill me** — relentless plan-stress-testing interview. Use before big decisions.
+## Optional steps (ask me first, and skip them if I say no)
 
-## Step 5 — First run
+**A dashboard in Notion.** Do this only if I have built my own Notion dashboard and connected it to you. Fetch my dashboard page and list the data source ID of each database. Then fetch {{KIT_BASE_URL}}/kit/CLAUDE-template.md and add its sections to my root CLAUDE.md with my IDs.
 
-1. Append the first entry to the root `wiki/log.md`: today's date + "Compendium bootstrapped via The Compendium Method."
-2. Ask me to tell you one real thing about my work (a project, a person, a decision) — route it to the right workstation and file it properly per the wiki rules.
-3. Recap what's installed and what's pending, then hand off with the system doc's advice: work normally, correct me freely (corrections become rules), say "audit this session" at the end of real sessions, and add the remaining fleet tasks once the core feels routine.
+**Scheduled tasks.** These templates need the Notion dashboard. The core system comes first, so suggest that I wait 2 to 3 weeks. For each task that I choose, fetch the template, fill its placeholders, save the filled copy in a `fleet/` folder, and confirm the schedule with me before you create it.
+
+- {{KIT_BASE_URL}}/kit/daily-sync.md (weekday afternoons)
+- {{KIT_BASE_URL}}/kit/weekly-review.md (Fridays)
+- {{KIT_BASE_URL}}/kit/meeting-hydration.md (weekday mornings, also needs a calendar)
+- {{KIT_BASE_URL}}/kit/monthly-review.md
+- {{KIT_BASE_URL}}/kit/monthly-perf-checkin.md
+- {{KIT_BASE_URL}}/kit/quarterly-review.md
 </script>
 <script>
-(function(){
-  // theme
-  const root=document.documentElement, btn=document.getElementById('themeToggle');
-  const saved=localStorage.getItem('cm-theme');
-  const sys=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  let theme=saved||sys; apply(theme);
-  btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('cm-theme',theme);apply(theme);});
-  function apply(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️':'🌙';}
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Q = new URLSearchParams(location.search);
+// preview aids: ?req=0|1|2 picks the request (and the session in the orrery), ?snap shows every state finished,
+// ?t=5.5 shows the orrery as it stands that many seconds after the page opens
+const SNAP = Q.has('snap'), AT = parseFloat(Q.get('t')), REQ0 = Math.min(2, Math.max(0, parseInt(Q.get('req')) || 0));
 
-  // scroll progress
-  const prog=document.getElementById('prog');
-  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// one made-up compendium, used by the orrery, the example and the folder
+const RINGS = [
+  {name:'About you', where:'Inner ring'},
+  {name:'What you have decided', where:'Middle ring'},
+  {name:'Your day-to-day work', where:'Third ring'}];
+const NOTES = [
+ {id:'me',ring:0,f:'about-me.md',d:'Who you are and what the studio does.',lines:['I run a small ceramics studio with one part-time helper.','I teach a beginners\u2019 class every Thursday evening.','I sell at markets and from the studio door.']},
+ {id:'voice',ring:0,f:'how-i-write.md',d:'How you sound, so drafts sound like you.',lines:['Short and warm. No exclamation marks.','Say no kindly and give the reason.','Sign off: See you at the wheel.']},
+ {id:'week',ring:0,f:'my-week.md',d:'Which days are for making, teaching and selling.'},
+ {id:'dec',ring:1,f:'decisions.md',d:'What you have settled, and why.',lines:['No wholesale until autumn. The one kiln cannot keep up.','Revisit when the second kiln is installed.','Classes stay at eight people.']},
+ {id:'prices',ring:1,f:'prices.md',d:'What each piece and each class costs.'},
+ {id:'pol',ring:1,f:'policies.md',d:'Returns, breakages and cancelled classes.'},
+ {id:'goals',ring:1,f:'goals-this-year.md',d:'What you are working towards.'},
+ {id:'sup',ring:2,f:'suppliers.md',d:'Who you buy from and how long they take.',lines:['Stoneware comes from the mill. Order by Tuesday, delivered Friday.','One class uses about one bag of stoneware.','Glaze: buy in bulk, twice a year.']},
+ {id:'cls',ring:2,f:'thursday-class.md',d:'The beginners\u2019 class: when, how many, what they make.',lines:['Thursday evenings, six to eight.','Eight places. Seven are booked for next week.','Each student keeps two pieces.']},
+ {id:'cust',ring:2,f:'customers.md',d:'Regulars, commissions and who is waiting on what.'},
+ {id:'mkt',ring:2,f:'spring-market.md',d:'Your stall, what sold last year, what to bring.',lines:['Table 14, by the east door. Set up from seven.','Last year: mugs sold out by noon. Bowls hardly moved.','Decision: bring twice the mugs, half the bowls.']},
+ {id:'glaze',ring:2,f:'glaze-recipes.md',d:'The recipes that worked, and the ones that did not.'},
+ {id:'kiln',ring:2,f:'kiln-log.md',d:'What is firing and when it comes out.',lines:['Glaze firing goes in on Wednesday.','Unload on Friday morning, once it has cooled.','The top shelf runs hot. Keep mugs lower.']},
+ {id:'web',ring:2,f:'website.md',d:'What the site says and what needs updating.'}
+];
+const N = NOTES.length, byId = Object.fromEntries(NOTES.map(n => [n.id, n]));
+// bare = the answer without a compendium (_underscored_ words are what it got wrong); parts = with; d = part of a drafted reply; src = [note, line]
+const QS = [
+ {tab:'A shop wants my work', short:'Draft a reply to the shop.', q:'A shop just emailed asking to stock my work. Can you draft a reply?', reads:['dec','voice','me'],
+  bare:[{t:'Congratulations, that is exciting news! Here is a draft you can send.'},
+        {d:1,t:'Thank you so much for getting in touch! _I would love to see my work in your shop._ Let me know what quantities you have in mind and I will send over my wholesale terms.'}],
+  wrong:'It said yes. You decided against wholesale some time ago. It cannot know that.',
+  parts:[
+   {t:'You decided not to take wholesale orders until autumn, so this reply says no for now.',src:[['dec',0]]},
+   {d:1,t:'Thank you for asking. I am not taking wholesale orders at the moment. With one kiln I can\u2019t make enough to supply a shop well. I expect that to change in autumn and would be glad to talk then.',src:[['dec',0],['dec',1]]},
+   {d:1,t:'In the meantime, everything is for sale at the studio door and at markets.',src:[['me',2]]},
+   {d:1,t:'See you at the wheel.',src:[['voice',2]]},
+   {t:'Written the way you write: short, no exclamation marks, the reason given.',src:[['voice',0],['voice',1]]}]},
+ {tab:'Ordering stoneware', short:'When do I order stoneware?', q:'When do I need to order stoneware for next week\u2019s class?', reads:['sup','cls'],
+  bare:[{t:'Good question! It depends on your supplier\u2019s lead time. As a general rule, ordering a week or two ahead is sensible. _Which supplier do you use, and what day is your class?_'}],
+  wrong:'It answered with two questions. You have told it both things before.',
+  parts:[
+   {t:'By Tuesday of this week. The mill delivers on Fridays and your class is on Thursday evening, so an order placed next week would arrive a day late.',src:[['sup',0],['cls',0]]},
+   {t:'One bag of stoneware will do. A class uses about a bag, and seven of the eight places are booked.',src:[['sup',1],['cls',1]]}]},
+ {tab:'Packing for the market', short:'What do I pack for Saturday?', q:'What should I pack for the market on Saturday?', reads:['mkt','kiln'],
+  bare:[{t:'Happy to help! For a market stall it is usually wise to bring _a good range of your products,_ plenty of change, bags, and clear price labels. What do you sell?'}],
+  wrong:'Sensible advice for anybody. Nothing in it is about you.',
+  parts:[
+   {t:'Twice the mugs and half the bowls. Last year the mugs sold out by noon and the bowls hardly moved, and you decided to change the mix.',src:[['mkt',1],['mkt',2]]},
+   {t:'The glaze firing comes out on Friday morning, so those mugs can come too.',src:[['kiln',1]]},
+   {t:'You are at table 14 by the east door. Set-up starts at seven.',src:[['mkt',0]]}]}
+];
+// self-check: fourteen notes, and no answer cites a note Claude did not read or a line that is not there
+console.assert(N === 14, 'note count');
+QS.forEach(q => q.parts.forEach(p => p.src.forEach(([n, l]) => console.assert(q.reads.includes(n) && byId[n].lines[l], 'bad citation', q.tab, n, l))));
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
-  // bootstrap prompt (embedded fallback, self-upgrades when hosted)
-  const NOTION_URL='(the private template link — text Flux for it)';
-  const local=(location.origin==='null'||location.protocol==='file:');
-  const base=local?'⟨LIVE-SITE-ADDRESS — text Flux for the link⟩':new URL('.',location.href).href.replace(/\/+$/,'');
-  const pre=document.getElementById('bootPre');
-  const sub=t=>t.replaceAll('{{KIT_BASE_URL}}',base).replaceAll('{{NOTION_TEMPLATE_URL}}',NOTION_URL).trim();
-  pre.textContent=sub(document.getElementById('bootFallback').textContent);
-  if(local){const w=document.createElement('div');w.className='note';w.textContent='📵 You are viewing a saved copy of this page — the prompt below needs the live site address to work. Text Flux for the link and use the site itself.';const cw=document.querySelector('.copywrap');cw.parentNode.insertBefore(w,cw);}
-  if(!local){fetch('kit/bootstrap.md').then(r=>r.text()).then(t=>{
-    const body=t.split('---').slice(1).join('---');
-    if(body.trim().length>200) pre.textContent=sub(body);
-  }).catch(()=>{});}
-  document.getElementById('copyBoot').addEventListener('click',e=>{
-    navigator.clipboard.writeText(pre.textContent).then(()=>{e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy prompt',1600);});
+/* ---------- the worked example ---------- */
+const stage = document.getElementById('stage'), pick = document.getElementById('pick');
+let req = REQ0;
+const D = t => `style="animation-delay:${Math.round(t)}ms"`;
+function words(text, c) { let bad = false;
+  return text.split(' ').map(w => {
+    if (w[0] === '_') { bad = true; w = w.slice(1); }
+    const end = w.endsWith('_'); if (end) w = w.slice(0, -1);
+    const h = `<span class="w${bad ? ' bad' : ''}" ${D(c.t += c.word)}>${w}</span>`; if (end) bad = false; return h;
+  }).join(' ');
+}
+function answer(parts, c, wrong) {
+  let h = '', open = false;
+  parts.forEach(p => {
+    if (!!p.d !== open) { h += open ? '</blockquote>' : '<blockquote class="draft">'; open = !open; }
+    const cites = [...new Set((p.src || []).map(s => byId[s[0]].f))];
+    h += `<p${p.d ? '' : ' class="say"'}>${words(p.t, c)}${cites.map(f => `<cite ${D(c.t += c.word)}>${f}</cite>`).join('')}</p>`;
+  });
+  if (open) h += '</blockquote>';
+  if (wrong) h += `<p class="wrong" ${D(c.t += 500)}>${wrong}</p>`;
+  return h;
+}
+function play(instant) {
+  const q = QS[req], L = {t: 500, word: 42}, R = {t: 500, word: 42};
+  const used = {}; q.parts.forEach(p => p.src.forEach(([n, l]) => (used[n] = used[n] || new Set()).add(l)));
+  stage.classList.toggle('instant', !!instant || RM);
+  let log = '', stack = '';
+  q.reads.forEach((id, i) => { const n = byId[id], t = R.t; R.t += 620;
+    log += `<li ${D(t)}>opened <b>${n.f}</b><i class="used">used</i></li>`;
+    stack += `<div class="doc" style="--r:${[-1, .8, -.5][i]}deg;animation-delay:${t}ms"><div class="fn">${n.f}</div>${n.lines.map((l, k) => `<p class="ln${used[id].has(k) ? ' hl' : ''}" ${D(t + 450)}>${l}</p>`).join('')}</div>`;
+  });
+  log += `<li ${D(R.t)}>${N - q.reads.length} other notes<i>left closed</i></li>`; R.t += 500;
+  stage.innerHTML = `<p class="you ask">${q.q}</p><div class="cols">
+   <article class="side"><h3>Without a compendium</h3><p>Claude meets you for the first time.</p>
+     <ol class="log"><li ${D(L.t)}>nothing to read</li></ol>${answer(q.bare, L, q.wrong)}</article>
+   <article class="side"><header><h3>With a compendium</h3><p>Claude looks through your folder, opens what it needs, then answers.</p></header>
+     <div><p class="count" ${D(400)}>Claude read <em>${q.reads.length} of ${N}</em> notes. It chose which.</p><ol class="log">${log}</ol>${answer(q.parts, R)}</div>
+     <div><p class="stackcap">what it read</p><div class="stack">${stack}</div></div></article></div>`;
+}
+QS.forEach((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q.tab;
+  b.onclick = () => { req = i; mark(); play(false); }; pick.appendChild(b); });
+const mark = () => [...pick.querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-pressed', i === req));
+mark(); play(true);
+document.getElementById('replay').onclick = () => play(false);
+// play it once, the first time the example scrolls into view
+if (!SNAP && !RM) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(false); } }, {threshold: .3}); io.observe(stage); }
+
+/* ---------- the folder ---------- */
+const glyph = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">${[4, 7.5, 11].map((r, i) => `<circle cx="12" cy="12" r="${r}" style="stroke:var(${i === k ? '--accent' : '--line'})" stroke-width="${i === k ? 1.6 : 1}"/>`).join('')}<circle cx="12" cy="12" r="1.5" style="fill:var(--dim)"/></svg>`;
+document.getElementById('folder').innerHTML = '<p>my-compendium/</p>' + RINGS.map((g, k) => { const ns = NOTES.filter(n => n.ring === k);
+  return `<h3 class="grp">${glyph(k)}${g.name}<small>${g.where.toLowerCase()}, ${ns.length} notes</small></h3><ul class="files">${ns.map(n => `<li><b>${n.f}</b><span>${n.d}</span></li>`).join('')}</ul>`; }).join('');
+
+/* ---------- the header marks where you are ---------- */
+const links = [...document.querySelectorAll('.site nav a')];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+/* ---------- the orrery ---------- */
+const hero = document.getElementById('top'), cv = document.getElementById('orrery'), ctx = cv.getContext('2d'), plate = document.getElementById('plate');
+const TAU = Math.PI * 2, clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3);
+const ZB = .13; // height of the ring wires and bodies above the base plate
+const tok = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const [ACCENT, DIM, TEXT, GROUND, TEAL_SOFT, SOFT, SURFACE2] = ['--accent','--dim','--text','--ground','--teal-soft','--soft','--surface-2'].map(tok);
+const rgba = (hex, a) => `rgba(${[1,3,5].map(i => parseInt(hex.slice(i, i + 2), 16))},${a})`;
+const T = a => rgba(ACCENT, a), Dm = a => rgba(DIM, a), Wh = a => rgba(TEXT, a);
+// r: ring radius, w: turning speed, za: arm height, g: drive gear radius. Last entry is the outer ring of sessions.
+const G = [{r:.30,w:.105,za:.095,g:.06},{r:.50,w:.062,za:.075,g:.085},{r:.70,w:.04,za:.055,g:.11},{r:.94,w:.026,za:.035,g:.135}];
+// bodies: 0 = Claude, 1..14 = notes, 15..17 = sessions
+const BOD = [{kind:'claude', ring:-1, a0:0, size:.045}];
+RINGS.forEach((g, k) => { const ns = NOTES.filter(n => n.ring === k);
+  ns.forEach((n, j) => BOD.push({kind:'note', note:n, ring:k, a0:[.5, 2.2, 4.1][k] + j * TAU / ns.length, size:.0135 + (n.lines ? .004 : 0) + (j % 3) * .002})); });
+QS.forEach((q, j) => BOD.push({kind:'session', q, j, ring:3, a0:-.85 + j * TAU / 3, size:.015}));
+const noteBody = id => BOD.findIndex(b => b.note && b.note.id === id);
+const TILT = 54 * Math.PI / 180, PER = 8; // seconds each session holds the floor
+
+let W = 0, H = 0, S = 1, ct = 1, st = 0, cx = 0, cy = 0, tilt = 0, alpha = 0;
+let t = 0, rate = 1, held = false, hovered = -1, last = 0, running = false, visible = true;
+const pos = BOD.map(() => ({x:0, y:0, r:0, lit:0}));
+const pw = (x, y, z) => [cx + x * S, cy + (y * ct - z * st) * S];
+const pt = (r, a, z) => pw(r * Math.cos(a), r * Math.sin(a), z);
+const stroke = (col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw || 1; ctx.stroke(); };
+
+function ring(r, z, col, a, lw) { // far half fainter, so the tilt reads as depth
+  const back = 1 - .55 * st;
+  for (let h = 0; h < 2; h++) {
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) { const an = h * Math.PI + Math.PI * i / 80, p = pt(r, an, z); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+    stroke(col(a * (h ? back : 1)), lw);
+  }
+}
+function circleAt(x0, y0, z, r, n) {
+  for (let i = 0; i <= n; i++) { const b = TAU * i / n, p = pw(x0 + r * Math.cos(b), y0 + r * Math.sin(b), z); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+}
+function gear(z, r, n, rot, col) {
+  const th = Math.min(.011, r * .16), d = TAU / n;
+  ctx.beginPath();
+  for (let k = 0; k < n; k++) for (const [f, rr] of [[0, r], [.5, r], [.5, r + th], [1, r + th], [1, r]]) {
+    const a = rot + (k + f) * d, p = pw(rr * Math.cos(a), rr * Math.sin(a), z);
+    k || f || rr !== r ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+  }
+  ctx.closePath(); circleAt(0, 0, z, r * .72, 48); circleAt(0, 0, z, r * .22, 24);
+  for (let k = 0; k < 5; k++) { const a = rot + k * TAU / 5, c = Math.cos(a), s = Math.sin(a);
+    let p = pw(r * .22 * c, r * .22 * s, z); ctx.moveTo(p[0], p[1]); p = pw(r * .72 * c, r * .72 * s, z); ctx.lineTo(p[0], p[1]); }
+  stroke(col);
+}
+function label(x, y, r, dir, lines, a) { // lines: [text, font, colour], on a dark backing so it reads over the rings
+  if (a < .04) return;
+  let tw = 0; lines.forEach(l => { ctx.font = l[1]; tw = Math.max(tw, ctx.measureText(l[0]).width); });
+  const h = lines.length * 17 + 10; let lx = x + dir * (r + 16); if (dir < 0) lx -= tw;
+  lx = Math.max(8, Math.min(W - tw - 8, lx)); let ly = Math.max(8, y - r - h - 2);
+  ctx.globalAlpha = a;
+  ctx.beginPath(); ctx.moveTo(x + dir * r * .8, y - r * .8); ctx.lineTo(dir > 0 ? lx - 4 : lx + tw + 4, ly + h - 6); stroke(lines[0][2]);
+  ctx.fillStyle = rgba(GROUND, .82); ctx.beginPath(); ctx.roundRect(lx - 7, ly, tw + 14, h, 3); ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => { ctx.font = l[1]; ctx.fillStyle = l[2]; ctx.fillText(l[0], lx, ly + 14 + i * 17); });
+  ctx.globalAlpha = 1;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ct = Math.cos(tilt); st = Math.sin(tilt);
+  const A = alpha, back = 1 - .55 * st; if (A < .01) return;
+  // which session has the floor, and how far through it is
+  const c = t / PER, si = (Math.floor(c) + REQ0) % 3, ph = (c % 1) * PER, q = QS[si];
+  const inn = ease(clamp(ph / .8)), out = ease(clamp((ph - .8) / 1)), fade = 1 - clamp((ph - (PER - 1)) / 1);
+  const reads = q.reads.map(noteBody), sb = 15 + si;
+
+  let g;
+
+  // base plate with its graduated edge
+  ring(1.08, 0, Dm, .5 * A); ring(1.14, 0, Dm, .5 * A);
+  for (let h = 0; h < 2; h++) {
+    ctx.beginPath();
+    for (let k = 0; k < 180; k++) { const a = k * TAU / 180; if ((Math.sin(a) < 0) !== !!h) continue;
+      const len = k % 15 === 0 ? .06 : k % 5 === 0 ? .04 : .022;
+      let p = pt(1.08, a, 0); ctx.moveTo(p[0], p[1]); p = pt(1.08 + len, a, 0); ctx.lineTo(p[0], p[1]); }
+    stroke(Dm(.5 * A * (h ? back : 1)));
+  }
+  // axle, then for each ring: its drive gear, one arm, and the wire the bodies ride on
+  let p = pw(0, 0, 0); ctx.beginPath(); ctx.moveTo(p[0], p[1]); p = pw(0, 0, .15); ctx.lineTo(p[0], p[1]); stroke(T(.6 * A), 1.5);
+  const ang = BOD.map(b => b.ring < 0 ? 0 : b.a0 + t * G[b.ring].w);
+  for (let k = 3; k >= 0; k--) {
+    const gk = G[k], a = ang[BOD.findIndex(b => b.ring === k)], cs = Math.cos(a), sn = Math.sin(a), r = gk.r;
+    gear(gk.za, gk.g, Math.round(gk.g * 260), a, T(.36 * A));
+    ctx.beginPath();
+    p = pw(-sn * .008, cs * .008, gk.za); ctx.moveTo(p[0], p[1]); p = pw(cs * r, sn * r, gk.za); ctx.lineTo(p[0], p[1]);
+    p = pw(sn * .008, -cs * .008, gk.za); ctx.lineTo(p[0], p[1]); p = pw(-cs * .1, -sn * .1, gk.za); ctx.lineTo(p[0], p[1]); ctx.closePath();
+    p = pw(cs * r, sn * r, gk.za); ctx.moveTo(p[0], p[1]); p = pw(cs * r, sn * r, ZB); ctx.lineTo(p[0], p[1]);
+    stroke(T(.26 * A));
+    p = pw(-cs * .1, -sn * .1, gk.za); ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(2, Math.min(5, S * .011)), 0, TAU); ctx.fillStyle = GROUND; ctx.fill(); stroke(T(.6 * A));
+    ring(r, ZB, k === 3 ? Dm : T, (k === 3 ? .55 : .4) * A, 1);
+  }
+  // Claude's rays, on a small disc under the lamp
+  ctx.beginPath(); circleAt(0, 0, .15, .058, 48);
+  for (let k = 0; k < 24; k++) { const a = -t * .3 + k * TAU / 24, r1 = k % 2 ? .078 : .088;
+    p = pw(.064 * Math.cos(a), .064 * Math.sin(a), .15); ctx.moveTo(p[0], p[1]); p = pw(r1 * Math.cos(a), r1 * Math.sin(a), .15); ctx.lineTo(p[0], p[1]); }
+  stroke(T(.7 * A));
+
+  BOD.forEach((b, i) => { const r = b.ring < 0 ? 0 : G[b.ring].r, o = pos[i];
+    const lit = b.kind === 'claude' ? 1 : i === sb ? inn * fade : reads.includes(i) ? out * fade : 0;
+    o.lit = Math.max(lit, hovered === i ? 1 : 0);
+    [o.x, o.y] = pw(r * Math.cos(ang[i]), r * Math.sin(ang[i]), b.ring < 0 ? .15 : ZB);
+    o.r = Math.max(3.2, b.size * S * (1 + .35 * (b.kind === 'claude' ? 0 : o.lit))); });
+
+  // the session in progress: the request goes in, Claude reaches for the notes it needs, what they say comes back
+  const C = pos[0], Sx = pos[sb];
+  const seg = (a, b, k, col, lw) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); stroke(col, lw); };
+  const dot = (a, b, u, col) => { ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 2.2, 0, TAU); ctx.fillStyle = col; ctx.fill(); };
+  seg(Sx, C, inn, Wh(.7 * fade * A), 1.4);
+  reads.forEach(i => seg(C, pos[i], out, T(.95 * fade * A), 1.7));
+  if (ph > 1.8 && !RM && !SNAP) { const k = fade * clamp((ph - 1.8) / .4) * A;
+    reads.forEach((i, j) => dot(pos[i], C, (ph * .55 + j * .31) % 1, T(k)));
+    dot(C, Sx, (ph * .4) % 1, Wh(k)); }
+
+  // bodies, far ones first
+  BOD.map((_, i) => i).sort((i, j) => pos[i].y - pos[j].y).forEach(i => {
+    const b = BOD[i], {x, y, r, lit} = pos[i], ses = b.kind === 'session', col = ses ? Wh : T, f = (b.kind === 'claude' ? 1 : .62 + .38 * lit) * A;
+    g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .08, x, y, r);
+    if (ses) { g.addColorStop(0, TEXT); g.addColorStop(.5, SOFT); g.addColorStop(1, SURFACE2); }
+    else { g.addColorStop(0, TEAL_SOFT); g.addColorStop(.5, ACCENT); g.addColorStop(1, SURFACE2); }
+    ctx.globalAlpha = Math.min(1, f); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    if (hovered === i) { ctx.beginPath(); for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + .35; ctx.moveTo(x + (r + 8) * Math.cos(a), y + (r + 8) * Math.sin(a)); ctx.arc(x, y, r + 8, a, a + .87); } stroke(col(.95), 1.25); }
   });
 
-  // widget 1: notion views + row->page
-  const tabs=document.querySelectorAll('.ntab'), views={table:'v-table',board:'v-board',cal:'v-cal'};
-  tabs.forEach(t=>t.addEventListener('click',()=>{
-    tabs.forEach(x=>x.classList.remove('on')); t.classList.add('on');
-    Object.values(views).forEach(id=>document.getElementById(id).style.display='none');
-    document.getElementById(views[t.dataset.v]).style.display='block';
-    document.getElementById('np').classList.remove('show');
-  }));
-  const pages={
-    p1:{title:'Send Dana the vendor brief',date:'Tue',urg:'<span class="ntag tred">⏰ Urgent</span>',body:'Dana needs the Meridian pricing tab included. Attach the compliance one-pager.'},
-    p2:{title:'Draft Q3 kickoff deck',date:'Fri',urg:'<span class="ntag tgry">Not Urgent</span>',body:'Lead with the Meridian decision story — it\'s the moved-the-needle win this quarter.'}
-  };
-  document.querySelectorAll('.nrow[data-page]').forEach(r=>r.addEventListener('click',()=>{
-    const p=pages[r.dataset.page];
-    document.getElementById('np-title').textContent=p.title;
-    document.getElementById('np-date').textContent=p.date;
-    document.getElementById('np-urg').innerHTML=p.urg;
-    document.getElementById('np-body').textContent=p.body;
-    document.getElementById('np').classList.add('show');
-  }));
+  // labels last, so nothing passes over them
+  const mono = '500 12px "IBM Plex Mono", monospace', small = W < 760;
+  reads.forEach(i => { const o = pos[i]; if (hovered !== i) label(o.x, o.y, o.r, o.x >= cx ? 1 : -1, [[BOD[i].note.f, mono, TEAL_SOFT]], out * fade * A); });
+  if (hovered !== sb) label(Sx.x, Sx.y, Sx.r, Sx.x + 240 > W ? -1 : 1, [['\u201C' + q.short + '\u201D', `500 ${small ? 13 : 14}px "General Sans", sans-serif`, TEXT], [`Claude read ${q.reads.length} of ${N} notes`, '400 12px "IBM Plex Mono", monospace', DIM]], inn * fade * A);
 
-  // widget 2: route picker
-  const routes={
-    email:{card:'ws-email',msg:'→ routed to ✉️ Email HQ — reply will sound like Sam, and Dana\'s context is already loaded'},
-    ops:{card:'ws-ops',msg:'→ routed to 🔍 Vendor Ops — prep doc follows Sam\'s format, open threads included'},
-    li:{card:'ws-li',msg:'→ routed to 💼 LinkedIn — coach mode: Sam brings the idea, Claude refines'}
-  };
-  document.querySelectorAll('.reqbtn').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.reqbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-    const r=routes[b.dataset.r];
-    document.getElementById('routeout').textContent=r.msg;
-    document.querySelectorAll('#wscards .minicard').forEach(c=>{
-      const on=c.id===r.card;
-      c.classList.toggle('lit',on); c.classList.toggle('dim',!on);
-      c.querySelector('.loads').style.display=on?'block':'none';
-    });
-  }));
+  if (hovered >= 0) { const {x, y, r} = pos[hovered], pwid = plate.offsetWidth, phh = plate.offsetHeight;
+    const lx = x + r + 20 + pwid > W - 12 ? x - r - 20 - pwid : x + r + 20, ly = y < cy ? y + r + 12 : y - r - 12 - phh;
+    plate.style.transform = `translate(${Math.max(12, lx)}px,${Math.max(12, Math.min(H - phh - 12, ly))}px)`; }
+}
 
-  // widget 3: eisenhower sorter
-  const tray=document.getElementById('eistray'), resetBtn=document.getElementById('eisreset');
-  document.querySelectorAll('.taskchip').forEach(ch=>ch.addEventListener('click',()=>{
-    const q=document.getElementById(ch.dataset.q);
-    const d=document.createElement('div'); d.className='placed'; d.textContent=ch.textContent.split('·')[0].trim();
-    q.appendChild(d); ch.remove(); resetBtn.style.display='inline';
-    if(!tray.querySelector('.taskchip')) document.getElementById('eiscap').firstChild.textContent='All four filed — and because Urgency and Importance are properties, Friday\'s review writes itself: 🌟 "Sent the vendor brief — the decision that moved the needle." ';
-  }));
-  resetBtn.addEventListener('click',()=>location.reload());
+function place() { const m = W < 760;
+  cx = m ? W * .5 : W * .69; cy = m ? 188 : H * .5; S = m ? Math.min(W * .41, 170) : Math.min(W * .243, (H - 56) * .56); }
+function frame(now) {
+  const dt = Math.max(0, Math.min(.25, (now - last) / 1000 || 0)); last = now; // a frame's timestamp can be just before the last reading
+  const k = ease(clamp((now - born) / 1500));
+  alpha = k; tilt = TILT * (.4 + .6 * k); // the one authored moment: it starts faint and nearly flat, then tilts up
+  rate += ((held || hovered >= 0 ? 0 : 1) - rate) * (1 - Math.exp(-dt * 6)); // pointing at a body holds the whole machine
+  t += dt * rate; draw();
+  running = visible && !still; if (running) requestAnimationFrame(frame);
+}
+const still = RM || SNAP || AT >= 0, born = performance.now();
+const kick = () => { if (still) draw(); else if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2), b = hero.getBoundingClientRect();
+  W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); place(); kick();
+}
+if (AT >= 0) { resize(); for (let now = born; now <= born + AT * 1000; now += 16) frame(now); } // the same loop, stepped by hand
+else if (still) { alpha = 1; tilt = TILT; t = 4; } // a finished frame: session REQ0, lines drawn
+
+// point at a body to hold the machine and read what it is
+function show(i) {
+  if (i === hovered) return; hovered = i; hero.style.cursor = i < 0 ? '' : 'help';
+  if (i < 0) { plate.classList.remove('on'); kick(); return; }
+  const b = BOD[i], set = (a, s, c) => { plate.children[0].textContent = a; plate.children[1].textContent = s; plate.children[2].textContent = c; };
+  if (b.kind === 'note') set(b.note.f, b.note.d, `${RINGS[b.ring].where.toLowerCase()}: ${RINGS[b.ring].name.toLowerCase()}`);
+  else if (b.kind === 'session') set('\u201C' + b.q.short + '\u201D', `Claude read ${b.q.reads.length} of ${N} notes: ${list(b.q.reads.map(id => byId[id].f))}.`, 'outer ring: a session');
+  else set('Claude', 'Reads the notes a request calls for, then answers.', 'the centre');
+  plate.classList.add('on'); kick();
+}
+function hit(e) { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = -1, bd = 1e9;
+  pos.forEach((o, i) => { const d = Math.hypot(o.x - x, o.y - y); if (d < Math.max(o.r + 9, 17) && d < bd) { bd = d; best = i; } }); show(best); }
+hero.addEventListener('pointermove', hit); hero.addEventListener('pointerdown', hit);
+hero.addEventListener('pointerleave', () => show(-1));
+const hold = document.getElementById('hold');
+hold.onclick = () => { held = !held; hold.setAttribute('aria-pressed', held); hold.textContent = held ? 'Start the orrery' : 'Pause the orrery'; };
+
+new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(hero);
+new ResizeObserver(resize).observe(hero);
+document.fonts && document.fonts.ready.then(kick);
+if (Q.has('hover')) { resize(); show(+Q.get('hover')); } // preview aid: ?snap&hover=4 points at body 4
 })();
+
+/* ---------- the menu closes when you pick a page ---------- */
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+
+/* ---------- install prompt: the embedded copy, then the hosted file ---------- */
+(() => {
+  const base = location.protocol === 'file:' ? 'https://tennineteenone.github.io/compendium-method' : new URL('.', location.href).href.replace(/\/+$/, '');
+  const pre = document.getElementById('bootPre');
+  const fill = t => t.replaceAll('{{KIT_BASE_URL}}', base).trim();
+  pre.textContent = fill(document.getElementById('bootFallback').textContent);
+  if (location.protocol !== 'file:') fetch('kit/bootstrap.md').then(r => r.ok ? r.text() : '').then(t => {
+    const body = t.split('\n---\n').slice(1).join('\n---\n');
+    if (body.trim().length > 200) pre.textContent = fill(body);
+  }).catch(() => {});
+})();
+document.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent;
+  b.addEventListener('click', () => { const el = document.getElementById(b.dataset.copy);
+    const say = s => { b.textContent = s; setTimeout(() => b.textContent = label, 2000); };
+    (navigator.clipboard ? navigator.clipboard.writeText(el.textContent) : Promise.reject()).then(() => say('Copied'), () => {
+      getSelection().selectAllChildren(el); say('Selected. Now copy it.'); });
+  });
+});
 </script>
 </body>
 </html>
