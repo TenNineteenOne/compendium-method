@@ -7,33 +7,43 @@ const read = f => readFileSync(join(root, f), 'utf8');
 const errors = [];
 const page = read('index.html'), boot = read('kit/bootstrap.md');
 
-const embedded = page.match(/<script type="text\/plain" id="bootFallback">\n([\s\S]*?)\n<\/script>/)?.[1];
-if (embedded?.trim() !== boot.split('\n---\n').slice(1).join('\n---\n').trim()) errors.push('embedded bootstrap differs from kit/bootstrap.md');
+const unescape = t => t.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+const embedded = page.match(/<pre id="bootPre">([\s\S]*?)<\/pre>/)?.[1] ?? '';
+if (unescape(embedded) !== boot.split('\n---\n').slice(1).join('\n---\n').trim()) errors.push('embedded prompt differs from kit/bootstrap.md');
 
-for (const [, f] of (page + boot).matchAll(/(?:href="|\{\{KIT_BASE_URL\}\}\/)(kit\/[\w./-]+\.md)/g))
-  if (!existsSync(join(root, f))) errors.push(`missing kit file: ${f}`);
+const walk = d => readdirSync(d).filter(n => n !== '.git' && n !== 'scripts').flatMap(n => {
+  const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const files = walk(root);
+const kit = files.map(f => relative(root, f)).filter(f => f.startsWith('kit/'));
 
-// kit templates keep their own {{PLACEHOLDERS}} for the reader; the page and the prompt may not
-for (const [name, text] of [['index.html', page], ['kit/bootstrap.md', boot]])
-  for (const [p] of text.matchAll(/\{\{[A-Z_]+\}\}/g))
-    if (p !== '{{KIT_BASE_URL}}') errors.push(`${name}: placeholder ${p}`);
+// every kit file that the page or a kit file points to exists
+for (const [name, text] of [['index.html', page], ...kit.map(f => [f, read(f)])])
+  for (const [, f] of text.matchAll(/(?:href="|compendium-method\/)(kit\/[\w./-]+\.md)/g))
+    if (!existsSync(join(root, f))) errors.push(`${name}: missing ${f}`);
 
-const ids = new Set([...page.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
+const allIds = [...page.replace(/<script>[\s\S]*<\/script>/, '').matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+const ids = new Set(allIds);
+for (const id of ids) if (allIds.indexOf(id) !== allIds.lastIndexOf(id)) errors.push(`duplicate id ${id}`);
 for (const [, id] of page.matchAll(/(?:href="#|\['#?)([a-z][\w-]*)"/g)) if (!ids.has(id)) errors.push(`no target for #${id}`);
 
 const stale = [/flux/i, /headquarters/i, /gumroad/i, /spectral/i, /hanken/i, /\bclay\b/i, /mid-2026/i,
   /Settings → Capabilities/i, /Settings → Connectors/i, /Cowork is literally a tab/i, /recommended_model: sonnet/i, /wisprflow/i, /DEPLOY/,
-  /data-theme|themeToggle|prefers-color-scheme/];
-const walk = d => readdirSync(d).filter(n => n !== '.git' && n !== 'scripts').flatMap(n => {
-  const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
-const files = walk(root);
+  /data-theme|themeToggle|prefers-color-scheme/, /\{\{/, /data source|Notion ID|Work Dashboard|meeting-page-body|Cal Event|AI Notes|Previous Meeting|\bfleet\b/i,
+  /daily-sync|meeting-hydration|-template\.md|session-audit-procedure|real-world/i];
 for (const f of files) {
   const text = readFileSync(f, 'utf8');
   for (const re of stale) if (re.test(text)) errors.push(`${relative(root, f)}: stale term ${re}`);
 }
-// no dash punctuation in the page or the install prompt
-for (const [name, text] of [['index.html', page.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*<\/script>/g, '')], ['kit/bootstrap.md', boot]])
-  if (/[—–]/.test(text)) errors.push(`${name}: em or en dash`);
+// no dash punctuation and no banned words: kit files, page text and the strings the script renders.
+// A word in backticks is quoted, so the list of words to avoid may name them.
+const banned = /\b(delve|robust|comprehensive|seamless(ly)?|leverage[sd]?|crucial|genuinely|actually|not (just|only) [^.]{3,60}? but)\b/i;
+for (const f of files.map(f => relative(root, f)).filter(f => /\.(md|html)$/.test(f))) {
+  const text = read(f).replace(/<style>[\s\S]*?<\/style>/, '').replace(/`[^`\n$]+`/g, 'x');
+  const prose = f.endsWith('.md') ? text : text + read(f).match(/<script>[\s\S]*<\/script>/)[0];
+  if (/[—–]|\\u201[34]/.test(prose)) errors.push(`${f}: em or en dash`);
+  const word = prose.match(banned)?.[0];
+  if (word) errors.push(`${f}: banned word "${word}"`);
+}
 
 if (errors.length) { console.log(errors.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log(`OK: ${files.length} files, ${ids.size} ids`);

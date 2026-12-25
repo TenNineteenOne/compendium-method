@@ -30,6 +30,8 @@ button,summary{font:inherit;color:inherit;cursor:pointer}
 button{background:none;border:0}
 code{font:400 .86em var(--mono);color:var(--teal-soft);overflow-wrap:anywhere}
 .wrap{max-width:1296px;margin:0 auto;padding-inline:var(--pad)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:12px;z-index:20}
 [id]{scroll-margin-top:16px}
 
@@ -41,7 +43,7 @@ code{font:400 .86em var(--mono);color:var(--teal-soft);overflow-wrap:anywhere}
 .brand svg{width:28px;height:28px;color:var(--text);--c:var(--accent)}
 .brand .name{border-left:1px solid var(--line);padding-left:10px;font:500 15px/1.25 var(--sans);color:var(--soft)}
 .site nav ul{display:flex;gap:clamp(14px,2.4vw,34px);font-size:15px}
-.site nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--dim)}
+.site nav a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none;color:var(--dim)}
 .site nav a:hover,.site nav a[aria-current]{color:var(--text)}
 .menu{display:none}
 .menu summary{list-style:none;min-height:44px;min-width:64px;display:flex;align-items:center;justify-content:center;border:1px solid var(--dim);border-radius:var(--radius);padding:0 14px;font-size:15px}
@@ -55,6 +57,7 @@ footer .more{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
 /* opening: the orrery leads */
 .hero{position:relative;min-height:min(calc(100vh - 65px),920px);min-height:min(calc(100svh - 65px),920px);display:grid;grid-template-rows:1fr auto;isolation:isolate}
 #orrery{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.still{position:absolute;left:69%;top:50%;width:min(46vw,640px);transform:translate(-50%,-50%);z-index:-1;fill:none;color:var(--accent)}
 .hero-in{align-self:center;max-width:calc(31rem + var(--edge));padding:48px 0 48px var(--edge)}
 h1{font-size:clamp(2.45rem,5vw,4.5rem);line-height:1.06}
 .hero .lede{margin-top:26px;font-size:19px;color:var(--soft);max-width:27rem}
@@ -134,22 +137,29 @@ cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-spa
 .files b{font:400 13px/1.5 var(--mono);color:var(--teal-soft)}
 .files span{font-size:14.5px;line-height:1.45;color:var(--dim)}
 
-/* the guide: one reading column */
-.guide{max-width:920px;margin:0 auto;padding-inline:var(--pad)}
-.guide>section{padding-block:56px;border-bottom:1px solid var(--line)}
+/* the guide: contents at the left, one reading column */
+.guide{max-width:1296px;margin:0 auto;padding-inline:var(--pad);display:grid;grid-template-columns:15rem minmax(0,52rem);column-gap:clamp(32px,5vw,80px);align-items:start}
+.guide>section{grid-column:2;min-width:0;padding-block:56px;border-bottom:1px solid var(--line)}
 .guide>section:last-child{border:0}
+.guide>section.band{background:var(--ground-2);border:0;border-radius:var(--radius);padding:44px clamp(18px,3.4vw,44px);margin-block:28px}
+.guide>#contents{grid-column:1;grid-row:1/span 30;position:sticky;top:0;max-height:100vh;overflow:auto;border:0;padding-block:56px 24px}
 .guide h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:18px;max-width:none}
+.guide #contents h2{font-size:1.35rem;margin-bottom:8px}
 .guide h3{font-size:1.35rem;margin:32px 0 10px}
-.guide p{max-width:66ch;margin-top:12px}
-.dots{margin-top:14px;display:grid;gap:8px;max-width:68ch}
+.guide p{max-width:31rem;margin-top:12px}
+.dots{margin-top:14px;display:grid;gap:8px;max-width:32rem}
 .dots li{position:relative;padding-left:22px}
 .dots li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.toc{columns:2;column-gap:32px}
-.toc a{display:flex;align-items:center;min-height:44px;break-inside:avoid}
+.steps{counter-reset:s;margin-top:18px;max-width:33rem}
+.steps>li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line)}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:13px;font:500 14px/1.6 var(--mono);color:var(--accent)}
+.toc a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.35}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .panel b{display:block;font-weight:600}
 .panel span{font-size:15px;color:var(--soft)}
 .panel em{display:block;font:400 13px/1.5 var(--mono);color:var(--teal-soft);font-style:normal;margin-top:8px;overflow-wrap:anywhere}
+.plain>li{grid-template-columns:minmax(0,13rem) minmax(0,31rem)}
+.lines.plain b{font:600 16px/1.6 var(--sans);color:var(--text)}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .flow{display:flex;gap:28px;margin-top:20px}
@@ -166,12 +176,13 @@ pre{background:var(--ground-2);border:1px solid var(--line);border-radius:var(--
 .tree span code{font-size:13px}
 .tree ul{margin-left:8px;padding-left:14px;border-left:1px solid var(--line);grid-column:1/-1}
 .tree ul li{grid-template-columns:minmax(0,calc(16rem - 23px)) minmax(0,1fr)}
-.scroll{overflow-x:auto;margin-top:16px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600}
 .copybox{margin-top:14px}
 .copybox .ctl{margin-bottom:8px}
+.status{margin-left:12px;font-size:14px;color:var(--dim)}
+table{margin-top:16px}
 details.more{border-bottom:1px solid var(--line)}
 details.more summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;list-style:none;padding:8px 0}
 details.more summary::-webkit-details-marker{display:none}
@@ -180,7 +191,7 @@ details.more[open] summary::after{transform:rotate(225deg)}
 details.more>p,details.more>div{padding-bottom:16px;margin-top:0;color:var(--soft)}
 .files-list{margin-top:12px;columns:2;column-gap:24px}
 .files-list a{display:flex;align-items:center;min-height:44px;font:400 14px var(--mono);break-inside:avoid;overflow-wrap:anywhere}
-.guide p.warn{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-top:16px;background:var(--surface);max-width:none}
+.guide p.warn{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-top:16px;background:var(--surface)}
 a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
 
 @media (max-width:940px){
@@ -190,28 +201,47 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
   .side+.side{padding:24px 0 30px;border-left:0;border-top:1px solid var(--line)}
   .ask{text-align:left;margin-inline:0;padding-bottom:22px}
 }
+@media (max-width:1179px){
+  .hero-in{align-self:end;max-width:none;padding:372px var(--pad) 34px}
+  .still{left:50%;top:188px;width:min(92vw,390px)}
+}
+@media (max-width:940px){
+  .guide{display:block}
+  .guide>#contents{position:static;max-height:none;border-bottom:1px solid var(--line);padding-block:48px}
+  .toc{columns:2;column-gap:32px}
+}
+@media (max-width:599px){
+  table,tbody,tr,td{display:block}
+  tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  td{padding:2px 0;border:0}
+  td:first-child{font-weight:600}
+  tr{border-bottom:1px solid var(--line);padding-block:10px}
+  .toc{columns:1}
+}
+@media (max-width:419px){
+  .brand .name{display:none}
+}
 @media (max-width:759px){
   body{font-size:16px}
   .site nav.wide{display:none}
   .menu{display:block}
   .brand .name{font-size:14px}
-  .hero-in{align-self:end;max-width:none;padding:372px var(--pad) 34px}
   .hero .lede{font-size:17px}
   .key{align-items:flex-start;flex-direction:column}
   .key .hold{margin-left:0}
   .side+.side{grid-template-columns:1fr}
   .stackcap{margin-top:28px}
-  .files li,.lines>li,.tree li,.tree ul li{grid-template-columns:minmax(0,1fr);gap:0}
+  .files li,.lines>li,.plain>li,.tree li,.tree ul li{grid-template-columns:minmax(0,1fr);gap:0}
   .row,.row.two{grid-template-columns:minmax(0,1fr)}
   .flow{flex-direction:column}
   .flow>li+li::before{left:50%;top:-20px;transform:translateX(-50%) rotate(135deg)}
-  .toc,.files-list{columns:1}
+  .files-list{columns:1}
   .plate{width:13.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
-  .key .hold{display:none}
+  .key .hold,#replay{display:none}
 }
 </style>
 </head>
@@ -232,6 +262,7 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
 <main>
 <section class="hero" id="top">
   <canvas id="orrery" role="img" aria-label="A turning orrery. Claude is at the centre. Fourteen notes circle it on three rings. On the outer ring are sessions: when one asks for something, lines run from Claude to the few notes it reads."></canvas>
+  <svg class="still" viewBox="-100 -62 200 124" aria-hidden="true"><ellipse rx="34.0" ry="20.060000000000002" stroke="currentColor" stroke-opacity=".35" stroke-width=".5"/><ellipse rx="56.99999999999999" ry="33.629999999999995" stroke="currentColor" stroke-opacity=".35" stroke-width=".5"/><ellipse rx="80.0" ry="47.2" stroke="currentColor" stroke-opacity=".35" stroke-width=".5"/><ellipse rx="98.0" ry="57.82" stroke="currentColor" stroke-opacity=".35" stroke-width=".5"/><circle cx="29.8" cy="9.6" r="3" fill="currentColor"/><circle cx="-29.0" cy="10.4" r="3" fill="currentColor"/><circle cx="-0.8" cy="-20.1" r="3" fill="currentColor"/><circle cx="-33.5" cy="27.2" r="3" fill="currentColor"/><circle cx="-46.1" cy="-19.8" r="3" fill="currentColor"/><circle cx="33.5" cy="-27.2" r="3" fill="currentColor"/><circle cx="46.1" cy="19.8" r="3" fill="currentColor"/><circle cx="-46.0" cy="-38.6" r="3" fill="currentColor"/><circle cx="22.5" cy="-45.3" r="3" fill="currentColor"/><circle cx="74.1" cy="-17.9" r="3" fill="currentColor"/><circle cx="69.8" cy="23.0" r="3" fill="currentColor"/><circle cx="13.0" cy="46.6" r="3" fill="currentColor"/><circle cx="-53.6" cy="35.0" r="3" fill="currentColor"/><circle cx="-79.9" cy="-2.9" r="3" fill="currentColor"/><circle r="6" fill="currentColor"/></svg>
   <div class="hero-in">
     <h1>Give Claude a memory of your work.</h1>
     <p class="lede">A compendium is a folder of plain notes that Claude reads before it answers. This free guide shows you how to build one.</p>
@@ -243,8 +274,8 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
   <ul class="key" aria-label="What the orrery shows">
     <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><circle cx="11" cy="11" r="5"/><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="1.5 3"/></svg><span><b>The centre</b> is Claude.</span></li>
     <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="M2 17A14 14 0 0 1 20 6" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="10" cy="9.3" r="3.6"/></svg><span><b>Each body</b> is one of your notes.</span></li>
-    <li class="sessions"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="M2 17A14 14 0 0 1 20 6" fill="none" stroke="currentColor" stroke-opacity=".7"/><circle cx="10" cy="9.3" r="3.6"/></svg><span><b>The outer ring</b> is your sessions: each time you ask for something.</span></li>
-    <li class="hold"><button class="ctl" id="hold" type="button" aria-pressed="false">Pause the orrery</button></li>
+    <li class="sessions"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="M2 17A14 14 0 0 1 20 6" fill="none" stroke="currentColor" stroke-opacity=".7"/><circle cx="10" cy="9.3" r="3.6"/></svg><span><b>The outer ring</b> is your sessions. A session is one conversation with Claude.</span></li>
+    <li class="hold" data-js hidden><button class="ctl" id="hold" type="button">Pause the orrery</button></li>
   </ul>
   <div class="plate" id="plate" aria-hidden="true"><b></b><span></span><i></i></div>
 </section>
@@ -252,13 +283,23 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
 <section class="sec wrap" id="example">
   <div class="head">
     <h2>One request, answered twice.</h2>
-    <p>First, Claude answers with nothing to go on. Then it looks through a compendium, reads the notes for this request and answers again. Claude chooses what to open. You only ask.</p>
+    <p>First, Claude answers without your notes. Then Claude opens the notes for this request and answers again. Claude picks the notes. You only ask.</p>
   </div>
-  <div class="pick" id="pick" role="group" aria-label="Pick a request"><span>Pick a request</span></div>
-  <div id="stage" aria-live="polite"></div>
+  <div class="pick" id="pick" role="group" aria-label="Pick a request"><span>Pick a request</span><span data-nojs>Shown here: a shop wants my work.</span></div>
+  <div id="stage">
+    <p class="you ask">A shop just emailed asking to stock my work. Can you draft a reply?</p>
+    <div class="cols">
+      <article class="side"><h3>Without a compendium</h3><p>Claude meets you for the first time.</p>
+        <p class="say">Congratulations! Here is a draft. "I would love to see my work in your shop. Let me know what quantities you have in mind."</p>
+        <p class="say">It said yes. You decided against wholesale.</p></article>
+      <article class="side"><header><h3>With a compendium</h3><p>Claude opens decisions.md, how-i-write.md and about-me.md, then answers.</p></header>
+        <blockquote class="draft"><p>Thank you for asking. I am not taking wholesale orders at the moment. With one kiln I can't make enough to supply a shop well. I expect that to change in autumn and would be glad to talk then.</p><p>See you at the wheel.</p></blockquote></article>
+    </div>
+  </div>
+  <p class="sr" role="status" id="announce"></p>
   <div class="stagefoot">
-    <span>A demonstration, scripted in this page. No AI is running, and the ceramics studio is made up.</span>
-    <button class="ctl" id="replay" type="button">Play it again</button>
+    <span>A demonstration, scripted on this site. No AI is running, and the ceramics studio is made up.<br>In the kit, rules go in CLAUDE.md, facts go in MEMORY.md and knowledge goes in wiki/.</span>
+    <button class="ctl" id="replay" type="button" data-js hidden>Play it again</button>
   </div>
 </section>
 
@@ -267,10 +308,10 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <div class="txt">
       <h2>A compendium is a folder of plain notes about your work.</h2>
       <p>Each note is an ordinary text file. You can open it, read it and correct it. So you always know what is in your notes.</p>
-      <p>At the start of a session Claude looks through the folder. It opens the notes that the request needs. Most folders settle into three kinds of note. Those are the three rings at the top of this page.</p>
+      <p>When you ask for something, Claude looks through the folder. It opens the notes that the request needs. Most notes are one of three kinds. The three rings at the top show them.</p>
       <p class="name">An orrery is a tabletop model of the sun and its planets. Turn it and you can see how everything moves. A compendium does that for your work.</p>
     </div>
-    <div class="folder" id="folder" aria-label="The fourteen notes in the example compendium"></div>
+    <div class="folder" id="folder"><p>my-compendium/</p><h3 class="grp">About you</h3><ul class="files"><li><b>about-me.md</b><span>Who you are and what the studio does.</span></li><li><b>how-i-write.md</b><span>How you sound, so drafts sound like you.</span></li><li><b>my-week.md</b><span>Which days are for making, teaching and selling.</span></li></ul><h3 class="grp">What you have decided</h3><ul class="files"><li><b>decisions.md</b><span>What you have settled, and why.</span></li><li><b>prices.md</b><span>What each piece and each class costs.</span></li><li><b>policies.md</b><span>Returns, breakages and cancelled classes.</span></li><li><b>goals-this-year.md</b><span>What you are working towards.</span></li></ul><h3 class="grp">Your day-to-day work</h3><ul class="files"><li><b>suppliers.md</b><span>Who you buy from and how long they take.</span></li><li><b>thursday-class.md</b><span>The beginners’ class: when, how many, what they make.</span></li><li><b>customers.md</b><span>Regulars, commissions and who is waiting on what.</span></li><li><b>spring-market.md</b><span>Your stall, what sold last year, what to bring.</span></li><li><b>glaze-recipes.md</b><span>The recipes that worked, and the ones that did not.</span></li><li><b>kiln-log.md</b><span>What is firing and when it comes out.</span></li><li><b>website.md</b><span>What the site says and what needs updating.</span></li></ul></div>
   </div>
 </section>
 
@@ -289,75 +330,70 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <li><a href="#loop">The loop</a></li>
     <li><a href="#onramps">Three ways to start</a></li>
     <li><a href="#install">Install it with the kit</a></li>
-    <li><a href="#tasks">Optional: scheduled tasks</a></li>
-    <li><a href="#notion">Optional: a dashboard in Notion</a></li>
+    <li><a href="#tasks">Scheduled tasks</a></li>
+    <li><a href="#dashboard">A dashboard</a></li>
     <li><a href="#faq">Questions</a></li>
-    <li><a href="#plans">Current models and plans</a></li>
+    <li><a href="#plans">Models and plans</a></li>
   </ul>
 </section>
 
 <section id="start">
   <h2>What you need</h2>
-  <ul class="row">
-    <li class="panel"><b>A paid Claude plan</b><a class="tap" href="#plans">See current models and plans</a></li>
-    <li class="panel"><b>Claude with a folder</b><span>Use the Claude desktop app or Claude Code, and give it one folder on your computer.</span></li>
-    <li class="panel"><b>One quiet hour</b><span>Claude interviews you during setup. It is a conversation, not a form.</span></li>
+  <ul class="lines plain">
+    <li><b>A paid Claude plan</b><span>Folder access comes with paid plans. <a class="tap" href="#plans">See current models and plans</a></span></li>
+    <li><b>The Claude desktop app</b><span>Claude Code also works.</span></li>
+    <li><b>One empty folder</b><span>It becomes your compendium.</span></li>
+    <li><b>About one hour</b><span>Claude interviews you during setup. It is a conversation, not a form.</span></li>
   </ul>
-  <ul class="dots">
-    <li>You do not need to write code.</li>
-    <li>Optional: a dictation tool. It lets you say a long, messy message instead of typing it.</li>
-    <li>The examples follow Sam, a made-up project manager. Sam has a weekly Vendor Sync, a colleague called Dana and a vendor called Meridian.</li>
-  </ul>
+  <p>You do not need to write code. A dictation tool is optional. It lets you say a long, messy message instead of typing it.</p>
+  <p>The examples follow Sam, a made-up project manager. Sam has a weekly Vendor Sync, a colleague called Dana and a vendor called Meridian.</p>
   <details class="more"><summary>Words this guide uses</summary>
     <div><ul class="dots">
-      <li><b>Markdown (.md)</b>: a plain text file with simple formatting.</li>
-      <li><b>Wiki</b>: a folder of linked notes, one page for each person, project or idea.</li>
-      <li><b>[[Double brackets]]</b>: how one wiki page links to another.</li>
-      <li><b>Workstation</b>: a sub-folder with its own rules for one kind of work.</li>
-      <li><b>Root</b>: the top folder of your compendium.</li>
-      <li><b>The kit</b>: the files on this site that Claude reads during setup.</li>
+      <li><b>Compendium</b>: your folder of plain notes.</li>
+      <li><b>Note</b>: one text file in it. Most end in .md, a plain format with simple marks.</li>
+      <li><b>Workstation</b>: a sub-folder for one area of work.</li>
+      <li><b>Wiki</b>: linked notes on people, projects and ideas. A name in [[double brackets]] is a link.</li>
+      <li><b>Session</b>: one conversation with Claude.</li>
+      <li><b>Skill</b>: a saved set of instructions that Claude follows when you ask for it by name.</li>
+      <li><b>Connector</b>: a link that lets Claude reach another app.</li>
+      <li><b>Install prompt</b>: the text that you paste into Claude to set up your compendium.</li>
+      <li><b>Scheduled task</b>: instructions that Claude runs on a schedule.</li>
     </ul></div>
   </details>
 </section>
 
-<section id="idea">
+<section id="idea" class="band">
   <h2>The idea</h2>
   <p>Give Claude a place to remember and a habit of writing things down.</p>
   <ol class="flow">
     <li class="panel"><b>You and Claude</b><span>You work, ask and correct.</span></li>
     <li class="panel"><b>The folder</b><span>Claude saves what is worth keeping, with your yes.</span></li>
-    <li class="panel"><b>The next session</b><span>Claude reads the folder first, so it starts ahead.</span></li>
+    <li class="panel"><b>The next session</b><span>Claude reads the folder, so it starts ahead.</span></li>
   </ol>
-  <ul class="dots">
-    <li>Some folders set <b>behaviour</b>: the tone and rules for one kind of work.</li>
-    <li>A wiki holds <b>knowledge</b>: what you worked out in March is still there in November.</li>
-    <li>The wiki pattern is Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM-Wiki</a>. The folder shape comes from Jeff Su's <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</li>
-  </ul>
+  <p>Some notes set rules: the tone and habits for one area of work. A wiki keeps knowledge. A note that you made in March is still there in November.</p>
+  <p>The wiki pattern is Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM-Wiki</a>. The folder shape comes from Jeff Su's <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
 </section>
 
 <section id="compare">
   <h2>Projects, memory and a compendium</h2>
   <p>Claude has its own ways to remember. You can use them together with a compendium.</p>
-  <ul class="row">
-    <li class="panel"><b>Claude's memory</b><span>Claude saves topics from your chats. You can view, edit and delete them in Settings.</span></li>
-    <li class="panel"><b>A Claude Project</b><span>A self-contained workspace in Claude with its own chats and knowledge base.</span></li>
-    <li class="panel"><b>A compendium</b><span>Plain files on your computer. Claude reads and writes them. You own them and can move them.</span></li>
+  <ul class="lines plain">
+    <li><b>Claude's memory</b><span>Claude saves topics from your sessions. You can view, edit and delete them in Settings.</span></li>
+    <li><b>A Claude Project</b><span>A self-contained workspace in Claude with its own sessions and knowledge base.</span></li>
+    <li><b>A compendium</b><span>Plain notes on your computer. Claude reads and writes them. You own them and can move them.</span></li>
   </ul>
-  <ul class="dots">
-    <li>Use memory and Projects for quick work.</li>
-    <li>Use a compendium when you want sorted notes: rules, facts and knowledge, each with its own place.</li>
-  </ul>
+  <p>Use memory and Projects for quick work. Use a compendium when you want your notes sorted. Rules, facts and knowledge each have a place.</p>
 </section>
 
-<section id="folders">
+<section id="folders" class="band">
   <h2>The folders</h2>
-  <p>The top folder holds what applies to all your work. Each workstation is a small copy of it for one kind of work.</p>
+  <p>The top folder, the root, holds what applies to all your work. Each workstation is a small copy of it for one area of work.</p>
   <ul class="tree">
-    <li><code>Compendium/</code><span>the root, read in every session</span>
+    <li><code>Compendium/</code><span>the root</span>
       <ul>
         <li><code>CLAUDE.md</code><span>how Claude behaves: your rules and the routing map</span></li>
         <li><code>MEMORY.md</code><span>facts that are true now: contacts, focus, decisions</span></li>
-        <li><code>00_Resources/</code><span>reference files, such as <code>voice-principles.md</code></span></li>
+        <li><code>00_Resources/</code><span>reference notes, such as <code>voice-principles.md</code></span></li>
         <li><code>wiki/</code><span><code>index.md</code>, <code>log.md</code>, <code>entities/</code>, <code>concepts/</code></span></li>
         <li><code>raw/</code><span>source files that Claude reads and never changes</span></li>
         <li><code>Email HQ/</code><span>a workstation with its own <code>CLAUDE.md</code>, <code>MEMORY.md</code>, <code>00_Resources/</code>, <code>wiki/</code> and <code>raw/</code></span></li>
@@ -372,115 +408,161 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <li><b>Vendor Ops</b><span>"Prepare me for Tuesday's Vendor Sync." Claude loads the prep format and the open threads.</span></li>
     <li><b>LinkedIn</b><span>"Improve my post about last quarter." Claude loads the post style. Sam brings the idea.</span></li>
   </ul>
-  <ul class="dots">
-    <li>The other workstations stay closed, so their rules do not mix in.</li>
-    <li>If Claude opens the wrong one, correct it. The correction becomes a rule.</li>
-    <li>Start with one or two workstations. Add one only for a truly different kind of work.</li>
-  </ul>
+  <p>The other workstations stay closed, so their rules do not mix in. If Claude opens the wrong one, correct it. Start with one or two.</p>
 </section>
 
 <section id="triage">
   <h2>Where a thing goes</h2>
-  <p>When you say "remember this", Claude asks three questions.</p>
-  <ul class="row">
-    <li class="panel"><b>Is it a rule?</b><span>"Always copy legal on vendor emails."</span><em>CLAUDE.md</em></li>
-    <li class="panel"><b>Is it a fact that can change?</b><span>"Dana owns the follow-up now."</span><em>MEMORY.md</em></li>
-    <li class="panel"><b>Is it knowledge you will use again?</b><span>"Why we chose Meridian."</span><em>wiki/</em></li>
+  <p>When you say "remember this", Claude asks three questions. If it is not sure, it proposes a place and asks you.</p>
+  <ul class="lines plain">
+    <li><b>Is it a rule?</b><span>"Always copy legal on vendor emails." It goes in <code>CLAUDE.md</code>.</span></li>
+    <li><b>Is it a fact that can change?</b><span>"Dana owns the follow-up now." It goes in <code>MEMORY.md</code>.</span></li>
+    <li><b>Is it knowledge to use again?</b><span>"Why we chose Meridian." It goes in <code>wiki/</code>.</span></li>
   </ul>
-  <p>If Claude is not sure, it proposes a place and asks you.</p>
 </section>
 
 <section id="wiki">
   <h2>Ingest, Query, Lint</h2>
-  <ul class="row">
-    <li class="panel"><b>Ingest: file it</b><span>Sam puts the Meridian contract in <code>raw/</code>. Claude updates the <code>[[meridian]]</code> page, the index and the log.</span></li>
-    <li class="panel"><b>Query: ask it</b><span>Sam asks for the Meridian payment terms. Claude reads the index, then the page, and names the page it used.</span></li>
-    <li class="panel"><b>Lint: check it</b><span>Claude looks for old claims, clashes and missing links. It reports before it fixes.</span></li>
+  <ul class="lines plain">
+    <li><b>Ingest: file it</b><span>Sam puts the Meridian contract in <code>raw/</code>. Claude updates the <code>[[meridian]]</code> note, the index and the log.</span></li>
+    <li><b>Query: ask it</b><span>Sam asks for the Meridian payment terms. Claude reads the index, then the note, and names the note that it used.</span></li>
+    <li><b>Lint: check it</b><span>Claude looks for old claims, clashes and missing links. It reports before it fixes.</span></li>
   </ul>
-  <ul class="dots">
-    <li>If you attach a file to an ordinary question, Claude uses it for that question first.</li>
-    <li>Then, if the file is worth keeping, Claude proposes a path and waits for your yes.</li>
-    <li>If you say "remember this" or "ingest this", Claude files it at once.</li>
-    <li>If the content is sensitive, Claude asks you before it stores anything.</li>
-    <li>Do not write "current status" text in wiki pages. Status changes, and old status makes a page wrong.</li>
-  </ul>
+  <p>Each claim in a wiki note names its source, so you can check it. Keep "current status" text out of the wiki, because status changes.</p>
+  <p>If you attach a file to a question, Claude answers the question first. If the file is worth keeping, Claude proposes a place and waits for your yes. Claude asks before it saves anything sensitive.</p>
 </section>
 
 <section id="voice">
   <h2>Teach it your voice</h2>
-  <p>Claude can learn how you write. Your voice lives in <code>00_Resources/voice-principles.md</code>, and each writing workstation points to it.</p>
+  <p>Claude can learn how you write. Your voice lives in <code>00_Resources/voice-principles.md</code>. It starts with a short list of words to avoid.</p>
   <ol class="flow">
-    <li class="panel"><b>Give samples</b><span>Your sent email, or five pieces you paste in.</span></li>
+    <li class="panel"><b>Give samples</b><span>Your sent email, or five pieces that you paste in.</span></li>
     <li class="panel"><b>Claude finds patterns</b><span>Tone, rhythm, favourite words and habits.</span></li>
     <li class="panel"><b>You check</b><span>Claude shows what changed. You correct it.</span></li>
   </ol>
   <h3>The prompt to use</h3>
   <p>If Claude can read your sent email, copy this prompt. If it cannot, replace the first sentence with five writing samples of your own.</p>
   <div class="copybox">
-    <button class="ctl" type="button" data-copy="voicePrompt">Copy voice prompt</button>
+    <button class="ctl" type="button" data-copy="voicePrompt" data-js hidden>Copy voice prompt</button><span class="status" role="status"></span>
     <pre id="voicePrompt">Search my sent email for the last 30 emails I wrote.
 
 Read them and find my writing patterns: tone, sentence rhythm, word choices, phrases I repeat, and habits that show up in everything I write. Skip greetings, sign-offs and signature lines.
 
-Then read 00_Resources/voice-principles.md and update it with what you found. Keep the section structure. Replace the generic defaults with my real patterns. Keep the list of words to avoid, and add new ones that you see.
+Then read 00_Resources/voice-principles.md and propose changes to it. Keep its headings. Replace the general defaults with my real patterns. Keep the list of words to avoid, and add the new ones that you see.
 
-After that, show me what changed.</pre>
+Show me the changes and wait for my yes.</pre>
   </div>
-  <ul class="dots">
-    <li>For one channel, run it again on that channel's messages. Save the result in that workstation.</li>
-    <li>When you rewrite a draft from Claude, tell it to learn from the edit.</li>
-    <li>You read and approve everything before it goes out.</li>
-    <li>This prompt is adapted from Jeff Su's Cowork Toolkit.</li>
-  </ul>
+  <p>When you rewrite a draft from Claude, tell it to learn from the edit. You read and approve everything before it goes out.</p>
+  <p>This prompt is adapted from Jeff Su's <a class="tap" href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
 </section>
 
-<section id="loop">
+<section id="loop" class="band">
   <h2>The loop</h2>
-  <p>A compendium only grows if what you learn gets written down. Two skills help. The kit installs both.</p>
+  <p>A compendium grows only when you write down what you learn. Two skills help. A skill is a saved set of instructions that Claude follows when you ask for it by name.</p>
   <h3>Session audit</h3>
-  <p>At the end of a session, say <b>"audit this session"</b>. Claude reads the conversation again and makes four passes.</p>
-  <ul class="row two">
+  <p>At the end of a session, say "audit this session". Claude reads the session again and makes four passes.</p>
+  <ol class="row two">
     <li class="panel"><b>1. Corrections</b><span>Sam fixed the tone of a draft twice. Claude proposes a rule.</span></li>
-    <li class="panel"><b>2. Preferences</b><span>Sam said "from now on, bullets first". Claude proposes a rule.</span></li>
+    <li class="panel"><b>2. Preferences</b><span>Sam said "from now on, lists first". Claude proposes a rule.</span></li>
     <li class="panel"><b>3. Decisions</b><span>Sam chose Meridian. Claude proposes a fact.</span></li>
-    <li class="panel"><b>4. New context</b><span>Sam compared two vendors. Claude proposes a wiki page.</span></li>
-  </ul>
-  <ul class="dots">
-    <li>Claude shows the wording and the file for each finding.</li>
-    <li>Claude writes nothing until you approve it.</li>
-    <li>If there is nothing to save, Claude says so.</li>
-    </ul>
+    <li class="panel"><b>4. New context</b><span>Sam compared two vendors. Claude proposes a wiki note.</span></li>
+  </ol>
+  <p>Claude shows the words and the file for each finding. It writes nothing until you say yes.</p>
   <p>The skill file: <a class="tap" href="kit/skills/session-audit/SKILL.md">session-audit/SKILL.md</a></p>
   <h3>Grill me</h3>
-  <p>Before a big decision, say <b>"grill me"</b>. Claude asks one question at a time and gives its own recommended answer each time.</p>
+  <p>Before a big decision, say "grill me". Claude asks one question at a time and gives its own recommended answer each time.</p>
   <p>The skill file: <a class="tap" href="kit/skills/grill-me/SKILL.md">grill-me/SKILL.md</a></p>
 </section>
 
 <section id="onramps">
   <h2>Three ways to start</h2>
-  <ul class="row">
-    <li class="panel"><b>From nothing</b><span>Give Claude an empty folder and the install prompt. It builds the folders and interviews you.</span><em>empty but tidy</em></li>
-    <li class="panel"><b>From documents</b><span>Put notes or reports in <code>raw/</code> and ask Claude to ingest them. It proposes pages.</span><em>useful fast</em></li>
-    <li class="panel"><b>From a system</b><span>Point Claude at your notes. It maps them into rules, facts and knowledge. Your sources stay as they are.</span><em>keeps your work</em></li>
+  <ul class="lines plain">
+    <li><b>From nothing</b><span>Use an empty folder. Claude builds the folders and interviews you.</span></li>
+    <li><b>From documents</b><span>After setup, put reports in <code>raw/</code> and ask Claude to ingest them.</span></li>
+    <li><b>From your own notes</b><span>Give Claude the folder that holds them. It asks what to keep before it writes, and it overwrites nothing.</span></li>
   </ul>
 </section>
 
 <section id="install">
   <h2>Install it with the kit</h2>
-  <ol class="flow">
-    <li class="panel"><b>1. Make a folder</b><span>Create an empty folder called <code>Compendium</code>. Open it in the Claude desktop app or Claude Code.</span></li>
-    <li class="panel"><b>2. Paste the prompt</b><span>Copy the prompt below into Claude and send it.</span></li>
-    <li class="panel"><b>3. Answer</b><span>Claude asks about your work, then writes the files.</span></li>
+  <ol class="steps">
+    <li>Get a paid Claude plan. <a class="tap" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></li>
+    <li>Download the Claude desktop app. <a class="tap" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></li>
+    <li>Make an empty folder named <code>Compendium</code>.</li>
+    <li>In the desktop app, give Claude access to that folder. The control for this can differ between accounts.</li>
+    <li>Press <b>Copy install prompt</b> below. Paste the text into Claude and send it.</li>
+    <li>Answer Claude's questions. Check each group of notes before you say yes.</li>
+    <li>Add the two skills. Claude makes a ZIP file of each one. Click <b>Plugins</b> in the sidebar, then <b>Add</b>, then <b>Upload plugin</b>, and choose a ZIP file. Do this twice. Some accounts still show <b>Customize</b>.</li>
+    <li>Next time, give Claude access to the same folder again. Claude reads <code>CLAUDE.md</code> from that folder at the start.</li>
   </ol>
-  <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to create files in your folder.</p>
+  <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to save files in your folder. It tells Claude never to overwrite a file.</p>
   <div class="copybox">
-    <button class="ctl" type="button" id="copyBoot" data-copy="bootPre">Copy install prompt</button>
-    <pre id="bootPre">Turn on JavaScript, or open kit/bootstrap.md.</pre>
+    <button class="ctl" type="button" id="copyBoot" data-copy="bootPre" data-js hidden>Copy install prompt</button><span class="status" role="status"></span>
+    <pre id="bootPre">You are installing **The Compendium Method**. A compendium is a folder of plain notes about my work. You read it before you answer, and you keep it up to date with my yes.
+
+The kit is at https://tennineteenone.github.io/compendium-method/kit/ and you fetch the files as you need them. When you save a kit file, save it verbatim. Do not shorten it or change its words.
+
+I may be new to Claude, so be warm and do not hurry. Work one step at a time and tell me what you are doing.
+
+## Step 0: Check the folder
+
+1. Tell me whether you can read and write files in a folder on my computer. If you cannot, ask me to give you access to an empty folder named `Compendium`, and wait.
+2. Before you write anything, list what is already in that folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, a log and `skills/`. Look for `.claude/skills/` too.
+3. For each thing that you find, ask me what to do: keep it, merge into it, or stop. Never overwrite a file. If I choose to merge, show me the merged text and wait for my yes.
+
+## Step 1: Build the compendium
+
+Fetch https://tennineteenone.github.io/compendium-method/kit/llm-wiki-hq-system.md and read the whole document. **Part 2 is written to you.** Follow it as a conversation.
+
+Ask me about personal content and do not guess. Do not fill the wiki during setup. Show me each group of files before you write it, and wait for my yes.
+
+## Step 2: Add the two skills
+
+A skill is a saved set of instructions that you follow when I ask for it by name. Fetch these two files:
+
+- https://tennineteenone.github.io/compendium-method/kit/skills/session-audit/SKILL.md
+- https://tennineteenone.github.io/compendium-method/kit/skills/grill-me/SKILL.md
+
+Save them verbatim inside the compendium, as `skills/session-audit/SKILL.md` and `skills/grill-me/SKILL.md`. Do not write to `~/.claude`. If a skill with the same name is already there, ask me: keep, merge, or stop.
+
+**In the Claude desktop app:** make one ZIP file of each skill folder, then give me these steps.
+
+1. Click **Plugins** in the sidebar.
+2. Click **Add**.
+3. Click **Upload plugin**.
+4. Choose one ZIP file. Then do the same for the other one.
+
+Some accounts still show **Customize** instead of **Plugins**. Skills need code execution to be turned on in Claude's settings.
+
+**In Claude Code:** ask me first. If I say yes, copy the two files to `.claude/skills/session-audit/SKILL.md` and `.claude/skills/grill-me/SKILL.md` inside the compendium.
+
+## Step 3: First run
+
+1. Add the first entry to `wiki/log.md`: today's date and "Compendium set up with The Compendium Method."
+2. Ask me for one true thing about my work (a project, a person or a decision). Save it in the right place.
+3. Tell me what is installed. Tell me to open this same folder next time, to correct you freely, and to say "audit this session" at the end of a real session.
+
+## Optional: scheduled tasks
+
+Ask me first, and skip this step if I say no. A scheduled task is a set of instructions that you run on a schedule. Scheduled tasks need a paid plan. A task that uses a folder on my computer needs that computer to be awake.
+
+The kit has four review tasks. Suggest that I use the compendium for two or three weeks before I add one. For each task that I choose:
+
+1. Fetch the file and save it verbatim in a `tasks/` folder inside the compendium.
+2. Tell me the schedule that the file suggests.
+3. Create the task only after I say yes.
+
+The four files:
+
+- https://tennineteenone.github.io/compendium-method/kit/weekly-review.md
+- https://tennineteenone.github.io/compendium-method/kit/monthly-review.md
+- https://tennineteenone.github.io/compendium-method/kit/monthly-perf-checkin.md
+- https://tennineteenone.github.io/compendium-method/kit/quarterly-review.md</pre>
   </div>
   <h3>How you know it worked</h3>
   <ul class="dots">
     <li>Your folder has <code>CLAUDE.md</code> and <code>MEMORY.md</code>. Open them. They are about you.</li>
-    <li>Ask "what do you know about me so far?". Claude answers from those files.</li>
+    <li>Ask "what do you know about me so far?". Claude answers from those notes.</li>
     <li><code>wiki/log.md</code> has its first dated line.</li>
     <li>If something is missing, tell Claude "the install looks incomplete".</li>
   </ul>
@@ -490,11 +572,7 @@ After that, show me what changed.</pre>
     <li><a href="kit/llm-wiki-hq-system.md">llm-wiki-hq-system.md</a></li>
     <li><a href="kit/skills/session-audit/SKILL.md">session-audit/SKILL.md</a></li>
     <li><a href="kit/skills/grill-me/SKILL.md">grill-me/SKILL.md</a></li>
-    <li><a href="kit/CLAUDE-template.md">CLAUDE-template.md</a></li>
-    <li><a href="kit/MEMORY-template.md">MEMORY-template.md</a></li>
-    <li><a href="kit/daily-sync.md">daily-sync.md</a></li>
     <li><a href="kit/weekly-review.md">weekly-review.md</a></li>
-    <li><a href="kit/meeting-hydration.md">meeting-hydration.md</a></li>
     <li><a href="kit/monthly-review.md">monthly-review.md</a></li>
     <li><a href="kit/monthly-perf-checkin.md">monthly-perf-checkin.md</a></li>
     <li><a href="kit/quarterly-review.md">quarterly-review.md</a></li>
@@ -503,83 +581,44 @@ After that, show me what changed.</pre>
 
 <section id="tasks">
   <h2>Optional: scheduled tasks</h2>
-  <p>Claude's scheduled tasks run a set of instructions on a schedule or when you ask. Add them after the folders feel normal.</p>
-  <p class="warn">A task that uses a folder on your computer needs that computer to be awake. The kit's task templates also need the <a href="#notion">Notion dashboard</a>.</p>
-  <ul class="lines">
-    <li><b>Weekday mornings</b><span>Meeting preparation: a page for each meeting on the calendar.</span></li>
-    <li><b>Weekday afternoons</b><span>Daily sync: saves the day's notes and proposes new facts. Start here.</span></li>
-    <li><b>Fridays</b><span>Weekly review: drafts the week, then asks you a few questions. Start here.</span></li>
-    <li><b>Monthly</b><span>Monthly review and a mid-month performance check-in.</span></li>
-    <li><b>Quarterly</b><span>Quarterly review, built from the monthly ones.</span></li>
+  <p>A scheduled task is a set of instructions that Claude runs on a schedule. Add one after your compendium feels normal.</p>
+  <p class="warn">Scheduled tasks need a paid plan. A task that uses a folder on your computer needs that computer to be awake.</p>
+  <ul class="lines plain">
+    <li><b>Weekly review</b><span>What happened, what is open and three questions for you.</span></li>
+    <li><b>Monthly review</b><span>Last month, built from the weekly notes.</span></li>
+    <li><b>Mid-month check-in</b><span>A record of your work for a later talk with your manager.</span></li>
+    <li><b>Quarterly review</b><span>Last quarter, built from the monthly notes.</span></li>
   </ul>
-  <ul class="dots">
-    <li>The kit tells Claude not to send messages or make decisions for you.</li>
-    <li>They are written so that a second run does not make duplicates.</li>
-    <li>Confirm each schedule before Claude creates it.</li>
-  </ul>
+  <p>Each task reads your notes and writes one dated review note. It proposes changes and waits for your yes. If the note for that period exists, it stops.</p>
 </section>
 
-<section id="notion">
-  <h2>Optional: a dashboard in Notion</h2>
-  <p>A compendium works without it. Add a dashboard if you want one screen that shows where things stand. You build your own in Notion.</p>
-  <ul class="row two">
-    <li class="panel"><b>Notion holds live status</b><span>Task status, next actions and dates. It changes fast.</span></li>
-    <li class="panel"><b>The wiki holds lasting knowledge</b><span>Why Meridian won, Dana's history, the reason for a project.</span></li>
-  </ul>
-  <h3>What the dashboard holds</h3>
-  <p>Each list is a Notion database. A database is a table in which every row is also a page.</p>
-  <ul class="lines">
-    <li><b>Tasks</b><span>Date, Urgency, Importance and a done checkbox.</span></li>
-    <li><b>Meetings</b><span>Agenda, notes, decisions and action items.</span></li>
-    <li><b>Meeting series</b><span>Groups repeat meetings, such as each Vendor Sync.</span></li>
-    <li><b>Projects</b><span>Status and deadline.</span></li>
-    <li><b>Goals</b><span>What the projects work towards.</span></li>
-    <li><b>Stakeholders and buckets</b><span>The people you work with and your main areas of work.</span></li>
-  </ul>
-  <p>Link the rows to each other. Notion calls a link a relation.</p>
-  <ol class="flow">
-    <li class="panel"><b>Goal</b><span>Choose a vendor this quarter</span></li>
-    <li class="panel"><b>Project</b><span>Vendor selection</span></li>
-    <li class="panel"><b>Task</b><span>Send Dana the vendor brief</span></li>
-    <li class="panel"><b>Meeting</b><span>Vendor Sync, Tuesday</span></li>
-  </ol>
-  <h3>Sort tasks by urgency and importance</h3>
-  <ul class="row two">
-    <li class="panel"><b>Urgent and important: do now</b><span>Send Dana the vendor brief</span></li>
-    <li class="panel"><b>Important, not urgent: schedule</b><span>Draft the kickoff deck</span></li>
-    <li class="panel"><b>Urgent, not important: hand off</b><span>Book the team lunch</span></li>
-    <li class="panel"><b>Neither: drop it</b><span>Sort old drive folders</span></li>
-  </ul>
-  <ul class="dots">
-    <li>The task templates expect these names. Urgency: ⏰ Urgent, Middling, Not Urgent, Habit. Importance: Not Important, Middling, ⚠️ Important, Moved the needle.</li>
-    <li>The templates expect the done checkbox to be named with a single space. If yours has another name, tell Claude.</li>
-    <li>To connect Notion, add it on Claude's Plugins page. Then share your dashboard page with it.</li>
-  </ul>
+<section id="dashboard">
+  <h2>Optional: a dashboard</h2>
+  <p>A compendium works without a dashboard. A dashboard could hold your tasks, meetings and projects on one screen. If you want one, build it in Notion. Then connect Notion from the <b>Plugins</b> page with a connector, which is a link that lets Claude reach another app. The kit does not include or support a dashboard.</p>
 </section>
 
 <section id="faq">
   <h2>Questions</h2>
-  <details class="more"><summary>I am new to Claude. Can I run this?</summary><p>Yes. The setup is a conversation in plain English, and Claude builds the files.</p></details>
-  <details class="more"><summary>Do I need every part?</summary><p>No. The folders are the system. Scheduled tasks and the Notion dashboard are optional.</p></details>
-  <details class="more"><summary>Why plain files?</summary><p>You can read them, move them and keep them in version control. Any text editor opens them.</p></details>
+  <details class="more"><summary>I am new to Claude. Can I run this?</summary><p>Yes. The setup is a conversation in plain English, and Claude builds the folders.</p></details>
+  <details class="more"><summary>How do I read my notes myself?</summary><p>They are plain text files. Open your compendium folder, then open a note in any text editor.</p></details>
+  <details class="more"><summary>Do I need every part?</summary><p>No. The folders are the system. Scheduled tasks and a dashboard are optional.</p></details>
   <details class="more"><summary>What does it cost?</summary><p>The guide and the kit are free. You pay for your Claude plan. See <a href="#plans">current models and plans</a>.</p></details>
-  <details class="more"><summary>Is my work safe in it?</summary><p>The files are on your computer. But Claude reads them to use them. Treat their content like anything else you share with Claude. Do not store secrets in them. Check your privacy settings in Claude.</p></details>
-  <details class="more"><summary>Claude did something odd. What now?</summary><p>Open the files and read them. Fix what is wrong, tell Claude what you changed, and say "remember this" to make it a rule.</p></details>
+  <details class="more"><summary>Is my work safe in it?</summary><p>The notes are on your computer, but Claude reads them to use them. Keep pay, HR, health and other people's private details out. Do not store passwords or other secrets. Check your privacy settings in Claude.</p></details>
+  <details class="more"><summary>Claude did something odd. What now?</summary><p>Open the notes and read them. Fix what is wrong, tell Claude what you changed, and say "remember this" to make it a rule.</p></details>
 </section>
 
 <section id="plans">
   <h2>Current models and plans</h2>
   <p>Last checked 25 December 2026. US prices, before tax. Vendors change these, so follow the links before you pay.</p>
   <h3>Plans</h3>
-  <p>The table scrolls sideways on a small screen.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Plan table"><table style="min-width:520px">
+  <table>
     <tr><th>Plan</th><th>Price</th><th>Notes</th></tr>
     <tr><td>Free</td><td>$0</td><td>Sonnet and Haiku, limited usage with 5-hour and weekly limits. No Claude Code.</td></tr>
     <tr><td>Pro</td><td>$17 a month billed yearly ($200 up front), or $20 monthly</td><td>Includes Claude Code, Projects and scheduled tasks. Fable with usage credits.</td></tr>
     <tr><td>Max</td><td>$100 a month</td><td>5 times Pro usage.</td></tr>
     <tr><td>Ultra</td><td>$200 a month</td><td>10 times Pro usage each week. No 5-hour limit on verified accounts.</td></tr>
     <tr><td>Team, 2 to 150 people</td><td>Standard seat $20 a month billed yearly ($25 monthly). Premium seat $100 ($125 monthly).</td><td>Includes Claude Code.</td></tr>
-  </table></div>
+  </table>
   <p class="src"><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing page</a></p>
   <h3>Models</h3>
   <ul class="lines">
@@ -592,7 +631,7 @@ After that, show me what changed.</pre>
   <p class="src"><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Model overview</a>&emsp;<a href="https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Model announcement</a></p>
   <h3>Where things are in the app</h3>
   <ul class="dots">
-    <li>Chat and Cowork are now one Claude. Pro, Max and Ultra got the change first. Team and Free follow soon. Some people still see a "Chat" and "Cowork" selector.</li>
+    <li>Chat and Cowork are becoming one Claude. Pro, Max and Ultra get it first. Team and Free plans "will follow soon". Some people still see a "Chat" and "Cowork" selector.</li>
     <li>Skills, connectors and plugins are on one Plugins page. Team and Enterprise accounts are still getting it.</li>
   </ul>
   <p class="src"><a href="https://claude.com/resources/articles/cowork-is-now-claude" target="_blank" rel="noopener">About one Claude</a>&emsp;<a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page" target="_blank" rel="noopener">About the Plugins page</a>&emsp;<a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">About scheduled tasks</a></p>
@@ -605,59 +644,11 @@ After that, show me what changed.</pre>
   <span>Made by Orrery.</span>
   <span class="more">More from Orrery:
     <a href="https://ai-zero-to-hero-one.vercel.app">AI, Zero to Hero</a>
-    <a href="https://zero-to-expert.vercel.app">Build with Claude</a>
-    <a href="https://tennineteenone.github.io/compendium-method/">The Compendium Method</a></span>
+    <a href="https://zero-to-expert.vercel.app">Build with Claude</a></span>
   <span>Independent guide. Not made by or affiliated with Anthropic, OpenAI, Google or Microsoft.</span>
   <span><a href="#plans">Facts last checked 25 December 2026.</a></span>
 </div></footer>
 
-<script type="text/plain" id="bootFallback">
-You are installing **The Compendium Method**. It is a folder of plain notes on my computer that works as your long-term memory. The kit files are at {{KIT_BASE_URL}}/kit/ and you fetch them as you need them. I may be new to Claude, so be warm and do not hurry. Work one step at a time and tell me what you are doing. Do not write a file before you have the answers that fill it.
-
-## Step 0: Check the setup
-
-Check this and tell me the result. Can you read and write files in a folder on my computer? If you cannot, ask me to select an empty folder with a name such as `Compendium`.
-
-## Step 1: Build the folder workspace
-
-Fetch {{KIT_BASE_URL}}/kit/llm-wiki-hq-system.md and read the whole document. **Part 2 is written to you.** Follow it as a conversation:
-
-- Confirm the root folder and the workspace name.
-- Create the folders and files.
-- Interview me, then write the root CLAUDE.md and MEMORY.md.
-- Create my first workstations (no more than 4).
-- Explain Ingest, Query and Lint in plain English.
-
-Ask me about personal content and do not guess. Do not fill the wiki during setup. Confirm before you write files in batches.
-
-## Step 2: Add the two skills
-
-Fetch these two files:
-
-- {{KIT_BASE_URL}}/kit/skills/session-audit/SKILL.md
-- {{KIT_BASE_URL}}/kit/skills/grill-me/SKILL.md
-
-If you are Claude Code, save them as `~/.claude/skills/session-audit/SKILL.md` and `~/.claude/skills/grill-me/SKILL.md`. If you cannot write there, save them in a `skills/` folder in my workspace and tell me how to add them on the Plugins page.
-
-## Step 3: First run
-
-1. Add the first entry to the root `wiki/log.md`: today's date and "Compendium set up with The Compendium Method."
-2. Ask me for one true thing about my work (a project, a person or a decision). File it in the right place by the wiki rules.
-3. Tell me what is installed. Then tell me to work as usual, to correct you freely (a correction becomes a rule), and to say "audit this session" at the end of a real session.
-
-## Optional steps (ask me first, and skip them if I say no)
-
-**A dashboard in Notion.** Do this only if I have built my own Notion dashboard and connected it to you. Fetch my dashboard page and list the data source ID of each database. Then fetch {{KIT_BASE_URL}}/kit/CLAUDE-template.md and add its sections to my root CLAUDE.md with my IDs.
-
-**Scheduled tasks.** These templates need the Notion dashboard. The core system comes first, so suggest that I wait 2 to 3 weeks. For each task that I choose, fetch the template, fill its placeholders, save the filled copy in a `fleet/` folder, and confirm the schedule with me before you create it.
-
-- {{KIT_BASE_URL}}/kit/daily-sync.md (weekday afternoons)
-- {{KIT_BASE_URL}}/kit/weekly-review.md (Fridays)
-- {{KIT_BASE_URL}}/kit/meeting-hydration.md (weekday mornings, also needs a calendar)
-- {{KIT_BASE_URL}}/kit/monthly-review.md
-- {{KIT_BASE_URL}}/kit/monthly-perf-checkin.md
-- {{KIT_BASE_URL}}/kit/quarterly-review.md
-</script>
 <script>
 (() => {
 'use strict';
@@ -739,28 +730,28 @@ function answer(parts, c, wrong) {
     h += `<p${p.d ? '' : ' class="say"'}>${words(p.t, c)}${cites.map(f => `<cite ${D(c.t += c.word)}>${f}</cite>`).join('')}</p>`;
   });
   if (open) h += '</blockquote>';
-  if (wrong) h += `<p class="wrong" ${D(c.t += 500)}>${wrong}</p>`;
+  if (wrong) h += `<p class="wrong" ${D(c.t += 200)}>${wrong}</p>`;
   return h;
 }
 function play(instant) {
-  const q = QS[req], L = {t: 500, word: 42}, R = {t: 500, word: 42};
+  const q = QS[req], L = {t: 200, word: 14}, R = {t: 200, word: 14};
   const used = {}; q.parts.forEach(p => p.src.forEach(([n, l]) => (used[n] = used[n] || new Set()).add(l)));
   stage.classList.toggle('instant', !!instant || RM);
   let log = '', stack = '';
-  q.reads.forEach((id, i) => { const n = byId[id], t = R.t; R.t += 620;
+  q.reads.forEach((id, i) => { const n = byId[id], t = R.t; R.t += 300;
     log += `<li ${D(t)}>opened <b>${n.f}</b><i class="used">used</i></li>`;
-    stack += `<div class="doc" style="--r:${[-1, .8, -.5][i]}deg;animation-delay:${t}ms"><div class="fn">${n.f}</div>${n.lines.map((l, k) => `<p class="ln${used[id].has(k) ? ' hl' : ''}" ${D(t + 450)}>${l}</p>`).join('')}</div>`;
+    stack += `<div class="doc" style="--r:${[-1, .8, -.5][i]}deg;animation-delay:${t}ms"><div class="fn">${n.f}</div>${n.lines.map((l, k) => `<p class="ln${used[id].has(k) ? ' hl' : ''}" ${D(t + 200)}>${l}</p>`).join('')}</div>`;
   });
-  log += `<li ${D(R.t)}>${N - q.reads.length} other notes<i>left closed</i></li>`; R.t += 500;
+  log += `<li ${D(R.t)}>${N - q.reads.length} other notes<i>left closed</i></li>`; R.t += 150;
   stage.innerHTML = `<p class="you ask">${q.q}</p><div class="cols">
    <article class="side"><h3>Without a compendium</h3><p>Claude meets you for the first time.</p>
      <ol class="log"><li ${D(L.t)}>nothing to read</li></ol>${answer(q.bare, L, q.wrong)}</article>
    <article class="side"><header><h3>With a compendium</h3><p>Claude looks through your folder, opens what it needs, then answers.</p></header>
-     <div><p class="count" ${D(400)}>Claude read <em>${q.reads.length} of ${N}</em> notes. It chose which.</p><ol class="log">${log}</ol>${answer(q.parts, R)}</div>
+     <div><p class="count" ${D(150)}>Claude read <em>${q.reads.length} of ${N}</em> notes. It chose which.</p><ol class="log">${log}</ol>${answer(q.parts, R)}</div>
      <div><p class="stackcap">what it read</p><div class="stack">${stack}</div></div></article></div>`;
 }
 QS.forEach((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q.tab;
-  b.onclick = () => { req = i; mark(); play(false); }; pick.appendChild(b); });
+  b.onclick = () => { req = i; mark(); play(false); document.getElementById('announce').textContent = 'Now showing: ' + q.tab; }; pick.appendChild(b); });
 const mark = () => [...pick.querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-pressed', i === req));
 mark(); play(true);
 document.getElementById('replay').onclick = () => play(false);
@@ -770,7 +761,7 @@ if (!SNAP && !RM) { const io = new IntersectionObserver(es => { if (es[0].isInte
 /* ---------- the folder ---------- */
 const glyph = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">${[4, 7.5, 11].map((r, i) => `<circle cx="12" cy="12" r="${r}" style="stroke:var(${i === k ? '--accent' : '--line'})" stroke-width="${i === k ? 1.6 : 1}"/>`).join('')}<circle cx="12" cy="12" r="1.5" style="fill:var(--dim)"/></svg>`;
 document.getElementById('folder').innerHTML = '<p>my-compendium/</p>' + RINGS.map((g, k) => { const ns = NOTES.filter(n => n.ring === k);
-  return `<h3 class="grp">${glyph(k)}${g.name}<small>${g.where.toLowerCase()}, ${ns.length} notes</small></h3><ul class="files">${ns.map(n => `<li><b>${n.f}</b><span>${n.d}</span></li>`).join('')}</ul>`; }).join('');
+  return `<h3 class="grp">${glyph(k)}${g.name} <small>${g.where.toLowerCase()}, ${ns.length} notes</small></h3><ul class="files">${ns.map(n => `<li><b>${n.f}</b><span>${n.d}</span></li>`).join('')}</ul>`; }).join('');
 
 /* ---------- the header marks where you are ---------- */
 const links = [...document.querySelectorAll('.site nav a')];
@@ -914,8 +905,8 @@ function draw() {
     plate.style.transform = `translate(${Math.max(12, lx)}px,${Math.max(12, Math.min(H - phh - 12, ly))}px)`; }
 }
 
-function place() { const m = W < 760;
-  cx = m ? W * .5 : W * .69; cy = m ? 188 : H * .5; S = m ? Math.min(W * .41, 170) : Math.min(W * .243, (H - 56) * .56); }
+function place() { const m = W < 1180;
+  cx = m ? W * .5 : W * .69; cy = m ? 188 : H * .5; S = m ? Math.min(W * .41, 170) : Math.min(W * .228, (H - 56) * .56); }
 function frame(now) {
   const dt = Math.max(0, Math.min(.25, (now - last) / 1000 || 0)); last = now; // a frame's timestamp can be just before the last reading
   const k = ease(clamp((now - born) / 1500));
@@ -948,7 +939,7 @@ function hit(e) { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, 
 hero.addEventListener('pointermove', hit); hero.addEventListener('pointerdown', hit);
 hero.addEventListener('pointerleave', () => show(-1));
 const hold = document.getElementById('hold');
-hold.onclick = () => { held = !held; hold.setAttribute('aria-pressed', held); hold.textContent = held ? 'Start the orrery' : 'Pause the orrery'; };
+hold.onclick = () => { held = !held; hold.textContent = held ? 'Start the orrery' : 'Pause the orrery'; };
 
 new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(hero);
 new ResizeObserver(resize).observe(hero);
@@ -956,28 +947,25 @@ document.fonts && document.fonts.ready.then(kick);
 if (Q.has('hover')) { resize(); show(+Q.get('hover')); } // preview aid: ?snap&hover=4 points at body 4
 })();
 
-/* ---------- the menu closes when you pick a page ---------- */
-const menu = document.querySelector('.menu');
-menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+/* ---------- the script is running: drop the still picture, show the controls ---------- */
+document.querySelector('.still').remove();
+document.querySelector('[data-nojs]').remove();
+document.querySelectorAll('[data-js]').forEach(e => e.hidden = false);
 
-/* ---------- install prompt: the embedded copy, then the hosted file ---------- */
-(() => {
-  const base = location.protocol === 'file:' ? 'https://tennineteenone.github.io/compendium-method' : new URL('.', location.href).href.replace(/\/+$/, '');
-  const pre = document.getElementById('bootPre');
-  const fill = t => t.replaceAll('{{KIT_BASE_URL}}', base).trim();
-  pre.textContent = fill(document.getElementById('bootFallback').textContent);
-  if (location.protocol !== 'file:') fetch('kit/bootstrap.md').then(r => r.ok ? r.text() : '').then(t => {
-    const body = t.split('\n---\n').slice(1).join('\n---\n');
-    if (body.trim().length > 200) pre.textContent = fill(body);
-  }).catch(() => {});
-})();
-document.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent;
-  b.addEventListener('click', () => { const el = document.getElementById(b.dataset.copy);
-    const say = s => { b.textContent = s; setTimeout(() => b.textContent = label, 2000); };
-    (navigator.clipboard ? navigator.clipboard.writeText(el.textContent) : Promise.reject()).then(() => say('Copied'), () => {
-      getSelection().selectAllChildren(el); say('Selected. Now copy it.'); });
-  });
-});
+/* ---------- the menu closes on a pick, on Escape and on a click outside ---------- */
+const menu = document.querySelector('.menu');
+const shut = focus => { if (!menu.open) return; menu.open = false; if (focus) menu.querySelector('summary').focus(); };
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
+document.addEventListener('click', e => { if (!menu.contains(e.target)) shut(!e.target.closest('a,button,summary')); });
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.copy), say = s => b.nextElementSibling.textContent = s;
+  say('');
+  (navigator.clipboard ? navigator.clipboard.writeText(el.textContent) : Promise.reject()).then(() => say('Copied.'), () => {
+    getSelection().selectAllChildren(el); say('Text selected. Copy it now.'); });
+}));
 </script>
 </body>
 </html>

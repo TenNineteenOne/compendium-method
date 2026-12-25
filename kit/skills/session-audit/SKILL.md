@@ -1,94 +1,53 @@
 ---
 name: session-audit
-description: "Simple end-of-session audit that scans for uncaptured corrections, preferences, and decisions, then proposes saving them to the right workspace file. Use this skill whenever you say 'audit this session,' 'session audit,' 'what did we miss,' or 'end of session check.' Works with any workspace that has a CLAUDE.md and MEMORY.md in the root folder."
+description: "End-of-session check that finds corrections, preferences, decisions and new facts, then proposes where to save each one. Use when I say 'audit this session', 'session audit', 'what did we miss' or 'end of session check'."
 ---
 
-# Session Audit
+# Session audit
 
-A lightweight audit that runs at the end of any session. It catches things you told Claude during the session that should be saved permanently so you never have to say them again.
+Run this at the end of a session. It catches the things I told you that the compendium does not hold yet, so that I do not have to say them again.
 
-## What This Skill Does
+It does one job: find what is new, propose where to save it, and wait for my answer.
 
-Two things, and only two things:
+## Step 1: Read the compendium
 
-1. **Scans for uncaptured learnings.** Looks through the conversation for corrections you made, preferences you expressed, decisions you stated, and new context that aren't already written in your workspace files.
-2. **Proposes where to save each finding.** For each uncaptured learning, it tells you which file it belongs in, what section, and the exact wording. You approve or skip each one.
+Read these notes if they exist:
 
-That's it. No file reorganization, no cleanup, no progress tracking. Just: "Did I learn anything this session that should be remembered?"
+1. The root `CLAUDE.md` (rules).
+2. The root `MEMORY.md` (facts).
+3. The `CLAUDE.md` and `MEMORY.md` of each workstation that this session used.
+4. Any reference note that this session used, for example `00_Resources/voice-principles.md`.
 
-## Step 1: Discover Your Workspace
+## Step 2: Read the session
 
-Find your workspace root dynamically. Look for a CLAUDE.md file in the mounted workspace folder. Read whatever workspace files exist. The audit adapts to your setup. It works whether you have one workstation or twenty.
+Read the session from the start. Look for four kinds of thing.
 
-Read these files if they exist:
-1. Root CLAUDE.md (your standing instructions)
-2. Root MEMORY.md (your accumulated context)
-3. Any workstation CLAUDE.md and MEMORY.md files that were used during this session
-4. Any project CLAUDE.md and MEMORY.md files that were used during this session
-5. Any reference files that were loaded during this session (e.g., voice-principles.md)
+1. **Corrections.** I changed or rejected your work. What rule explains the change? Example: I changed "Best regards" to "Thanks". The rule: sign off with "Thanks" to colleagues.
+2. **Preferences.** I said "always", "never", "from now on" or "I prefer".
+3. **Decisions.** I chose one option, set a date or settled a question.
+4. **New context.** I told you a fact, we learned something worth a wiki note, or I attached a file worth keeping in `raw/`.
 
-## Step 2: Scan the Conversation
+## Step 3: Remove what is already saved
 
-Go through the entire conversation from top to bottom. Look for these four signal types:
+Compare each finding with the notes that you read. Keep only the new ones.
 
-### A. Corrections
+## Step 4: Propose
 
-You fixed something Claude produced. Maybe you changed a word, rewrote a sentence, adjusted a format, or said "no, do it this way instead." Each correction reveals a rule that Claude should follow next time.
-
-**What to look for:** Moments where you edited, rejected, or rewrote Claude's output. Ask: what underlying preference or rule drove the change?
-
-**Example:** You changed "Best regards" to "Thanks" on an email draft. The underlying rule: "Sign off with 'Thanks' for internal contacts."
-
-### B. Explicit Preferences
-
-You stated a preference directly. Words like "always," "never," "I prefer," "from now on," "I like it when," or "don't do that."
-
-**What to look for:** Direct instructions about how you want things done, even casual ones.
-
-**Example:** "I prefer bullet points over numbered lists." "Don't use exclamation points in subject lines."
-
-### C. Decisions
-
-You made a decision that affects future work. Chose one option over another, set a deadline, established a rule for a project, or resolved an ambiguity.
-
-**What to look for:** Choices that should be recorded so Claude doesn't re-ask the same question later.
-
-**Example:** "Let's go with the $5,000 savings target." "Cancel the gym membership, keep Spotify."
-
-### D. New Context
-
-You shared a fact about yourself, your work, or your world that Claude didn't previously know. Contact details, schedules, relationships, project updates, or anything that changes how Claude should approach future tasks.
-
-**What to look for:** Information that would help Claude in a future session if it remembered it. This includes knowledge worth a wiki page, and files you attached that are worth keeping in `raw/`.
-
-**Example:** "My rent went up to $2,600 starting next month." "Dana is my new manager."
-
-## Step 3: Filter Against What's Already Saved
-
-For each finding from Step 2, check whether it's already captured in the workspace files you loaded in Step 1. Skip anything that's already written down. Only surface genuinely new findings.
-
-## Step 4: Present Findings
-
-Present each finding in this format:
+Show each finding like this:
 
 ```
-**[Number]. [What happened]**
-
-- **The rule/fact:** [Exact wording to save, written as a clear instruction or statement]
-- **Where it goes:** [File path and section name]
-- **Why:** [One sentence on why this matters for future sessions]
+[Number]. [What happened]
+- Text to save: [the exact words]
+- Where: [file and heading]
+- Why: [one sentence]
 ```
 
-Group findings into two categories:
+Put rules about behaviour in `CLAUDE.md`. Put facts in `MEMORY.md`. Put knowledge that I will use again in `wiki/`, and name the source of each claim.
 
-**Recommend (apply unless you object):** Clear-cut findings where the right action is obvious.
+Put clear findings under "Recommended". Put findings that need my judgment under "Your call".
 
-**Your call:** Findings where there's a judgment call or where you might want to phrase the rule differently.
+Do not propose pay, HR, health or other people's private details. If there is nothing new, say "Nothing new to save." Do not invent findings.
 
-If there are no findings, say so: "Clean session. Nothing new to capture." Don't manufacture findings.
+## Step 5: Wait, then write
 
-## Step 5: Apply Approved Changes
-
-After you approve (all, some, or none), write the approved changes to the appropriate files. For each change, confirm what was written and where.
-
-**Important:** Never write changes without approval. Always present findings first and wait.
+Write nothing until I say yes. I can approve all, some or none. After my answer, write only what I approved, and say what you wrote and where.

@@ -1,414 +1,272 @@
-# The LLM-Wiki + HQ System
+# The compendium system
 
-*A personal Claude operating system that merges two complementary patterns:*
+A compendium is a folder of plain notes about your work. Claude reads it before it answers and keeps it up to date with your yes.
 
-- *Jeff Su's [Cowork Toolkit](https://coworkacademy.ai/toolkit) — a three-level hierarchy (root, workstations, projects) with behavioral memory, voice profiles, and routing.*
-- *Andrej Karpathy's [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) — a compounding, LLM-maintained knowledge wiki with Ingest / Query / Lint operations.*
+This system joins two ideas:
 
-*Su's structure handles "how do I work with Claude across all my domains?" Karpathy's wiki handles "how does my knowledge compound over time instead of evaporating into chat history?" Together they form a workspace that gets smarter the longer you use it.*
+- Jeff Su's [Cowork Toolkit](https://coworkacademy.ai/toolkit): a top folder with workstations inside it, rules that Claude keeps, a voice note and a routing map.
+- Andrej Karpathy's [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): a wiki that Claude maintains, with three operations called Ingest, Query and Lint.
 
----
+The first idea shapes how you work with Claude. The second idea keeps what you learn.
 
-## Part 1 — Read this yourself first
+## Part 1: Read this first
 
-You're about to ask your Claude to build a folder system you'll live in for months or years. Worth understanding before you push go.
+### What you get
 
-### What you'll have when this is set up
+One folder, for example `Compendium`, with these parts:
 
-A root folder (call it whatever you want, for example `Compendium`) with:
+- `CLAUDE.md`: your rules and preferences, and a map that says which workstation to open. Claude reads it at the start of each session in this folder.
+- `MEMORY.md`: facts that are true now, such as contacts, current work and decisions.
+- `00_Resources/`: reference notes, such as your voice note. Claude reads one only when it needs it.
+- `wiki/`: notes on the people, projects and ideas that come back. It has a list (`index.md`) and a dated record (`log.md`).
+- `raw/` (optional): source files such as reports. Claude reads them and never changes them.
+- Workstations: one sub-folder for each area of work. Each one has its own `CLAUDE.md`, `MEMORY.md`, `00_Resources/`, `wiki/` and `raw/`.
 
-- **`CLAUDE.md`** at the root — your behavioral operating manual. Working style, preferences, rules, a routing map, and pointers to reference files. Loaded into every Claude session.
-- **`MEMORY.md`** at the root — facts about you and your world. Contacts, decisions, status. Read at the start of every session.
-- **`00_Resources/`** — reference files like a voice-principles document, audit procedures, anything you want Claude to load only when relevant.
-- **`wiki/`** — your compounding knowledge base. Pages for the entities (people, products, accounts) and concepts (ideas, patterns, decisions) you reference repeatedly. Has an `index.md` (catalog) and a `log.md` (chronological audit trail).
-- **`raw/`** *(optional at root)* — immutable source documents (reports, transcripts, exports). Read but never modify.
-- **Workstation folders** — one per domain of work (e.g. `Email HQ/`, `Meetings/`, a specific project area). Each is a mini-version of the root: its own `CLAUDE.md`, `MEMORY.md`, `00_Resources/`, `wiki/`, and `raw/`.
-- **Project folders** *(optional, inside workstations)* — scoped initiatives that inherit from their parent workstation.
+### Why it has this shape
 
-### Why this shape works
+- Workstations keep rules apart. When you ask for an email, Claude opens the email rules and not the others.
+- The wiki keeps work that would get lost in old sessions. A note that you made in March is still there in November.
+- `MEMORY.md` holds the current facts, so a new session does not start cold.
+- `CLAUDE.md` holds your rules. It grows as you correct Claude.
 
-> [!TIP]
-> **The two big ideas in one sentence:** Workstations route *behavior* (different domains call for different tones, audiences, rules); the wiki compounds *knowledge* (so a hard-won synthesis from March is still available in November).
+### What it costs you
 
-- **Routing prevents context pollution.** When you say "draft a Slack message," Claude loads only Slack rules — not your email tone, not your performance-review framing. Less spillover, sharper output.
-- **The wiki turns chat history into a durable asset.** Anything substantive Claude produces gets filed back as a page. Future-you (or your Claude) reads the page, not the buried chat thread.
-- **MEMORY.md keeps the hot stuff hot.** Names, current projects, last week's decisions. Read first thing every session so Claude is never starting cold.
-- **CLAUDE.md is the contract.** Behavioral rules — "don't stop for clarifying questions," "draft in this tone," "use this format for spreadsheets" — live here. They accumulate over months. The system gets better as the rules sharpen.
+- Setup is a conversation. Allow about an hour.
+- The wiki needs your answers. When Claude proposes a note, say yes or no.
+- You write many rules in the first weeks and fewer later.
 
-### The trade-offs to know up front
+### Keep private things out
 
-- **Setup takes a real conversation.** Your Claude will ask you about your workstations, your contacts, your preferences. Block an hour. Don't try to do it in five minutes.
-- **The wiki is only useful if you tend it.** When Claude proposes filing something to the wiki, say yes (or no with a reason). Silent skips compound into a stale wiki.
-- **You'll write rules over time.** The first month, you'll add a rule almost every session ("don't do that again," "always do X first"). After three months it slows down. After six it's mostly stable.
-- **It's opinionated about where things go.** Behavior in `CLAUDE.md`. Facts in `MEMORY.md`. Domain knowledge in `wiki/`. If you get this wrong, the system drifts. The triage is documented below — your Claude will enforce it.
+Do not put pay, HR or health details in the compendium. Do not put other people's private details in it. Do not put passwords or other secrets in it.
 
-### How to use the rest of this doc
+### How to read your notes
 
-- **Part 2** is written *to your Claude*. Paste this entire file into a fresh Claude conversation (in the Claude desktop app or Claude Code, with your root folder selected). Tell it: *"Read this whole doc, then walk me through setup."*
-- **Part 3** is a reference appendix — naming conventions, real-world examples from the workspace this doc came from, and the advanced layers (skills, scheduled tasks, session audits) you can add later.
+The notes are plain text files. You can open them in any text editor, read them and correct them.
 
-You don't need to memorize anything in Part 2 or 3. Your Claude will use them as a build manual.
+## Part 2: Setup instructions for Claude
 
----
+**To Claude:** walk the user through setup as a conversation.
 
-## Part 2 — Setup instructions for Claude
+- Ask about personal content. Do not invent workstations, contacts, preferences or routing rules.
+- Do not fill the wiki during setup. It grows from real work.
+- Show each group of files before you write it, and wait for a yes.
+- Never overwrite. If a file or folder is already there, ask: keep, merge, or stop.
 
-**To Claude:** The user (your collaborator) wants to set up the LLM-Wiki + HQ workspace system described above. Walk them through the setup conversationally — don't dump a wall of files on them. Confirm before each major step. Ask clarifying questions where the answer depends on their domain (workstations, voice, key contacts). For structural defaults (folder names, file headings), just build them.
+### Step 1: Confirm the folder
 
-Throughout setup, follow these meta-rules:
+Ask which folder is the compendium and what the user wants to call it.
 
-- **Ask, don't assume, for personal content.** Workstations, contacts, voice preferences, routing rules — all of these come from the user. Default to a question.
-- **Don't auto-populate the wiki.** The wiki grows from real work, not from the setup conversation. Create the empty scaffolding; let real content land later.
-- **Confirm before writing files in batches.** Show the user what you're about to create, get a yes, then do it.
-
-### Step 1 — Confirm the root folder and name
-
-Ask the user:
-
-1. What folder should be the root? (They've likely already pointed Claude at one.)
-2. What do they want to call this workspace? *(Common patterns: "the Compendium," "the Hub," "the Workspace," or just their name + "-os." It becomes the identity Claude uses when referring to the system.)*
-
-### Step 2 — Create the root scaffolding
-
-At the root, create:
+### Step 2: Create the folders
 
 ```
-<root>/
+Compendium/
 ├── CLAUDE.md
 ├── MEMORY.md
 ├── 00_Resources/
-│   └── voice-principles.md   (placeholder — see Step 4)
+│   └── voice-principles.md
 ├── wiki/
-│   ├── index.md              (empty catalog)
-│   ├── log.md                (empty)
+│   ├── index.md
+│   ├── log.md
 │   ├── entities/
 │   └── concepts/
-└── raw/                       (optional at root; create if user wants it)
+└── raw/                  (optional)
 ```
 
-### Step 3 — Write the root `CLAUDE.md`
+### Step 3: Write the root `CLAUDE.md`
 
-Use the template below. **Fill in the placeholders by asking the user.** Don't invent answers.
+Use this template. Fill the parts in square brackets from the user's answers.
 
 ````markdown
 # CLAUDE.md
 
-*Personal Claude operating system for [USER NAME] ([USER EMAIL]).*
+Rules for [NAME]'s compendium.
 
-*This workspace merges two complementary patterns:*
+## At the start of each session
 
-- *Jeff Su's [Cowork Toolkit](https://coworkacademy.ai/toolkit) — three-level hierarchy (root, workstations, projects), behavioral memory, voice profile, routing.*
-- *Andrej Karpathy's [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) — a compounding, LLM-maintained knowledge wiki with Ingest/Query/Lint operations.*
+Read `MEMORY.md` before you answer. Use what you find. Do not announce it.
 
-*Su's structure is intact. Karpathy's wiki layer (`raw/` + `wiki/`) sits alongside it at every level. See "Wiki Operations" below for how the two layers fit together.*
+## Where things go
 
-## Memory System
+1. A rule about how you behave ("always", "never", "before X do Y") goes in this file, or in a workstation's `CLAUDE.md`.
+2. A fact (a contact, a status, a decision) goes in `MEMORY.md`.
+3. Knowledge that will be used again goes in a note in `wiki/`. Add it to `index.md` and `log.md`.
 
-At the start of every session, read MEMORY.md before responding. Use what you find to inform your work. Don't announce what you found, just be informed by it.
+When I say "remember this", save it to the right place and say what you saved. If you are not sure of the place, ask me. In all other cases, propose the change and wait for my yes.
 
-When I say "remember this," write the information to MEMORY.md immediately and confirm you've done it.
+## Safety
 
-**Where things go.** Apply three tests when deciding where to save something.
-
-1. **Behavior?** Does it prescribe behavior, with words like "always," "never," "before doing X, do Y"? Add it to this file under the appropriate section, or to the relevant workstation's CLAUDE.md if domain-specific.
-2. **Fact about the world?** Contact details, project status, decisions, things I've told you to remember. Add it to MEMORY.md (root if cross-cutting, workstation if domain-specific).
-3. **Domain knowledge?** A new entity, concept, source, pattern, or piece of synthesized knowledge that will be referenced again. Add it to the relevant `wiki/` (root for cross-cutting, workstation for domain-specific). Update the wiki's `index.md` and append to `log.md`.
-
-When unsure, suggest which destination you think it belongs in and ask me to confirm.
+- Keep pay, HR, health and other people's private details out of this folder.
+- Do not store passwords or other secrets.
+- If something is sensitive, ask me before you save it, even when I say "remember this".
+- In a wiki note, cite a source for each claim: a file in `raw/`, a link, or "told by me" with the date.
 
 ## Preferences
 
-*[Populate over time. Ask the user for 2–4 starter preferences during setup — see Step 5 below. Common categories: tone/voice, response length, format defaults, recommendation style, async-vs-sync preference, table/spreadsheet conventions.]*
+[Two to four starter preferences from setup.]
 
 ## Rules
 
-*[Append rules as the user gives them. Use natural-language formatting. Each rule is a short paragraph starting with the rule itself, optionally followed by why it exists and when it applies. Start empty — rules accumulate organically as the user corrects or confirms behavior.]*
+[Empty at first. Add rules as I give them, each with its reason.]
 
-## Routing Map
+## Routing map
 
-*Add rows to this table as you create new workstations. When the user starts a task, check this table to determine which workstation folder to load.*
-
-| Workstation | Route here when I... |
+| Workstation | Open it when I... |
 | :---- | :---- |
-| *(empty for now — populated as workstations are created)* | |
+| [none yet] | |
 
 ## References
 
-*Files in `00_Resources/`. Only load them when the trigger condition is met.*
-
-| Resource | Read when... |
+| Note | Read it when... |
 | :---- | :---- |
-| voice-principles.md | Writing any content on my behalf. |
+| 00_Resources/voice-principles.md | you write anything in my name |
 
-## Wiki Operations
+## The wiki
 
-*Adapted from Karpathy's LLM-Wiki pattern. The wiki sits next to MEMORY.md but does a different job. MEMORY is short, hot, behavioral. The wiki is long, cold, knowledge-bearing.*
+The root and each workstation have a `wiki/`.
 
-There is a `wiki/` directory at the root and one inside each workstation. Each wiki has:
+- `index.md` lists each note with one line about it. Read it first.
+- `log.md` is a dated record. Start each entry with `## [YYYY-MM-DD] action | subject`.
+- `entities/` holds notes on people, products and accounts.
+- `concepts/` holds notes on ideas, patterns and decisions.
 
-- **`index.md`** — content catalog. Every page listed with a link and a one-line summary, organized by category (entities, concepts, sources). Read this first when answering a query.
-- **`log.md`** — append-only chronological record. Every ingest, every back-filed query, every lint pass. Each entry starts with `## [YYYY-MM-DD] <op> | <one-line subject>` so it's greppable.
-- **`entities/`** — pages for people, products, error classes, accounts, threads, and other "things" referenced repeatedly.
-- **`concepts/`** — pages for ideas, patterns, decisions, frameworks, recurring topics.
-
-There is a `raw/` directory inside each workstation (and optionally at root). This holds **immutable source documents** (reports, transcripts, exported data, archived emails). You read from `raw/` but never modify it. Reference files (style guides, policies, lookups) go in `00_Resources/` in that workstation, not `raw/`.
+`raw/` holds source files. Read them and never change them.
 
 Three operations:
 
-**Ingest.** When a new source lands in `raw/` (or I paste one in), read it, write or update relevant entity/concept pages, append a log entry, update `index.md`. A single source typically touches multiple pages. Discuss key takeaways with me as you go; don't do it silently unless I ask.
+- **Ingest.** When I put a source in `raw/` or ask you to file it, write or update the notes it affects, then the index and the log. Tell me the main points.
+- **Query.** When I ask a question that the wiki can answer, read the index, then the notes. Name the notes that you used.
+- **Lint.** When I ask, look for old claims, clashes, missing links and claims with no source. Report before you fix.
 
-**Query.** When I ask a question that the wiki can answer, read `index.md` first, drill into the pages that look relevant, then synthesize an answer with citations to the wiki pages used. If the answer is itself substantial new knowledge, file it back as a new page.
+If I attach a file to a question, answer the question first. If the file is worth keeping, propose a place and wait for my yes. Do not keep throwaway files.
 
-**Lint.** On request, or as part of the end-of-session audit, health-check the wiki: contradictions across pages, stale claims a newer source has superseded, orphan pages with no inbound links, important concepts mentioned but lacking their own page, missing cross-references, data gaps that could be filled with a search. Report findings before fixing.
+Do not write "current status" text in wiki notes. Status changes. Put it in `MEMORY.md`.
 
-**File Attachments.** When I attach files to a chat-style question (rather than explicitly asking you to ingest), follow this discipline:
+## Session audit
 
-1. **Complete the immediate task** with the file as input. The file's role is whatever I asked about, first.
-2. **Evaluate wiki-worthiness.** A file is wiki-worthy when it is: a real source (article, report, transcript, spec, exported data); an update to a tracked entity (a person, project, error class, channel, recurring pattern); content I'll likely reference again; or a synthesis you produced from the file that compounds knowledge.
-3. **If wiki-worthy, propose ingestion at the end of your response.** Name the specific workstation and the proposed file path. I approve or skip. Default is NOT silent auto-store.
-4. **If not wiki-worthy, don't store.** Throwaway screenshots, one-time extractions, files I sent to ask a single quick question stay ephemeral.
-5. **Always propose the workstation explicitly.** Routing is a separate decision. Tell me where you'd put it so I can redirect.
+When I ask for a session audit, look for corrections, preferences, decisions and new context. Show each one with the exact text and place. Write nothing until I say yes.
 
-**Explicit signals override discretion.** When I say "remember this," "ingest this," "add to the wiki," or "save to [workstation]," do it immediately without re-asking.
+## New workstation
 
-**Sensitive content gets extra care, even with explicit signals.** Personal info, confidential content, DMs — flag and confirm before storing.
+Create a sub-folder with:
 
-## Session Audit (end-of-session)
+1. `CLAUDE.md`: what this workstation is for, its reference notes, the steps of its main task, its writing rules and what its wiki holds. If it writes text, its rules start with "Follow 00_Resources/voice-principles.md at the root."
+2. `MEMORY.md`: contacts and decisions for this area.
+3. `00_Resources/`, `raw/` and `wiki/` (with `index.md`, `log.md`, `entities/`, `concepts/`).
 
-When I ask for a session audit (any phrasing — "audit this session," "session audit," "what did we miss," "end of session check"), run four passes and present findings before writing anything:
-
-1. **Corrections.** Did I fix your output or confirm a non-obvious approach? Propose a rule for CLAUDE.md.
-2. **Preferences.** Did I say "always", "never" or "from now on"? Propose a rule.
-3. **Decisions.** Did I make a choice that affects later work? Propose a fact for MEMORY.md.
-4. **New context.** Did we learn something new, make knowledge worth a page, or use an attached file worth keeping? Propose MEMORY.md, a wiki page or `raw/`.
-
-Present everything in a single proposal block. I approve item-by-item or in bulk before you write.
-
-## Creating New Workstations
-
-**Naming convention.** Workstation suffix signals what kind of work happens there:
-
-- **`HQ`** — content-production engines. Claude drafts artifacts that go *out* into the world (emails, Slack messages, posts, decks).
-- **`Ops`** — operational/decision support. Claude helps me *think* (synthesizes inputs, prepares for meetings, surfaces patterns).
-- **No suffix** — single-tool or single-system workstations where the suffix would feel forced (e.g., "LinkedIn," "Writing").
-
-Pick a suffix when you create the workstation.
-
-When I ask you to create a new workstation, create a subfolder with the workstation name and add these items inside:
-
-1. **CLAUDE.md** with these sections in this order:
-   - **Identity** — One paragraph: who you are in this workstation, what routes here, what doesn't.
-   - **Resources** — Table with "Resource" and "Read when..." columns. Start empty.
-   - **Workflow** — Numbered steps for the primary task.
-   - **Editorial Rules** — Always opens with: "Follow my voice principles in 00_Resources (voice-principles.md)." Then domain-specific writing rules.
-   - **Wiki Schema** — What lives in this workstation's wiki: page types, naming conventions, when to create vs. update.
-
-2. **MEMORY.md** with header "[Workstation Name] Memory" and sections for Contacts and Key Decisions.
-
-3. **00_Resources/** — Reference files for this domain.
-
-4. **raw/** — Immutable source documents.
-
-5. **wiki/** — `index.md`, `log.md`, `entities/`, `concepts/`.
-
-After creating the workstation, add a row to the Routing Map above.
-
-**Pre-staging is allowed.** A workstation can be stood up before a live use case exists if there's a studied sample set to seed the resources layer (voice patterns, structural archetypes). The test is whether the workstation answers a *foreseeable* question, not a current one.
-
-## Creating New Projects
-
-A project is a scoped initiative inside a workstation. Projects inherit from the workstation's CLAUDE.md and MEMORY.md and add:
-
-- A folder under the workstation, named for the project.
-- A `CLAUDE.md` with: **Goal**, **Scope**, **Non-goals**, **Workflow**, **Definition of Done**.
-- A `MEMORY.md` for project-specific decisions.
-- Optionally its own `wiki/` if the project is large enough. Otherwise write project knowledge into the parent wiki and tag pages with the project name.
+Then add one row to the routing map. A name that ends in HQ is for writing that goes out. A name that ends in Ops is for thinking and preparing. Other names need no ending.
 ````
 
-### Step 4 — Write a placeholder `voice-principles.md`
+### Step 4: Write the voice note
 
-Create `00_Resources/voice-principles.md` with this starter content, then **ask the user to refine it during setup or later**:
+Create `00_Resources/voice-principles.md` with this text. Then ask the user if they want to change it.
 
 ```markdown
-# Voice Principles
+# Voice principles
 
-*Read this before producing any written content on the user's behalf.*
+Read this before you write anything in my name.
 
-## Tone defaults
+## Tone
 
-- Professional but conversational. Not corporate-memo, not casual-Slack.
-- Match the formality of the source you're replying to.
-- One strong recommendation by default. Don't offer three options unless asked.
+- Friendly and direct. Not stiff and not slangy.
+- Match how formal the other person is.
+- Give one clear recommendation unless I ask for options.
 
-## Format defaults
+## Format
 
-- Under 300 words unless asked for more.
-- Bullets for list-shaped content. Prose for narrative-shaped content. Don't fragment short prose into bullets just because the rule exists.
-- Plain-language headers for any data table, dashboard, or spreadsheet column. A future reader with no context should understand each header in isolation.
+- Under 300 words unless I ask for more.
+- Lists for lists. Paragraphs for explanations.
+- Plain column headings in tables.
 
-## Specific rules
-*(Populated by user over time.)*
+## Words to avoid
+
+- `delve`, `robust`, `seamless`, `leverage`, `crucial`, `comprehensive`, `genuinely`
+- `it's worth noting`, `game-changer`, `in today's fast-paced world`
+- Openings that praise the question, and endings that repeat the text.
+
+## My own rules
+
+(Added over time.)
 ```
 
-> [!NOTE]
-> **To Claude:** Once setup is complete, offer the user a short exercise: paste in 3–5 samples of their own writing (emails, posts, docs), and you'll extract concrete voice patterns to refine this file. Don't run that exercise during the bootstrap conversation unless they ask.
+Offer to improve this note later from three to five pieces of the user's own writing.
 
-### Step 5 — Bootstrap the `Preferences` section by asking
+### Step 5: Ask for preferences
 
-Ask the user 3–5 quick questions to seed the `Preferences` section of `CLAUDE.md`. Suggested:
+Ask three to five short questions, for example:
 
-1. *"How long do you want my responses by default?"* (target word count)
-2. *"When you ask me a question, do you want one recommendation or multiple options?"*
-3. *"Async vs. sync default — should I propose meetings, or default to recorded walkthroughs / written docs?"*
-4. *"What format do you prefer for substantive deliverables — bullets-and-headers, prose, or a mix?"*
-5. *"Anything about spreadsheets, tables, or recurring artifacts I should standardize?"* (e.g., font sizes, column-naming, file conventions)
+1. How long should my answers be?
+2. Do you want one recommendation or several options?
+3. Do you prefer lists, paragraphs or a mix?
 
-Write their answers as preferences. Don't over-engineer this — they'll add more over time.
+Write the answers under Preferences in `CLAUDE.md`.
 
-### Step 6 — Seed `MEMORY.md`
-
-Create a minimal `MEMORY.md`:
+### Step 6: Write the first `MEMORY.md`
 
 ```markdown
 # Memory
 
 ## About me
-*(Populated as the user shares context.)*
 
 ## Key contacts
-*(People I work with often, with role and how to refer to them.)*
 
 ## Current focus
-*(What's loaded on my plate right now — projects, deadlines, ongoing initiatives.)*
 
-## Decisions log
-*(Why-I-did-X notes that future-me will want.)*
+## Decisions
 ```
 
-Then ask the user for a starter pass: *"Tell me about 2–3 key people you work with, and what you're currently focused on. I'll seed your memory."*
+Then ask for two or three people the user works with and what they are working on now.
 
-### Step 7 — Ask about workstations
+### Step 7: Create workstations
 
-Now the big question. Ask the user:
+Ask: "Which areas of your work need different rules?" An email workstation and one for a regular meeting are common starts.
 
-> *"What domains of work do you want separate routing for? Think of it as: when you say 'draft a [X]' or 'help me with [Y],' what categories of work would feel different from each other? Common starting points are an email workstation, a workstation for one or two recurring meetings or stakeholders, and one workstation for whatever recurring written deliverable you produce. Don't try to enumerate everything — we'll add more as you go."*
+For each one:
 
-Once they answer, **for each workstation:**
+1. Confirm the name.
+2. Confirm in one line when to open it.
+3. Create it as "New workstation" describes.
+4. Add the row to the routing map.
 
-1. Confirm the name and suffix (HQ / Ops / no suffix — explain the convention).
-2. Confirm the routing trigger (the one-liner for the Routing Map).
-3. Create the folder and scaffold using the workstation template (Step 3's "Creating New Workstations" section).
-4. Add the row to the Routing Map.
+Create no more than four during setup.
 
-Don't create more than 4 workstations during initial setup. More can be added anytime.
+### Step 8: Explain the wiki
 
-### Step 8 — Explain Wiki Operations in plain English
+Say in plain words: "When you give me a source, I propose notes from it. That is Ingest. When you ask a question, I read the index first and name the notes I used. That is Query. When you ask, I check the wiki for old or missing things. That is Lint."
 
-Before ending setup, walk the user through how the wiki actually gets used day-to-day. Use roughly this script:
+### Step 9: Say what comes next
 
-> *"Three things will happen with your wiki over time. First — **Ingest.** When you drop a file in `raw/` or paste a long source into chat, I'll evaluate whether it's worth filing as wiki pages, and propose what to create or update. Second — **Query.** When you ask me a question, I'll check the wiki index first and cite pages I use. If my answer itself becomes substantial new knowledge, I'll propose filing it back. Third — **Lint.** Periodically (or when you ask), I'll check the wiki for contradictions, stale pages, or missing cross-references. None of this happens silently — I'll always show you what I'm about to do."*
+Tell the user that the kit's two skills are added in the next step of the install prompt. A skill is a saved set of instructions. Tell them that scheduled tasks are optional and are best added after two or three weeks.
 
-### Step 9 — Tell them about the advanced layers (don't build them yet)
+## Part 3: Reference
 
-Mention these as "things to add once the core is humming":
+### Where does this go?
 
-- **Skills** — reusable workflow templates you can invoke by name (e.g., `/grill-me`, `/session-audit`). Lives in `~/.claude/skills/` or workspace-local skills folder. Useful when you find yourself running the same procedure repeatedly.
-- **Scheduled tasks** — automated runs that fire on a schedule (daily prep docs, weekly reviews, monthly check-ins). Useful when you have recurring deliverables that follow the same shape each time.
-- **Session audits** — the four-pass procedure already wired into Step 3's CLAUDE.md template. Just run it at the end of long or messy sessions; the procedure is already documented.
+- "Always copy legal on vendor emails." This is a rule, so it goes in `CLAUDE.md`.
+- "Dana owns the follow-up now." This is a fact, so it goes in `MEMORY.md`.
+- "Why we chose Meridian." This is knowledge, so it goes in `wiki/`.
 
-Tell the user: *"Don't add these on day one. Use the core system for 2–3 weeks first. Patterns will surface — when you notice you've done the same prep three times, that's a candidate for a skill or scheduled task."*
+### A routing map
 
-### Step 10 — Hand off
-
-End setup by telling the user:
-
-> *"Setup is complete. Try this for your next real task: tell me what you're working on, and I'll route it to the right workstation. If I get the routing wrong, correct me — that correction becomes a rule in CLAUDE.md, and the system gets sharper. The wiki will stay empty for a while; that's normal. It fills in as we do real work."*
-
----
-
-## Part 3 — Reference appendix
-
-### The "where does this go?" triage
-
-A common confusion: behavior vs. fact vs. domain knowledge. The test:
-
-- **"Always do X" / "Never do Y" / "Before X, do Y"** → behavioral rule → goes in `CLAUDE.md` (root if cross-cutting, workstation if domain-specific).
-- **"Dana's email is dana@..." / "We decided to use Postgres in March" / "The Q3 deadline is Oct 15"** → fact about the world → goes in `MEMORY.md`.
-- **"Here's how the Acme account renewal cycle works" / "The 5 archetypes of our internal newsletter format" / "Why we abandoned the old auth approach"** → domain knowledge that will be referenced again → goes in `wiki/`.
-
-If unsure, the system's default is: ask the user.
-
-### Workstation suffix conventions (with examples)
-
-- **`HQ` — content-production engines.** Claude drafts artifacts that go out into the world.
-  - *Example: `Email HQ`* — routes drafting and replying to any email.
-- **`Ops` — operational/decision support.** Claude helps the user think; artifacts exist to prep or decide.
-  - *Example: `Vendor Ops`*: routes meeting prep, vendor comparisons and open-thread tracking.
-- **No suffix — single-tool or single-system workstations.**
-  - *Example: `LinkedIn`* — coach mode for post drafting; one external system, no need for HQ/Ops disambiguation.
-
-### What a Routing Map looks like
-
-An example:
-
-| Workstation | Route here when I... |
+| Workstation | Open it when I... |
 | :---- | :---- |
-| Email HQ | ...need to draft, reply to, or review any email. |
-| Vendor Ops | ...prepare for a vendor meeting or compare vendors. |
-| LinkedIn | ...want help with a LinkedIn post. |
+| Email HQ | draft, answer or check an email |
+| Vendor Ops | prepare for a vendor meeting or compare vendors |
+| LinkedIn | want help with a LinkedIn post |
 
-> [!TIP]
-> **Notice the precision in routing triggers.** "Do not route general notes here" is as useful as a positive trigger. Negative triggers prevent over-routing — when in doubt, the workstation doesn't apply. This precision develops over months of corrections; don't try to nail it on day one.
+A line that says when not to open a workstation also helps.
 
-### What "good rules" look like
+### Good rules
 
-Rules in `CLAUDE.md` accumulate over time as the user corrects or confirms behavior. Good rules are:
+A good rule says when it applies and why. It does not stretch one correction over all your work.
 
-- **Specific about the trigger.** "Always X" is weak. "When I'm drafting an email and the recipient is external, always X" is strong.
-- **Honest about the why.** Include a brief reason so future-Claude can judge edge cases instead of blindly following.
-- **Conservative about scope.** Don't generalize a one-off correction into a universal rule. Scope it to the situation that triggered it.
+> When the recipient is outside the company, keep the email short and copy legal. Vendor threads often turn into contract questions.
 
-Two examples:
+> For notes that only I read, use a plain text file. It is easy to search.
 
-> **When the recipient is outside the company, keep the email short and copy legal.** Vendor threads often turn into contract questions.
+### Good wiki notes
 
-> **For notes that only I read, use a plain markdown file.** It is cheap to read and easy to search.
+Make a note when you will use it again, when it would be slow to work out again, or when it records a judgment. Do not make a note for this week's status.
 
-### What "good wiki pages" look like
-
-Wiki pages compound over time. A page is worth creating when:
-
-- It will be referenced more than once.
-- The synthesis would be expensive to recreate from scratch.
-- It captures a *judgment* (a decision, a pattern, a preference) — not just a fact (those go in MEMORY).
-
-Common page types:
-
-- **Entity pages** — a person, a product, an account, a recurring meeting. Fields like: role, context, history of interactions, known preferences, where their content lives.
-- **Concept pages** — a framework, a pattern, a decision-made-once. Fields like: definition, why-this-matters, examples, related pages.
-- **Source pages** — distilled summaries of articles, reports, or transcripts. The raw lives in `raw/`; the source page is the *interpretation*.
-
-Bad wiki pages: ephemeral status ("what's happening this week"), things that change weekly (use MEMORY), or one-time extractions you'll never reference again.
-
-### The advanced layers — pointers, not blueprints
-
-When the user is ready (typically 2–3 weeks in), they can add:
-
-1. **Skills** — Named workflows invoked with `/skill-name`. Each lives as a folder with a `SKILL.md` describing trigger conditions and procedure. Useful patterns: a `/session-audit` skill, a `/grill-me` skill (interview the user about a plan), a `/handoff` skill (compact context for another agent).
-
-2. **Scheduled tasks** — Cron-style automated runs that fire on a schedule and produce a deliverable. Useful when a recurring deliverable follows the same shape (a weekly prep doc, a monthly review). Each task has its own SKILL describing what to read, what to produce, where to write.
-
-3. **Session audit procedure** — Already wired into the root `CLAUDE.md`. The four passes (corrections, preferences, decisions, new context) are the contract; the implementation lives in `00_Resources/session-audit-procedure.md` if the user wants to refine it.
-
-4. **Voice principles refinement** — Once the user has produced a body of work through the system, run a voice extraction pass: paste 5–10 writing samples, extract patterns, write them into `voice-principles.md`. The voice file then governs all future drafting.
-
-> [!WARNING]
-> **Don't bootstrap any of these on day one.** Adding skills and scheduled tasks before you have real patterns to encode produces shelfware — speculative automations that don't fit how you actually work. Wait until you notice a pattern repeating, then encode it.
-
-### Final note for the recipient
-
-This system is opinionated. It will push back on you ("where does this go?" "should I file this?"). That friction is the feature, not a bug — it's what produces a workspace that compounds instead of decays.
-
-The first month is the hardest. You'll feel like you're spending time setting things up instead of doing work. Around week 6, the system starts to outpace you — your Claude will pull a relevant wiki page before you ask, or apply a rule you'd half-forgotten about. That's when it clicks.
-
-Good luck.
+- A note on a person: role, history and how they like to work.
+- A note on a decision: what you chose, why, and the source.
+- A note on a source: the main points of a file in `raw/`.
