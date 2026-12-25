@@ -17,7 +17,9 @@
 :root{--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4.5vw,64px);--edge:max(var(--pad),calc((100vw - 1296px)/2 + var(--pad)))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--ground);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 760px at 70% 440px,#131c3c 0%,transparent 70%),radial-gradient(800px 700px at 6% 1700px,rgba(74,98,190,.12),transparent 70%);
+  background-repeat:no-repeat}
 ::selection{background:var(--accent);color:var(--on-accent)}
 a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{color:var(--teal-soft)}
@@ -138,21 +140,22 @@ cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-spa
 .files span{font-size:14.5px;line-height:1.45;color:var(--dim)}
 
 /* the guide: contents at the left, one reading column */
-.guide{max-width:1296px;margin:0 auto;padding-inline:var(--pad);display:grid;grid-template-columns:15rem minmax(0,52rem);column-gap:clamp(32px,5vw,80px);align-items:start}
+.guide{max-width:1296px;margin:0 auto;padding-inline:var(--pad);display:grid;grid-template-columns:15rem minmax(0,33rem);column-gap:clamp(32px,5vw,80px);align-items:start}
 .guide>section{grid-column:2;min-width:0;padding-block:56px;border-bottom:1px solid var(--line)}
 .guide>section:last-child{border:0}
-.guide>section.band{background:var(--ground-2);border:0;border-radius:var(--radius);padding:44px clamp(18px,3.4vw,44px);margin-block:28px}
+.guide>section.band{background:var(--ground-2);border:0;border-radius:var(--radius);padding:44px 32px;margin:28px -32px}
 .guide>#contents{grid-column:1;grid-row:1/span 30;position:sticky;top:0;max-height:100vh;overflow:auto;border:0;padding-block:56px 24px}
 .guide h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:18px;max-width:none}
 .guide #contents h2{font-size:1.35rem;margin-bottom:8px}
 .guide h3{font-size:1.35rem;margin:32px 0 10px}
-.guide p{max-width:31rem;margin-top:12px}
-.dots{margin-top:14px;display:grid;gap:8px;max-width:32rem}
+.guide p{max-width:33rem;margin-top:12px}
+.dots{margin-top:14px;display:grid;gap:8px;max-width:33rem}
 .dots li{position:relative;padding-left:22px}
 .dots li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .steps{counter-reset:s;margin-top:18px;max-width:33rem}
+.steps a.tap{margin-block:-10px}
 .steps>li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line)}
-.steps>li::before{content:counter(s);position:absolute;left:0;top:13px;font:500 14px/1.6 var(--mono);color:var(--accent)}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:14px;font:500 14px/1.6 var(--mono);color:var(--accent)}
 .steps ol{list-style:decimal;padding-left:20px;margin-top:8px;display:grid;gap:4px}
 .steps li p{margin-top:8px}
 .toc a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.35}
@@ -160,24 +163,27 @@ cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-spa
 .panel b{display:block;font-weight:600}
 .panel span{font-size:15px;color:var(--soft)}
 .panel em{display:block;font:400 13px/1.5 var(--mono);color:var(--teal-soft);font-style:normal;margin-top:8px;overflow-wrap:anywhere}
-.plain>li{grid-template-columns:minmax(0,13rem) minmax(0,31rem)}
+.plain>li{grid-template-columns:minmax(0,10rem) minmax(0,1fr)}
 .lines.plain b{font:600 16px/1.6 var(--sans);color:var(--text)}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .flow{display:flex;gap:28px;margin-top:20px}
-.flow>li{flex:1;position:relative;min-width:0}
+.flow>li{line-height:1.5;flex:1;position:relative;min-width:0}
 .flow>li+li::before{content:"";position:absolute;left:-20px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
 .lines{margin-top:20px;border-top:1px solid var(--line)}
-.lines>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lines>li{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
 .lines b{font:500 14px/1.6 var(--mono);color:var(--teal-soft);overflow-wrap:anywhere}
-pre{background:var(--ground-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;font:400 14px/1.6 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+pre{background:var(--ground-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;font:400 14px/1.6 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;}
+pre.clip{max-height:calc(8 * 1.6em + 16px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.ctl.fold{margin-top:8px}
+.lines>li:last-child,details.more:last-child{border-bottom:0}
 .tree{margin-top:20px}
-.tree li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:0 18px;padding:5px 0}
+.tree li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:0 18px;padding:5px 0}
 .tree code{font-size:14px}
 .tree span{font-size:15px;color:var(--dim)}
 .tree span code{font-size:13px}
 .tree ul{margin-left:8px;padding-left:14px;border-left:1px solid var(--line);grid-column:1/-1}
-.tree ul li{grid-template-columns:minmax(0,calc(16rem - 23px)) minmax(0,1fr)}
+.tree ul li{grid-template-columns:minmax(0,calc(11rem - 23px)) minmax(0,1fr)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600}
@@ -204,11 +210,16 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
   .ask{text-align:left;margin-inline:0;padding-bottom:22px}
 }
 @media (max-width:1179px){
-  .hero-in{align-self:end;max-width:none;padding:372px var(--pad) 34px}
-  .still{left:50%;top:188px;width:min(92vw,390px)}
+  :root{--s:min(41vw,260px)}
+  body{background-position:0 0;background-image:radial-gradient(1100px 760px at 50% calc(105px + .67 * var(--s)),#131c3c 0%,transparent 70%),radial-gradient(800px 700px at 6% 1700px,rgba(74,98,190,.12),transparent 70%)}
+  .hero{min-height:0}
+  .hero-in{max-width:none;padding:calc(1.34 * var(--s) + 88px) var(--pad) 34px}
+  .still{left:50%;top:calc(.67 * var(--s) + 40px);width:calc(2.3 * var(--s))}
 }
 @media (max-width:940px){
   .guide{display:block}
+  .guide>section{max-width:calc(33rem + 2 * var(--pad))}
+  .guide>section.band{margin-inline:0;padding-inline:clamp(18px,3.4vw,32px)}
   .guide>#contents{position:static;max-height:none;border-bottom:1px solid var(--line);padding-block:48px}
   .toc{columns:2;column-gap:32px}
 }
@@ -292,10 +303,10 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <p class="you ask">A shop just emailed asking to stock my work. Can you draft a reply?</p>
     <div class="cols">
       <article class="side"><h3>Without a compendium</h3><p>Claude meets you for the first time.</p>
-        <p class="say">Congratulations! Here is a draft. "I would love to see my work in your shop. Let me know what quantities you have in mind."</p>
+        <p class="say">Congratulations! Here is a draft. “I would love to see my work in your shop. Let me know what quantities you have in mind.”</p>
         <p class="say">It said yes. You decided against wholesale.</p></article>
       <article class="side"><header><h3>With a compendium</h3><p>Claude opens decisions.md, how-i-write.md and about-me.md, then answers.</p></header>
-        <blockquote class="draft"><p>Thank you for asking. I am not taking wholesale orders at the moment. With one kiln I can't make enough to supply a shop well. I expect that to change in autumn and would be glad to talk then.</p><p>See you at the wheel.</p></blockquote></article>
+        <blockquote class="draft"><p>Thank you for asking. I am not taking wholesale orders at the moment. With one kiln I can’t make enough to supply a shop well. I expect that to change in autumn and would be glad to talk then.</p><p>See you at the wheel.</p></blockquote></article>
     </div>
   </div>
   <p class="sr" role="status" id="announce"></p>
@@ -327,7 +338,7 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <li><a href="#compare">Projects, memory and a compendium</a></li>
     <li><a href="#folders">The folders</a></li>
     <li><a href="#triage">Where a thing goes</a></li>
-    <li><a href="#wiki">Ingest, Query, Lint</a></li>
+    <li><a href="#wiki">File it, ask it, check it</a></li>
     <li><a href="#voice">Teach it your voice</a></li>
     <li><a href="#loop">The loop</a></li>
     <li><a href="#onramps">Three ways to start</a></li>
@@ -373,14 +384,14 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
     <li class="panel"><b>The next session</b><span>Claude reads the folder, so it starts ahead.</span></li>
   </ol>
   <p>Some notes set rules: the tone and habits for one area of work. A wiki keeps knowledge. A note that you made in March is still there in November.</p>
-  <p>The wiki pattern is Andrej Karpathy's <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM-Wiki</a>. The folder shape comes from Jeff Su's <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
+  <p>The wiki pattern is Andrej Karpathy’s <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM-Wiki</a>. The folder shape comes from Jeff Su’s <a href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
 </section>
 
 <section id="compare">
   <h2>Projects, memory and a compendium</h2>
   <p>Claude has its own ways to remember. You can use them together with a compendium.</p>
   <ul class="lines plain">
-    <li><b>Claude's memory</b><span>Claude saves topics from your sessions. You can view, edit and delete them in Settings.</span></li>
+    <li><b>Claude’s memory</b><span>Claude saves topics from your sessions. You can view, edit and delete them in Settings.</span></li>
     <li><b>A Claude Project</b><span>A self-contained workspace in Claude with its own sessions and knowledge base.</span></li>
     <li><b>A compendium</b><span>Plain notes on your computer. Claude reads and writes them. You own them and can move them.</span></li>
   </ul>
@@ -398,7 +409,7 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
         <li><code>00_Resources/</code><span>reference notes, such as <code>voice-principles.md</code></span></li>
         <li><code>wiki/</code><span><code>index.md</code>, <code>log.md</code>, <code>entities/</code>, <code>concepts/</code></span></li>
         <li><code>raw/</code><span>source files that Claude reads and never changes</span></li>
-        <li><code>skills/</code><span>the kit's two skills and their ZIP files</span></li>
+        <li><code>skills/</code><span>the kit’s two skills and their ZIP files</span></li>
         <li><code>tasks/</code><span>your scheduled task instructions, if you add any</span></li>
         <li><code>reviews/</code><span>dated review notes from those tasks</span></li>
         <li><code>.claude/skills/</code><span>a copy of the skills, for Claude Code only</span></li>
@@ -410,31 +421,31 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
   <h3>One request opens one workstation</h3>
   <p>The root keeps a routing map. It says which workstation to open for which request.</p>
   <ul class="lines">
-    <li><b>Email HQ</b><span>"Draft a reply to Dana's email." Claude loads Sam's email voice and what it knows about Dana.</span></li>
-    <li><b>Vendor Ops</b><span>"Prepare me for Tuesday's Vendor Sync." Claude loads the prep format and the open threads.</span></li>
-    <li><b>LinkedIn</b><span>"Improve my post about last quarter." Claude loads the post style. Sam brings the idea.</span></li>
+    <li><b>Email HQ</b><span>“Draft a reply to Dana’s email.” Claude loads Sam’s email voice and what it knows about Dana.</span></li>
+    <li><b>Vendor Ops</b><span>“Prepare me for Tuesday’s Vendor Sync.” Claude loads the prep format and the open threads.</span></li>
+    <li><b>LinkedIn</b><span>“Improve my post about last quarter.” Claude loads the post style. Sam brings the idea.</span></li>
   </ul>
   <p>The other workstations stay closed, so their rules do not mix in. If Claude opens the wrong one, correct it. Start with one or two.</p>
 </section>
 
 <section id="triage">
   <h2>Where a thing goes</h2>
-  <p>When you say "remember this", Claude asks three questions. If it is not sure, it proposes a place and asks you.</p>
+  <p>When you say “remember this”, Claude asks three questions. If it is not sure, it proposes a place and asks you.</p>
   <ul class="lines plain">
-    <li><b>Is it a rule?</b><span>"Always copy legal on vendor emails." It goes in <code>CLAUDE.md</code>.</span></li>
-    <li><b>Is it a fact that can change?</b><span>"Dana owns the follow-up now." It goes in <code>MEMORY.md</code>.</span></li>
-    <li><b>Is it knowledge to use again?</b><span>"Why we chose Meridian." It goes in <code>wiki/</code>.</span></li>
+    <li><b>Is it a rule?</b><span>“Always copy legal on vendor emails.” It goes in <code>CLAUDE.md</code>.</span></li>
+    <li><b>Is it a fact that can change?</b><span>“Dana owns the follow-up now.” It goes in <code>MEMORY.md</code>.</span></li>
+    <li><b>Is it knowledge to use again?</b><span>“Why we chose Meridian.” It goes in <code>wiki/</code>.</span></li>
   </ul>
 </section>
 
 <section id="wiki">
-  <h2>Ingest, Query, Lint</h2>
+  <h2>File it, ask it, check it</h2>
   <ul class="lines plain">
     <li><b>Ingest: file it</b><span>Sam puts the Meridian contract in <code>raw/</code>. Claude updates the <code>[[meridian]]</code> note, the index and the log.</span></li>
     <li><b>Query: ask it</b><span>Sam asks for the Meridian payment terms. Claude reads the index, then the note, and names the note that it used.</span></li>
     <li><b>Lint: check it</b><span>Claude looks for old claims, clashes and missing links. It reports before it fixes.</span></li>
   </ul>
-  <p>Each claim in a wiki note names its source, so you can check it. Keep "current status" text out of the wiki, because status changes.</p>
+  <p>Each claim in a wiki note names its source, so you can check it. Keep “current status” text out of the wiki, because status changes.</p>
   <p>If you attach a file to a question, Claude answers the question first. If the file is worth keeping, Claude proposes a place and waits for your yes. Claude asks before it saves anything sensitive.</p>
 </section>
 
@@ -459,24 +470,24 @@ Then read 00_Resources/voice-principles.md and propose changes to it. Keep its h
 Show me the changes and wait for my yes.</pre>
   </div>
   <p>When you rewrite a draft from Claude, tell it to learn from the edit. You read and approve everything before it goes out.</p>
-  <p>This prompt is adapted from Jeff Su's <a class="tap" href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
+  <p>This prompt is adapted from Jeff Su’s <a class="tap" href="https://coworkacademy.ai/toolkit" target="_blank" rel="noopener">Cowork Toolkit</a>.</p>
 </section>
 
 <section id="loop" class="band">
   <h2>The loop</h2>
   <p>A compendium grows only when you write down what you learn. Two skills help. A skill is a saved set of instructions that Claude follows when you ask for it by name.</p>
   <h3>Session audit</h3>
-  <p>At the end of a session, say "audit this session". Claude reads the session again and makes four passes.</p>
+  <p>At the end of a session, say “audit this session”. Claude reads the session again and makes four passes.</p>
   <ol class="row two">
     <li class="panel"><b>1. Corrections</b><span>Sam fixed the tone of a draft twice. Claude proposes a rule.</span></li>
-    <li class="panel"><b>2. Preferences</b><span>Sam said "from now on, lists first". Claude proposes a rule.</span></li>
+    <li class="panel"><b>2. Preferences</b><span>Sam said “from now on, lists first”. Claude proposes a rule.</span></li>
     <li class="panel"><b>3. Decisions</b><span>Sam chose Meridian. Claude proposes a fact.</span></li>
     <li class="panel"><b>4. New context</b><span>Sam compared two vendors. Claude proposes a wiki note.</span></li>
   </ol>
   <p>Claude shows the words and the file for each finding. It writes nothing until you say yes.</p>
   <p>The skill file: <a class="tap" href="kit/skills/session-audit/SKILL.md">session-audit/SKILL.md</a></p>
   <h3>Grill me</h3>
-  <p>Before a big decision, say "grill me". Claude asks one question at a time and gives its own recommended answer each time.</p>
+  <p>Before a big decision, say “grill me”. Claude asks one question at a time and gives its own recommended answer each time.</p>
   <p>The skill file: <a class="tap" href="kit/skills/grill-me/SKILL.md">grill-me/SKILL.md</a></p>
 </section>
 
@@ -491,7 +502,7 @@ Show me the changes and wait for my yes.</pre>
 
 <section id="install">
   <h2>Install it with the kit</h2>
-  <p class="warn">Keep pay, HR, health and other people's private details out of your compendium. Do not store passwords or other secrets in it.</p>
+  <p class="warn">Keep pay, HR, health and other people’s private details out of your compendium. Do not store passwords or other secrets in it.</p>
   <ol class="steps">
     <li>Get a paid Claude plan. <a class="tap" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></li>
     <li>Download the Claude desktop app. <a class="tap" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></li>
@@ -500,7 +511,7 @@ Show me the changes and wait for my yes.</pre>
       <p>If you see <b>Chat</b> and <b>Cowork</b>, select <b>Cowork</b>. Then click <b>Project or folder</b> below the message box, then <b>Add folder</b>, and pick your folder.</p>
       <p>If you do not see them, look for the control that adds a folder to your session, and pick your folder.</p></li>
     <li><span data-nojs>Select and copy the prompt below.</span><span data-js hidden>Press <b>Copy install prompt</b> below.</span> Paste the text into Claude and send it.</li>
-    <li>Answer Claude's questions. Check each group of notes before you say yes.</li>
+    <li>Answer Claude’s questions. Check each group of notes before you say yes.</li>
     <li>Add the two skills.
       <ol>
         <li>Ask Claude to make a ZIP file of each skill and to show you where it is.</li>
@@ -587,9 +598,9 @@ The four files:
   <h3>How you know it worked</h3>
   <ul class="dots">
     <li>Your folder has <code>CLAUDE.md</code> and <code>MEMORY.md</code>. Open them. They are about you.</li>
-    <li>Ask "what do you know about me so far?". Claude answers from those notes.</li>
+    <li>Ask “what do you know about me so far?”. Claude answers from those notes.</li>
     <li><code>wiki/log.md</code> has its first dated line.</li>
-    <li>If something is missing, tell Claude "the install looks incomplete".</li>
+    <li>If something is missing, tell Claude “the install looks incomplete”.</li>
   </ul>
   <h3>The kit files</h3>
   <ul class="files-list">
@@ -628,8 +639,8 @@ The four files:
   <details class="more"><summary>How do I read my notes myself?</summary><p>They are plain text files. Open your compendium folder, then open a note in any text editor.</p></details>
   <details class="more"><summary>Do I need every part?</summary><p>No. The folders are the system. Scheduled tasks and a dashboard are optional.</p></details>
   <details class="more"><summary>What does it cost?</summary><p>The guide and the kit are free. You pay for your Claude plan. See <a href="#plans">current models and plans</a>.</p></details>
-  <details class="more"><summary>Is my work safe in it?</summary><p>The notes are on your computer, but Claude reads them to use them. Keep pay, HR, health and other people's private details out. Do not store passwords or other secrets. Check your privacy settings in Claude.</p></details>
-  <details class="more"><summary>Claude did something odd. What now?</summary><p>Open the notes and read them. Fix what is wrong, tell Claude what you changed, and say "remember this" to make it a rule.</p></details>
+  <details class="more"><summary>Is my work safe in it?</summary><p>The notes are on your computer, but Claude reads them to use them. Keep pay, HR, health and other people’s private details out. Do not store passwords or other secrets. Check your privacy settings in Claude.</p></details>
+  <details class="more"><summary>Claude did something odd. What now?</summary><p>Open the notes and read them. Fix what is wrong, tell Claude what you changed, and say “remember this” to make it a rule.</p></details>
 </section>
 
 <section id="plans">
@@ -647,16 +658,16 @@ The four files:
   <p class="src"><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing page</a></p>
   <h3>Models</h3>
   <ul class="lines">
-    <li><b>Claude Fable 5.2</b><span>"For demanding reasoning and long-horizon agentic work"</span></li>
-    <li><b>Claude Opus 5.6</b><span>"For long-running agentic coding and knowledge work"</span></li>
-    <li><b>Claude Sonnet 5.6</b><span>"The best combination of speed and intelligence". The default on Free.</span></li>
-    <li><b>Claude Haiku 5.5</b><span>"For high-volume, latency-sensitive tasks such as classification, extraction, and routing"</span></li>
+    <li><b>Claude Fable 5.2</b><span>“For demanding reasoning and long-horizon agentic work”</span></li>
+    <li><b>Claude Opus 5.6</b><span>“For long-running agentic coding and knowledge work”</span></li>
+    <li><b>Claude Sonnet 5.6</b><span>“The best combination of speed and intelligence”. The default on Free.</span></li>
+    <li><b>Claude Haiku 5.5</b><span>“For high-volume, latency-sensitive tasks such as classification, extraction, and routing”</span></li>
   </ul>
   <p>Opus 5.6 and Sonnet 5.6 are on all paid plans. To start, keep the model that Claude has selected.</p>
   <p class="src"><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">Model overview</a>&emsp;<a href="https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Model announcement</a></p>
   <h3>Where things are in the app</h3>
   <ul class="dots">
-    <li>Chat and Cowork are becoming one Claude. Pro, Max and Ultra get it first. Team and Free plans "will follow soon". Some people still see a "Chat" and "Cowork" selector.</li>
+    <li>Chat and Cowork are becoming one Claude. Pro, Max and Ultra get it first. Team and Free plans “will follow soon”. Some people still see a “Chat” and “Cowork” selector.</li>
     <li>Skills, connectors and plugins are on one Plugins page. Team and Enterprise accounts are still getting it.</li>
   </ul>
   <p class="src"><a href="https://claude.com/resources/articles/cowork-is-now-claude" target="_blank" rel="noopener">About one Claude</a>&emsp;<a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page" target="_blank" rel="noopener">About the Plugins page</a>&emsp;<a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">About scheduled tasks</a></p>
@@ -863,7 +874,9 @@ function draw() {
   const inn = ease(clamp(ph / .8)), out = ease(clamp((ph - .8) / 1)), fade = 1 - clamp((ph - (PER - 1)) / 1);
   const reads = q.reads.map(noteBody), sb = 15 + si;
 
-  let g;
+  let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 1.25);
+  g.addColorStop(0, T(.10 * A)); g.addColorStop(.4, T(.035 * A)); g.addColorStop(1, T(0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   // base plate with its graduated edge
   ring(1.08, 0, Dm, .5 * A); ring(1.14, 0, Dm, .5 * A);
@@ -913,6 +926,9 @@ function draw() {
   // bodies, far ones first
   BOD.map((_, i) => i).sort((i, j) => pos[i].y - pos[j].y).forEach(i => {
     const b = BOD[i], {x, y, r, lit} = pos[i], ses = b.kind === 'session', col = ses ? Wh : T, f = (b.kind === 'claude' ? 1 : .62 + .38 * lit) * A;
+    const gr = r * (b.kind === 'claude' ? 5 : 2.6 + 1.6 * lit);
+    g = ctx.createRadialGradient(x, y, 0, x, y, gr); g.addColorStop(0, col((.2 + .3 * lit) * f)); g.addColorStop(1, col(0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, gr, 0, TAU); ctx.fill();
     g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .08, x, y, r);
     if (ses) { g.addColorStop(0, TEXT); g.addColorStop(.5, SOFT); g.addColorStop(1, SURFACE2); }
     else { g.addColorStop(0, TEAL_SOFT); g.addColorStop(.5, ACCENT); g.addColorStop(1, SURFACE2); }
@@ -931,7 +947,7 @@ function draw() {
 }
 
 function place() { const m = W < 1180;
-  cx = m ? W * .5 : W * .69; cy = m ? 188 : H * .5; S = m ? Math.min(W * .41, 170) : Math.min(W * .228, (H - 56) * .56); }
+  cx = m ? W * .5 : W * .69; S = m ? Math.min(W * .41, 260) : Math.min(W * .228, (H - 56) * .56); cy = m ? .67 * S + 40 : H * .5; }
 function frame(now) {
   const dt = Math.max(0, Math.min(.25, (now - last) / 1000 || 0)); last = now; // a frame's timestamp can be just before the last reading
   const k = ease(clamp((now - born) / 1500));
@@ -983,6 +999,15 @@ const shut = focus => { if (!menu.open) return; menu.open = false; if (focus) me
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
 document.addEventListener('click', e => { if (!menu.contains(e.target)) shut(!e.target.closest('a,button,summary')); });
+
+/* ---------- long prompts start folded; without the script they show in full ---------- */
+document.querySelectorAll('.copybox pre').forEach(pre => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ctl fold';
+  b.setAttribute('aria-controls', pre.id);
+  const set = open => { pre.classList.toggle('clip', !open); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'Show the whole prompt'; };
+  b.onclick = () => set(b.getAttribute('aria-expanded') !== 'true');
+  set(false); pre.after(b);
+});
 
 /* ---------- copy buttons ---------- */
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
