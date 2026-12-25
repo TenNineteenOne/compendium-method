@@ -13,12 +13,12 @@ I may be new to Claude, so be warm and do not hurry. Work one step at a time and
 ## Step 0: Check the folder
 
 1. Tell me whether you can read and write files in a folder on my computer. If you cannot, ask me to give you access to an empty folder named `Compendium`, and wait.
-2. Before you write anything, list what is already in that folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, a log and `skills/`. Look for `.claude/skills/` too.
+2. Before you write anything, list what is already in that folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, `raw/`, `skills/`, `tasks/`, `reviews/`, a log and any ZIP files. Look for `.claude/skills/` too.
 3. For each thing that you find, ask me what to do: keep it, merge into it, or stop. Never overwrite a file. If I choose to merge, show me the merged text and wait for my yes.
 
 ## Step 1: Build the compendium
 
-Fetch https://tennineteenone.github.io/compendium-method/kit/llm-wiki-hq-system.md and read the whole document. **Part 2 is written to you.** Follow it as a conversation.
+Fetch https://tennineteenone.github.io/compendium-method/kit/llm-wiki-hq-system.md and read the whole document. Part 2 holds your instructions. Work through it with me, one question at a time.
 
 Ask me about personal content and do not guess. Do not fill the wiki during setup. Show me each group of files before you write it, and wait for my yes.
 
@@ -31,14 +31,21 @@ A skill is a saved set of instructions that you follow when I ask for it by name
 
 Save them verbatim inside the compendium, as `skills/session-audit/SKILL.md` and `skills/grill-me/SKILL.md`. Do not write to `~/.claude`. If a skill with the same name is already there, ask me: keep, merge, or stop.
 
-**In the Claude desktop app:** make one ZIP file of each skill folder, then give me these steps.
+**In the Claude desktop app:** make one ZIP file of each skill folder, as `skills/session-audit.zip` and `skills/grill-me.zip`. If a ZIP file is already there, ask me first. Tell me the full path of each ZIP file on my computer. Then give me these steps.
 
-1. Click **Plugins** in the sidebar.
-2. Click **Add**.
-3. Click **Upload plugin**.
-4. Choose one ZIP file. Then do the same for the other one.
+1. Turn on code execution: go to **Settings > Capabilities** and ensure that **Code execution and file creation** (called **Create and edit files** in the updated Settings layout) is enabled.
+2. Click **Plugins** in the sidebar.
+3. Click **Add**.
+4. Select **Upload plugin**.
+5. Upload one ZIP file. Then do steps 2 to 5 for the other one.
 
-Some accounts still show **Customize** instead of **Plugins**. Skills need code execution to be turned on in Claude's settings.
+If I still see **Customize** in my sidebar, give me these steps in place of steps 2 to 5.
+
+1. Go to **Customize > Skills**.
+2. Click the **+** button.
+3. Click **+ Create skill**.
+4. Select **Upload a skill**.
+5. Upload one ZIP file. Then do the same for the other one.
 
 **In Claude Code:** ask me first. If I say yes, copy the two files to `.claude/skills/session-audit/SKILL.md` and `.claude/skills/grill-me/SKILL.md` inside the compendium.
 
@@ -56,7 +63,7 @@ The kit has four review tasks. Suggest that I use the compendium for two or thre
 
 1. Fetch the file and save it verbatim in a `tasks/` folder inside the compendium.
 2. Tell me the schedule that the file suggests.
-3. Create the task only after I say yes.
+3. Create the task only after I say yes. Give the task the compendium folder, so that it can read and write the notes.
 
 The four files:
 

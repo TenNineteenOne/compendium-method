@@ -50,7 +50,8 @@ The notes are plain text files. You can open them in any text editor, read them 
 - Ask about personal content. Do not invent workstations, contacts, preferences or routing rules.
 - Do not fill the wiki during setup. It grows from real work.
 - Show each group of files before you write it, and wait for a yes.
-- Never overwrite. If a file or folder is already there, ask: keep, merge, or stop.
+- Before you write anything, list what is already in the folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, `raw/`, `skills/`, `tasks/`, `reviews/`, `.claude/skills/`, a log and any ZIP files.
+- For each thing that you find, ask what to do: keep it, merge into it, or stop. Never overwrite a file. If the user chooses to merge, show the merged text and wait for a yes.
 
 ### Step 1: Confirm the folder
 
@@ -69,7 +70,10 @@ Compendium/
 │   ├── log.md
 │   ├── entities/
 │   └── concepts/
-└── raw/                  (optional)
+├── raw/                  (optional)
+├── skills/               (the kit's skills)
+├── tasks/                (scheduled task instructions, if any)
+└── reviews/              (review notes, if any)
 ```
 
 ### Step 3: Write the root `CLAUDE.md`
@@ -84,6 +88,12 @@ Rules for [NAME]'s compendium.
 ## At the start of each session
 
 Read `MEMORY.md` before you answer. Use what you find. Do not announce it.
+
+## Folders
+
+- `00_Resources/` holds reference notes.
+- `wiki/` holds knowledge. `raw/` holds source files.
+- `skills/` holds skills. `tasks/` holds scheduled task instructions. `reviews/` holds review notes.
 
 ## Where things go
 
@@ -210,6 +220,8 @@ Write the answers under Preferences in `CLAUDE.md`.
 ## Key contacts
 
 ## Current focus
+
+## Goals
 
 ## Decisions
 ```

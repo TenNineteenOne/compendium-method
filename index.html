@@ -121,7 +121,7 @@ cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-spa
 .stack{display:grid;gap:12px}
 .stack .doc{opacity:0;transform:rotate(var(--r));animation:land .8s var(--ease) forwards}
 @keyframes land{from{opacity:0;transform:translate(-20px,-14px) rotate(-3deg)}to{opacity:1;transform:rotate(var(--r))}}
-.stagefoot{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font:400 12px/1.5 var(--mono);color:var(--dim)}
+.stagefoot{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font:400 14px/1.5 var(--sans);color:var(--dim)}
 .instant *{animation-duration:.01ms!important;animation-delay:0ms!important}
 
 /* what a compendium is */
@@ -153,6 +153,8 @@ cite{font:400 12px/1 var(--mono);font-style:normal;color:var(--accent);white-spa
 .steps{counter-reset:s;margin-top:18px;max-width:33rem}
 .steps>li{counter-increment:s;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line)}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:13px;font:500 14px/1.6 var(--mono);color:var(--accent)}
+.steps ol{list-style:decimal;padding-left:20px;margin-top:8px;display:grid;gap:4px}
+.steps li p{margin-top:8px}
 .toc a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:1.35}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .panel b{display:block;font-weight:600}
@@ -396,6 +398,10 @@ a.tap,.src a{display:inline-flex;align-items:center;min-height:44px}
         <li><code>00_Resources/</code><span>reference notes, such as <code>voice-principles.md</code></span></li>
         <li><code>wiki/</code><span><code>index.md</code>, <code>log.md</code>, <code>entities/</code>, <code>concepts/</code></span></li>
         <li><code>raw/</code><span>source files that Claude reads and never changes</span></li>
+        <li><code>skills/</code><span>the kit's two skills and their ZIP files</span></li>
+        <li><code>tasks/</code><span>your scheduled task instructions, if you add any</span></li>
+        <li><code>reviews/</code><span>dated review notes from those tasks</span></li>
+        <li><code>.claude/skills/</code><span>a copy of the skills, for Claude Code only</span></li>
         <li><code>Email HQ/</code><span>a workstation with its own <code>CLAUDE.md</code>, <code>MEMORY.md</code>, <code>00_Resources/</code>, <code>wiki/</code> and <code>raw/</code></span></li>
         <li><code>Vendor Ops/</code><span>another workstation, same shape</span></li>
       </ul>
@@ -485,14 +491,26 @@ Show me the changes and wait for my yes.</pre>
 
 <section id="install">
   <h2>Install it with the kit</h2>
+  <p class="warn">Keep pay, HR, health and other people's private details out of your compendium. Do not store passwords or other secrets in it.</p>
   <ol class="steps">
     <li>Get a paid Claude plan. <a class="tap" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></li>
     <li>Download the Claude desktop app. <a class="tap" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a></li>
     <li>Make an empty folder named <code>Compendium</code>.</li>
-    <li>In the desktop app, give Claude access to that folder. The control for this can differ between accounts.</li>
-    <li>Press <b>Copy install prompt</b> below. Paste the text into Claude and send it.</li>
+    <li>In the desktop app, give Claude access to that folder.
+      <p>If you see <b>Chat</b> and <b>Cowork</b>, select <b>Cowork</b>. Then click <b>Project or folder</b> below the message box, then <b>Add folder</b>, and pick your folder.</p>
+      <p>If you do not see them, look for the control that adds a folder to your session, and pick your folder.</p></li>
+    <li><span data-nojs>Select and copy the prompt below.</span><span data-js hidden>Press <b>Copy install prompt</b> below.</span> Paste the text into Claude and send it.</li>
     <li>Answer Claude's questions. Check each group of notes before you say yes.</li>
-    <li>Add the two skills. Claude makes a ZIP file of each one. Click <b>Plugins</b> in the sidebar, then <b>Add</b>, then <b>Upload plugin</b>, and choose a ZIP file. Do this twice. Some accounts still show <b>Customize</b>.</li>
+    <li>Add the two skills.
+      <ol>
+        <li>Ask Claude to make a ZIP file of each skill and to show you where it is.</li>
+        <li>Turn on code execution: go to <b>Settings &gt; Capabilities</b> and ensure that <b>Code execution and file creation</b> (called <b>Create and edit files</b> in the updated Settings layout) is enabled.</li>
+        <li>Click <b>Plugins</b> in the sidebar.</li>
+        <li>Click <b>Add</b>.</li>
+        <li>Select <b>Upload plugin</b>.</li>
+        <li>Upload one ZIP file. Then do steps 3 to 6 for the other one.</li>
+      </ol>
+      <p>If you still see <b>Customize</b> in your sidebar, go to <b>Customize &gt; Skills</b>, click the <b>+</b> button, click <b>+ Create skill</b>, then select <b>Upload a skill</b>.</p></li>
     <li>Next time, give Claude access to the same folder again. Claude reads <code>CLAUDE.md</code> from that folder at the start.</li>
   </ol>
   <p class="warn">Read the prompt before you send it. It tells Claude to fetch files from this site and to save files in your folder. It tells Claude never to overwrite a file.</p>
@@ -507,12 +525,12 @@ I may be new to Claude, so be warm and do not hurry. Work one step at a time and
 ## Step 0: Check the folder
 
 1. Tell me whether you can read and write files in a folder on my computer. If you cannot, ask me to give you access to an empty folder named `Compendium`, and wait.
-2. Before you write anything, list what is already in that folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, a log and `skills/`. Look for `.claude/skills/` too.
+2. Before you write anything, list what is already in that folder. Look for `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `wiki/`, `00_Resources/`, `raw/`, `skills/`, `tasks/`, `reviews/`, a log and any ZIP files. Look for `.claude/skills/` too.
 3. For each thing that you find, ask me what to do: keep it, merge into it, or stop. Never overwrite a file. If I choose to merge, show me the merged text and wait for my yes.
 
 ## Step 1: Build the compendium
 
-Fetch https://tennineteenone.github.io/compendium-method/kit/llm-wiki-hq-system.md and read the whole document. **Part 2 is written to you.** Follow it as a conversation.
+Fetch https://tennineteenone.github.io/compendium-method/kit/llm-wiki-hq-system.md and read the whole document. Part 2 holds your instructions. Work through it with me, one question at a time.
 
 Ask me about personal content and do not guess. Do not fill the wiki during setup. Show me each group of files before you write it, and wait for my yes.
 
@@ -525,14 +543,21 @@ A skill is a saved set of instructions that you follow when I ask for it by name
 
 Save them verbatim inside the compendium, as `skills/session-audit/SKILL.md` and `skills/grill-me/SKILL.md`. Do not write to `~/.claude`. If a skill with the same name is already there, ask me: keep, merge, or stop.
 
-**In the Claude desktop app:** make one ZIP file of each skill folder, then give me these steps.
+**In the Claude desktop app:** make one ZIP file of each skill folder, as `skills/session-audit.zip` and `skills/grill-me.zip`. If a ZIP file is already there, ask me first. Tell me the full path of each ZIP file on my computer. Then give me these steps.
 
-1. Click **Plugins** in the sidebar.
-2. Click **Add**.
-3. Click **Upload plugin**.
-4. Choose one ZIP file. Then do the same for the other one.
+1. Turn on code execution: go to **Settings &gt; Capabilities** and ensure that **Code execution and file creation** (called **Create and edit files** in the updated Settings layout) is enabled.
+2. Click **Plugins** in the sidebar.
+3. Click **Add**.
+4. Select **Upload plugin**.
+5. Upload one ZIP file. Then do steps 2 to 5 for the other one.
 
-Some accounts still show **Customize** instead of **Plugins**. Skills need code execution to be turned on in Claude's settings.
+If I still see **Customize** in my sidebar, give me these steps in place of steps 2 to 5.
+
+1. Go to **Customize &gt; Skills**.
+2. Click the **+** button.
+3. Click **+ Create skill**.
+4. Select **Upload a skill**.
+5. Upload one ZIP file. Then do the same for the other one.
 
 **In Claude Code:** ask me first. If I say yes, copy the two files to `.claude/skills/session-audit/SKILL.md` and `.claude/skills/grill-me/SKILL.md` inside the compendium.
 
@@ -550,7 +575,7 @@ The kit has four review tasks. Suggest that I use the compendium for two or thre
 
 1. Fetch the file and save it verbatim in a `tasks/` folder inside the compendium.
 2. Tell me the schedule that the file suggests.
-3. Create the task only after I say yes.
+3. Create the task only after I say yes. Give the task the compendium folder, so that it can read and write the notes.
 
 The four files:
 
@@ -594,7 +619,7 @@ The four files:
 
 <section id="dashboard">
   <h2>Optional: a dashboard</h2>
-  <p>A compendium works without a dashboard. A dashboard could hold your tasks, meetings and projects on one screen. If you want one, build it in Notion. Then connect Notion from the <b>Plugins</b> page with a connector, which is a link that lets Claude reach another app. The kit does not include or support a dashboard.</p>
+  <p>A compendium works without a dashboard. A dashboard could hold your tasks, meetings and projects on one screen. If you want one, build it in Notion. Then add the Notion connector on the <b>Plugins</b> page. A connector lets Claude reach another app. The kit does not include or support a dashboard.</p>
 </section>
 
 <section id="faq">
@@ -949,7 +974,7 @@ if (Q.has('hover')) { resize(); show(+Q.get('hover')); } // preview aid: ?snap&h
 
 /* ---------- the script is running: drop the still picture, show the controls ---------- */
 document.querySelector('.still').remove();
-document.querySelector('[data-nojs]').remove();
+document.querySelectorAll('[data-nojs]').forEach(e => e.remove());
 document.querySelectorAll('[data-js]').forEach(e => e.hidden = false);
 
 /* ---------- the menu closes on a pick, on Escape and on a click outside ---------- */

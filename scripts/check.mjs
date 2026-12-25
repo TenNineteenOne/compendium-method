@@ -45,5 +45,18 @@ for (const f of files.map(f => relative(root, f)).filter(f => /\.(md|html)$/.tes
   if (word) errors.push(`${f}: banned word "${word}"`);
 }
 
+// both skill upload paths and their requirement, on the page and in the prompt
+const install = page.match(/<section id="install">[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const [name, text] of [['index.html install steps', install.replace(/<pre[\s\S]*?<\/pre>|<[^>]+>/g, '')], ['kit/bootstrap.md', boot]])
+  for (const need of [/code execution/i, /Upload plugin/, /Upload a skill/])
+    if (!need.test(text.replaceAll('**', ''))) errors.push(`${name}: missing ${need}`);
+
+// every folder the setup creates is in the page's tree
+const tree = page.match(/<ul class="tree">[\s\S]*?<\/section>/)?.[0] ?? '';
+const system = read('kit/llm-wiki-hq-system.md');
+const folders = new Set([...(boot + system).matchAll(/`([\w.][\w./]*\/)`|[├└]── (\w+\/)/g)].map(m => m[1] ?? m[2]));
+for (const f of folders)
+  if (!['entities/', 'concepts/'].includes(f) && !tree.includes(`<code>${f}</code>`)) errors.push(`page tree lacks ${f}`);
+
 if (errors.length) { console.log(errors.map(e => 'FAIL ' + e).join('\n')); process.exit(1); }
 console.log(`OK: ${files.length} files, ${ids.size} ids`);
