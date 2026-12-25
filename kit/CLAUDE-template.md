@@ -1,6 +1,6 @@
-# CLAUDE.md addendum — Notion state layer + the fleet
+# CLAUDE.md addendum (optional): Notion dashboard and scheduled tasks
 
-> **What this file is:** two sections your Claude appends to the **root CLAUDE.md** created during the LLM-Wiki + HQ setup (see `llm-wiki-hq-system.md`, which owns the memory system, wiki operations, routing, and session-audit rules — none of that is repeated here). Fill every `{{PLACEHOLDER}}`: the Notion DB IDs come from your duplicated Work Dashboard — ask Claude to "fetch my Work Dashboard page and list the database IDs" after connecting the Notion connector.
+> **What this file is:** two optional sections your Claude appends to the **root CLAUDE.md** created during the LLM-Wiki + HQ setup (see `llm-wiki-hq-system.md`, which owns the memory system, wiki operations, routing, and session-audit rules — none of that is repeated here). Fill every `{{PLACEHOLDER}}`: the Notion DB IDs come from the dashboard that you built. After you connect Notion, ask Claude to "fetch my dashboard page and list the database IDs".
 
 ---
 

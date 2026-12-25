@@ -3,13 +3,10 @@ name: meeting-hydration
 description: Daily rolling hydration of your calendar meetings into Notion, with idempotent reconciliation on repeat runs.
 tier: "Level 2 — needs calendar + Notion wiring"
 suggested_schedule: "weekdays 8:30am (cron: 30 8 * * 1-5)"
-recommended_model: sonnet
 requires: "Google Calendar connector + Notion connector"
 ---
 
 You are running the daily morning hydration job for {{YOUR_NAME}}'s Notion + Google Calendar integration.
-
-**Recommended model: Sonnet** — this job involves multi-step judgment calls (idempotency, error recovery, Series/Previous Meeting lookups) that exceed a cheaper model's reliable range.
 
 **Goal:** Maintain a rolling 7-day window of hydrated Notion meeting pages. Pull events from `{{WORK_EMAIL}}` for the next 7 days starting today and reconcile against Notion.
 
@@ -81,7 +78,7 @@ You are running the daily morning hydration job for {{YOUR_NAME}}'s Notion + Goo
 4. **Hydration (page doesn't exist):**
    - **Title format:** `<Original Calendar Title> M/D` (no year). Trim trailing whitespace from event summary.
    - **Properties — set Cal Event ID FIRST:** The very first property write after `create_pages` must set `🔧 Cal Event ID` to the event's full instance ID. Do this before Series lookups, body writes, or any other update. This ensures that if anything fails mid-hydration, a retry will find the partial page via the idempotency check and reconcile rather than create a duplicate.
-   - **Remaining properties:** set Date (datetime), Attendees (comma-separated human-readable names — derive from email when no displayName; for non-`{{COMPANY_DOMAIN}}` attendees mark as `Name (Domain)`, e.g., `Anton (VendorCo)`), Summary (one-line meeting context), icon = canonical URL.
+   - **Remaining properties:** set Date (datetime), Attendees (comma-separated human-readable names — derive from email when no displayName; for non-`{{COMPANY_DOMAIN}}` attendees mark as `Name (Domain)`, e.g., `Dana (Northstar)`), Summary (one-line meeting context), icon = canonical URL.
    - **Bucket/Project auto-tag (apply):** use `{{BUCKET_KEYWORD_MAP}}` — if the title contains one of your mapped keywords, set the corresponding Bucket (and Project, if the map defines one) relation.
    - **Soft-suggest in body footer (don't apply):** maintain your own small keyword → suggested-project list separate from the auto-applied map above, for cases you want surfaced but not auto-set.
    - **Stakeholder auto-link:** if the title matches a recurring pattern (e.g., contains "Sync" or "1:1") AND the counterparty is one of `{{KEY_STAKEHOLDERS}}` → link that stakeholder. Do NOT auto-link anyone outside that short list. Do NOT auto-create stakeholders.

@@ -1,9 +1,8 @@
 ---
 name: monthly-perf-checkin
-description: Mid-month (~15th, weekday window days 13-17, 3pm) performance check-in. Reads Weekly/Monthly/Quarterly reviews, Patterns folder, Evidence Log, manager entity page, Compendium MEMORY.md, and Notion (Tasks + Meetings + Goals + Projects). Synthesizes month-to-date, shows a snapshot to you, prompts 9 targeted questions, then appends to Evidence Log + manager entity + Advocacy Notes and saves Monthly-Checkin/YYYY-MM.md. Date guard + idempotency prevent duplicate runs across the window. Sonnet tier.
+description: Mid-month (~15th, weekday window days 13-17, 3pm) performance check-in. Reads Weekly/Monthly/Quarterly reviews, Patterns folder, Evidence Log, manager entity page, Compendium MEMORY.md, and Notion (Tasks + Meetings + Goals + Projects). Synthesizes month-to-date, shows a snapshot to you, prompts 9 targeted questions, then appends to Evidence Log + manager entity + Advocacy Notes and saves Monthly-Checkin/YYYY-MM.md. Date guard + idempotency prevent duplicate runs across the window.
 tier: "Level 3 — performance-review compounding"
 suggested_schedule: "mid-month, ~15th at 3pm (cron: 0 15 13-17 * * with the day-guard inside the prompt, or pick one fixed day)"
-recommended_model: sonnet
 note: "interactive — schedule for a time you're at your desk"
 ---
 
@@ -15,7 +14,7 @@ note: "interactive — schedule for a time you're at your desk"
 | `{{MANAGER_NAME}}` | Your manager's first name | Priya |
 | `{{MANAGER_SLUG}}` | Kebab-case slug for your manager's wiki page | priya-shah |
 | `{{COMPANY_NAME}}` | Your employer's name | Acme Corp |
-| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | /Users/jordan/Cowork/Compendium |
+| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | /Users/jordan/Compendium |
 | `{{TASKS_DB_ID}}` | Notion collection ID for your task list | collection://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx |
 | `{{MEETINGS_DB_ID}}` | Notion collection ID for your meetings DB | collection://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx |
 | `{{GOALS_DB_ID}}` | Notion collection ID for your goals DB | collection://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx |
@@ -26,8 +25,6 @@ note: "interactive — schedule for a time you're at your desk"
 You are running {{YOUR_NAME}}'s Monthly Performance Check-in.
 
 **Purpose:** A mid-month synthesis + prompt session that keeps the performance evidence log current and builds toward a review-ready narrative. Do the research first, then ask the questions — so the questions are informed by what you found, not asked cold.
-
-**Model tier:** Sonnet.
 
 
 ## Date guard + idempotency

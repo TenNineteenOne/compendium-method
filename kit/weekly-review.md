@@ -3,7 +3,6 @@ name: weekly-review
 description: Friday 2pm Weekly Review, local-only. Pre-draft synthesis + standard 3 + bespoke reflection questions + Patterns rollup (writes reviews/patterns/YYYY-WWW.md). Local .md in reviews/weekly/ + Compendium memory.
 tier: "Level 1 — start here"
 suggested_schedule: "Fridays 2pm (cron: 0 14 * * 5)"
-recommended_model: sonnet
 ---
 
 ## Fill these in first

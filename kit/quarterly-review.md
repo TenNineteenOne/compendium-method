@@ -3,7 +3,6 @@ name: quarterly-review
 description: Wed of week 1 of Jan/Apr/Jul/Oct at 1pm — Quarterly Review, local-only. Aggregates the quarter's Monthly Reviews and Patterns files into a single markdown report, runs an interactive Goals Review recorded as prose, and proposes Patterns-to-Evidence-Log promotions. No external write-backs — everything lands in your local Compendium.
 tier: "Level 3 — compounding cadence"
 suggested_schedule: "Wednesdays 1pm in Jan/Apr/Jul/Oct (cron: 0 13 * 1,4,7,10 3 — the prompt's day-of-month 6-12 guard picks the right one)"
-recommended_model: sonnet
 ---
 
 ## Fill these in first
@@ -12,7 +11,7 @@ recommended_model: sonnet
 |---|---|---|
 | `{{YOUR_NAME}}` | Your name, as the task should address you | Alex |
 | `{{MANAGER_NAME}}` | Your manager's name (used for the "stakeholder first" ordering rule — drop this rule entirely if it doesn't apply to your work) | Jordan |
-| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | /Users/alex/Cowork/Compendium |
+| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | /Users/alex/Compendium |
 | `{{PROJECTS_DB_ID}}` | Notion Projects database ID (read-only lookup) | — |
 | `{{GOALS_DB_ID}}` | Notion Goals database ID (read-only lookup) | — |
 

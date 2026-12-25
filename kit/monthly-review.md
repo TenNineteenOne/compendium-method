@@ -3,7 +3,6 @@ name: monthly-review
 description: First Friday of each month at 3pm — Monthly Review, local-only (no dashboard write-back). NON-BLOCKING cold-start. Local .md mirror in reviews/monthly/ + MEMORY + wiki log + Evidence Log always run.
 tier: "Level 3 — compounding cadence"
 suggested_schedule: "first Friday of the month, 3pm (cron: 0 15 1-7 * 5 — note this cron relies on the day-of-month guard inside the prompt)"
-recommended_model: sonnet
 ---
 
 ## Fill these in first
@@ -12,7 +11,7 @@ recommended_model: sonnet
 |---|---|---|
 | `{{YOUR_NAME}}` | Your name, used throughout the prompt | Alex |
 | `{{MANAGER_NAME}}` | The stakeholder whose meeting count gets top billing in the Month Snapshot | Priya |
-| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | `/Users/alex/Cowork/Compendium` |
+| `{{COMPENDIUM_PATH}}` | Absolute path to your local Compendium root | `/Users/alex/Compendium` |
 | `{{PROJECTS_DB_ID}}` | Notion collection ID for your Projects DB (read-only lookup) | `collection://...` |
 | `{{GOALS_DB_ID}}` | Notion collection ID for your Goals DB (read-only lookup) | `collection://...` |
 

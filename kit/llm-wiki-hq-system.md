@@ -15,14 +15,14 @@ You're about to ask your Claude to build a folder system you'll live in for mont
 
 ### What you'll have when this is set up
 
-A root folder (call it whatever you want — I call mine `Compendium`) with:
+A root folder (call it whatever you want, for example `Compendium`) with:
 
 - **`CLAUDE.md`** at the root — your behavioral operating manual. Working style, preferences, rules, a routing map, and pointers to reference files. Loaded into every Claude session.
 - **`MEMORY.md`** at the root — facts about you and your world. Contacts, decisions, status. Read at the start of every session.
 - **`00_Resources/`** — reference files like a voice-principles document, audit procedures, anything you want Claude to load only when relevant.
 - **`wiki/`** — your compounding knowledge base. Pages for the entities (people, products, accounts) and concepts (ideas, patterns, decisions) you reference repeatedly. Has an `index.md` (catalog) and a `log.md` (chronological audit trail).
 - **`raw/`** *(optional at root)* — immutable source documents (reports, transcripts, exports). Read but never modify.
-- **Workstation folders** — one per domain of work (e.g. `Email HQ/`, `Slack/`, a specific project area). Each is a mini-version of the root: its own `CLAUDE.md`, `MEMORY.md`, `Resources/`, `wiki/`, and `raw/`.
+- **Workstation folders** — one per domain of work (e.g. `Email HQ/`, `Meetings/`, a specific project area). Each is a mini-version of the root: its own `CLAUDE.md`, `MEMORY.md`, `00_Resources/`, `wiki/`, and `raw/`.
 - **Project folders** *(optional, inside workstations)* — scoped initiatives that inherit from their parent workstation.
 
 ### Why this shape works
@@ -44,7 +44,7 @@ A root folder (call it whatever you want — I call mine `Compendium`) with:
 
 ### How to use the rest of this doc
 
-- **Part 2** is written *to your Claude*. Paste this entire file into a fresh Claude conversation (in Cowork's desktop app, with your root folder selected). Tell it: *"Read this whole doc, then walk me through setup."*
+- **Part 2** is written *to your Claude*. Paste this entire file into a fresh Claude conversation (in the Claude desktop app or Claude Code, with your root folder selected). Tell it: *"Read this whole doc, then walk me through setup."*
 - **Part 3** is a reference appendix — naming conventions, real-world examples from the workspace this doc came from, and the advanced layers (skills, scheduled tasks, session audits) you can add later.
 
 You don't need to memorize anything in Part 2 or 3. Your Claude will use them as a build manual.
@@ -151,7 +151,7 @@ There is a `wiki/` directory at the root and one inside each workstation. Each w
 - **`entities/`** — pages for people, products, error classes, accounts, threads, and other "things" referenced repeatedly.
 - **`concepts/`** — pages for ideas, patterns, decisions, frameworks, recurring topics.
 
-There is a `raw/` directory inside each workstation (and optionally at root). This holds **immutable source documents** (reports, transcripts, exported data, archived emails). You read from `raw/` but never modify it. Reference files (style guides, policies, lookups) go in `[Workstation] Resources/`, not `raw/`.
+There is a `raw/` directory inside each workstation (and optionally at root). This holds **immutable source documents** (reports, transcripts, exported data, archived emails). You read from `raw/` but never modify it. Reference files (style guides, policies, lookups) go in `00_Resources/` in that workstation, not `raw/`.
 
 Three operations:
 
@@ -177,10 +177,10 @@ Three operations:
 
 When I ask for a session audit (any phrasing — "audit this session," "session audit," "what did we miss," "end of session check"), run four passes and present findings before writing anything:
 
-1. **Rule capture** — Did I correct your behavior or confirm a non-obvious approach? Propose new rules for CLAUDE.md.
-2. **Wiki capture** — Did we produce substantive new knowledge (comparisons, syntheses, new facts)? Propose pages to file.
-3. **Attachment sweep** — Did I attach files you treated as input but never proposed ingesting? Surface them for retroactive ingestion decisions.
-4. **Lint** — Health-check the wiki pages touched this session. Surface contradictions, stale claims, missing cross-references.
+1. **Corrections.** Did I fix your output or confirm a non-obvious approach? Propose a rule for CLAUDE.md.
+2. **Preferences.** Did I say "always", "never" or "from now on"? Propose a rule.
+3. **Decisions.** Did I make a choice that affects later work? Propose a fact for MEMORY.md.
+4. **New context.** Did we learn something new, make knowledge worth a page, or use an attached file worth keeping? Propose MEMORY.md, a wiki page or `raw/`.
 
 Present everything in a single proposal block. I approve item-by-item or in bulk before you write.
 
@@ -190,7 +190,7 @@ Present everything in a single proposal block. I approve item-by-item or in bulk
 
 - **`HQ`** — content-production engines. Claude drafts artifacts that go *out* into the world (emails, Slack messages, posts, decks).
 - **`Ops`** — operational/decision support. Claude helps me *think* (synthesizes inputs, prepares for meetings, surfaces patterns).
-- **No suffix** — single-tool or single-system workstations where the suffix would feel forced (e.g., "LinkedIn," "Zendesk").
+- **No suffix** — single-tool or single-system workstations where the suffix would feel forced (e.g., "LinkedIn," "Writing").
 
 Pick a suffix when you create the workstation.
 
@@ -205,7 +205,7 @@ When I ask you to create a new workstation, create a subfolder with the workstat
 
 2. **MEMORY.md** with header "[Workstation Name] Memory" and sections for Contacts and Key Decisions.
 
-3. **[Workstation Name] Resources/** — Reference files for this domain.
+3. **00_Resources/** — Reference files for this domain.
 
 4. **raw/** — Immutable source documents.
 
@@ -333,38 +333,32 @@ End setup by telling the user:
 A common confusion: behavior vs. fact vs. domain knowledge. The test:
 
 - **"Always do X" / "Never do Y" / "Before X, do Y"** → behavioral rule → goes in `CLAUDE.md` (root if cross-cutting, workstation if domain-specific).
-- **"Sarah's email is sarah@..." / "We decided to use Postgres in March" / "The Q3 deadline is Oct 15"** → fact about the world → goes in `MEMORY.md`.
+- **"Dana's email is dana@..." / "We decided to use Postgres in March" / "The Q3 deadline is Oct 15"** → fact about the world → goes in `MEMORY.md`.
 - **"Here's how the Acme account renewal cycle works" / "The 5 archetypes of our internal newsletter format" / "Why we abandoned the old auth approach"** → domain knowledge that will be referenced again → goes in `wiki/`.
 
 If unsure, the system's default is: ask the user.
 
-### Workstation suffix conventions (with examples from a real workspace)
+### Workstation suffix conventions (with examples)
 
 - **`HQ` — content-production engines.** Claude drafts artifacts that go out into the world.
   - *Example: `Email HQ`* — routes drafting and replying to any email.
-  - *Example: `Notion HQ`* — routes hydration of Notion meeting pages, structured content drops to known Notion targets.
-  - *Example: `Newsletters HQ`* — routes drafting of recurring newsletters (one-off newsletters too, but the recurrence is the signal).
 - **`Ops` — operational/decision support.** Claude helps the user think; artifacts exist to prep or decide.
-  - *Example: `Support Ops`* — routes audit/QA work, weekly prep docs for recurring meetings, coaching prep for direct reports.
-  - *Example: `Performance Review prep`* — routes monthly check-in answers, evidence log entries, identity/advocacy framing.
+  - *Example: `Vendor Ops`*: routes meeting prep, vendor comparisons and open-thread tracking.
 - **No suffix — single-tool or single-system workstations.**
   - *Example: `LinkedIn`* — coach mode for post drafting; one external system, no need for HQ/Ops disambiguation.
-  - *Example: `Zendesk`* — automation auditing, conflict-checking proposed triggers, designing workflows.
 
-### What a real Routing Map looks like
+### What a Routing Map looks like
 
-Excerpt from the workspace this doc was generated from:
+An example:
 
 | Workstation | Route here when I... |
 | :---- | :---- |
 | Email HQ | ...need to draft, reply to, or review any email. |
-| Support Ops | ...am working on support audit/QA — daily or weekly audit reports, rolling synthesis, weekly meeting prep doc, biweekly skip-level prep doc, recurring bug patterns landing on records. |
-| LinkedIn | ...want help with a LinkedIn post — drafting, refining, pushing back on a draft I started. Coach mode: I bring ideas; you refine. |
-| Notion HQ | ...explicitly mention Notion or a known Notion target page. General word-vomit that doesn't reference Notion does NOT route here. |
-| Performance Review prep | ...am working on review-prep — monthly check-in answers, evidence log entries, "how do I tell this story" work. |
+| Vendor Ops | ...prepare for a vendor meeting or compare vendors. |
+| LinkedIn | ...want help with a LinkedIn post. |
 
 > [!TIP]
-> **Notice the precision in routing triggers.** "General word-vomit does NOT route here" is just as important as "explicitly mention Notion." Negative triggers prevent over-routing — when in doubt, the workstation doesn't apply. This precision develops over months of corrections; don't try to nail it on day one.
+> **Notice the precision in routing triggers.** "Do not route general notes here" is as useful as a positive trigger. Negative triggers prevent over-routing — when in doubt, the workstation doesn't apply. This precision develops over months of corrections; don't try to nail it on day one.
 
 ### What "good rules" look like
 
@@ -374,13 +368,11 @@ Rules in `CLAUDE.md` accumulate over time as the user corrects or confirms behav
 - **Honest about the why.** Include a brief reason so future-Claude can judge edge cases instead of blindly following.
 - **Conservative about scope.** Don't generalize a one-off correction into a universal rule. Scope it to the situation that triggered it.
 
-Three real examples (lightly redacted):
+Two examples:
 
-> **When fixing a data bug, audit the fix across the entire affected dataset before declaring done — and proactively re-examine adjacent logic for similar bugs.** Don't stop at the originally-spotted instance. Surfaced [date] from a date-resolution bug: spot-check on one week found 6 of 10 false positives; full audit found 13 of 33 cumulative plus a hidden edge case the simple fix would have missed.
+> **When the recipient is outside the company, keep the email short and copy legal.** Vendor threads often turn into contract questions.
 
-> **For research and prep docs I'll consume myself, default to markdown (Obsidian).** Cheaper token-wise than Notion and the right default for any doc I'm reading. I can override with "Notion-bound" or "Obsidian-bound."
-
-> **Don't suggest accessing or modifying shared / team-owned resources without explicit access.** Default to working only with my private workspace content. When search surfaces a shared page that would help, mention it as context but don't propose touching it.
+> **For notes that only I read, use a plain markdown file.** It is cheap to read and easy to search.
 
 ### What "good wiki pages" look like
 
@@ -406,7 +398,7 @@ When the user is ready (typically 2–3 weeks in), they can add:
 
 2. **Scheduled tasks** — Cron-style automated runs that fire on a schedule and produce a deliverable. Useful when a recurring deliverable follows the same shape (a weekly prep doc, a monthly review). Each task has its own SKILL describing what to read, what to produce, where to write.
 
-3. **Session audit procedure** — Already wired into the root `CLAUDE.md`. The four passes (rule capture, wiki capture, attachment sweep, lint) are the contract; the implementation lives in `00_Resources/session-audit-procedure.md` if the user wants to refine it.
+3. **Session audit procedure** — Already wired into the root `CLAUDE.md`. The four passes (corrections, preferences, decisions, new context) are the contract; the implementation lives in `00_Resources/session-audit-procedure.md` if the user wants to refine it.
 
 4. **Voice principles refinement** — Once the user has produced a body of work through the system, run a voice extraction pass: paste 5–10 writing samples, extract patterns, write them into `voice-principles.md`. The voice file then governs all future drafting.
 

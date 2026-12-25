@@ -3,7 +3,6 @@ name: daily-sync
 description: End-of-day sync that mirrors today's meetings and completed tasks into your local Compendium, files new facts to the wiki, and surfaces performance-evidence candidates — verbatim meeting summaries only, no distillation, no Notion page for ad-hoc huddles.
 tier: "Level 1 — start here"
 suggested_schedule: "weekdays ~4:30pm (cron: 30 16 * * 1-5)"
-recommended_model: sonnet
 ---
 
 ## Fill these in first
@@ -32,8 +31,6 @@ This task mirrors today's meetings and completed tasks from Notion into local ma
 - Ad-hoc/huddle meetings (no calendar event) get a local mirror only — never a Notion page. This keeps Notion from filling up with noise for unscheduled 1:1s and quick syncs.
 - Facts and Evidence Candidates passes read local mirrors instead of re-querying Notion live for the same pages multiple times — cheaper and faster.
 - Tasks-completion detection uses a precise date query, not a broad lookback index, because the Date property on a completed task is maintained as the actual completion date by manual discipline (if you complete something on a different day, you move the Date yourself). If your Tasks DB doesn't work this way, see "Adapting this" below.
-
-**Recommended model: Sonnet** — matching meetings to pages, ad-hoc handling, and fact/evidence judgment calls all require multi-step reasoning.
 
 **This is a NON-INTERACTIVE scheduled run.** Do not ask questions and wait for a reply. If something is genuinely ambiguous, do the safe thing (skip + flag in the report), never block.
 
@@ -78,7 +75,7 @@ mirrored_at: <timestamp this file was last written>
 
 ## Step 1 — Pull today's + recent unprocessed meetings
 
-Use your meeting-notes connector (e.g., Granola) — call its "list meetings" tool with a recent time range, then filter to meetings whose date falls within the last 3 days (today, yesterday, and the day before) and whose end time is before now. For each candidate, call the connector's "get summary" tool to retrieve the AI summary.
+Use your meeting-notes connector — call its "list meetings" tool with a recent time range, then filter to meetings whose date falls within the last 3 days (today, yesterday, and the day before) and whose end time is before now. For each candidate, call the connector's "get summary" tool to retrieve the AI summary.
 
 - Only process meetings with a real, finalized summary. If empty/placeholder, or ended <10 min ago (may not be ready), SKIP and note in the report — a later run will catch it via this same lookback.
 - Skip meetings with no substantive content ("Short recording", empty "New note", etc.).
